@@ -8,7 +8,7 @@ A macOS desktop app for a first, evidence-based look at a listed company. Explor
 
 Built by **Bob Ceulemans**. Free software under **AGPL-3.0-only**.
 
-[User guides](#user-guides) · [Build from source](docs/BUILDING.md) · [Contribute](CONTRIBUTING.md) · [Privacy](docs/PRIVACY.md) · [Release notes](RELEASE-NOTES.md) · [Support](#support-this-project) · [Nederlands](README.nl.md)
+[User guides](#user-guides) · [Build from source](docs/BUILDING.md) · [Contribute](CONTRIBUTING.md) · [Support](https://support.tickertwister.com/en/support/) · [Privacy](https://support.tickertwister.com/en/privacy/) · [Release notes](RELEASE-NOTES.md) · [Sponsor](https://github.com/sponsors/BobCeulemans) · [Nederlands](README.nl.md)
 
 <p align="center"><img src="web/buffett-munger.png" width="440" alt="Original illustrated caricature of Warren Buffett and Charlie Munger at a research desk"></p>
 
@@ -83,10 +83,12 @@ The software license does **not** grant rights to Yahoo financial data, company 
 Copyright ©2026 Bob Ceulemans  
 All Rights Reserved. Rights granted by the licenses above remain fully available.
 
-## Support this project
+<a name="support-this-project"></a>
 
-If Tickertwister is useful to you, [support Bob Ceulemans on GitHub Sponsors](https://github.com/sponsors/BobCeulemans) to help maintain it and develop future open-source projects.
+## Sponsor this project
 
-Suggested support: **$5, $10 or $25**, one-time or monthly. Choose your amount and frequency on GitHub Sponsors.
+If Tickertwister is useful to you, [sponsor Bob Ceulemans on GitHub Sponsors](https://github.com/sponsors/BobCeulemans) to help maintain it and develop future open-source projects.
+
+Suggested sponsorship amounts are **$5, $10 or $25**, one-time or monthly. Choose your amount and frequency on GitHub Sponsors.
 
 Sponsorship is entirely voluntary. The apps remain available to everyone; contributions do not purchase exclusive features, investment advice or priority support.
