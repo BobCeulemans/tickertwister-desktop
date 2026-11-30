@@ -33,13 +33,12 @@ extension AppDelegate {
 
     func transferAction(_ action:String,_ body:[String:Any],_ id:Int) {
         do {
-            let url=try researchURL(), manager=FileManager.default
+            let url=try researchURL()
             let type=UTType(filenameExtension:"ttdossier") ?? .data
             switch action {
             case "ai-archive-delete":
-                guard let key=body["recordID"] as? String,ProfileStore.isValidID(key) else {throw DossierTransfer.failure("INVALID_ARCHIVE")}
-                let record=try aiArchiveURL().appendingPathComponent(key+".json")
-                if manager.fileExists(atPath:record.path) {try manager.removeItem(at:record)}
+                guard let key=body["recordID"] as? String else {throw DossierTransfer.failure("INVALID_ARCHIVE")}
+                try DossierTransfer.deleteArchiveRecord(key, in: aiArchiveURL())
                 reply(id,true,["deleted":true])
             case "research-import-apply":
                 guard let content=body["content"] as? String,let revision=body["revision"] as? String else {throw DossierTransfer.failure("INVALID_TRANSFER")}

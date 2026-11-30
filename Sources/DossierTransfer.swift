@@ -10,6 +10,26 @@ enum DossierTransfer {
     static func failure(_ code: String) -> NSError {
         NSError(domain: "DossierTransfer", code: 1, userInfo: [NSLocalizedDescriptionKey: code])
     }
+    static func deleteArchiveRecord(_ id: String, in archive: URL) throws {
+        guard ProfileStore.isValidID(id) else { throw failure("INVALID_ARCHIVE") }
+        let directory = open(archive.path, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC)
+        guard directory >= 0 else { throw POSIXError(POSIXErrorCode(rawValue: errno) ?? .EIO) }
+        defer { close(directory) }
+
+        let expected = id + ".json"
+        let caseSensitive = try archive.resourceValues(forKeys: [.volumeSupportsCaseSensitiveNamesKey])
+            .volumeSupportsCaseSensitiveNames != false
+        let entries = try FileManager.default.contentsOfDirectory(atPath: archive.path)
+        guard let name = entries.first(where: {
+            caseSensitive ? $0 == expected : $0.caseInsensitiveCompare(expected) == .orderedSame
+        }) else { return }
+
+        // Only unlink a directory entry supplied by the filesystem. A directory
+        // cannot be removed recursively, even if the entry changes during deletion.
+        if unlinkat(directory, name, 0) != 0 && errno != ENOENT {
+            throw POSIXError(POSIXErrorCode(rawValue: errno) ?? .EIO)
+        }
+    }
     static func encrypt(_ payload: Data, password: String, store: ProfileStore) throws -> Data {
         guard password.count >= 12, password.utf8.count <= 1024 else {throw failure("TRANSFER_PASSWORD")}
         guard payload.count < maxBytes - 128 else {throw failure("TRANSFER_SIZE")}

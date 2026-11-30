@@ -37,6 +37,16 @@ import Foundation
         let imported=try JSONSerialization.jsonObject(with:receiver.read(dossier)) as! NSDictionary
         precondition(imported.isEqual(to:desk));assert(!fs.fileExists(atPath:storage.journal.path))
         let savedRecord=try Data(contentsOf:destination)
+        let legacyID = "ABcd1234-ABCD-4321-abCD-123456789abc"
+        let legacyRecord = archive.appendingPathComponent(legacyID + ".json")
+        try savedRecord.write(to: legacyRecord)
+        requireFailure { try DossierTransfer.deleteArchiveRecord("invalid", in: archive) }
+        try DossierTransfer.deleteArchiveRecord(legacyID, in: archive)
+        try DossierTransfer.deleteArchiveRecord(legacyID, in: archive)
+        precondition(!fs.fileExists(atPath: legacyRecord.path) && fs.fileExists(atPath: destination.path))
+        try fs.createDirectory(at: legacyRecord, withIntermediateDirectories: false)
+        requireFailure { try DossierTransfer.deleteArchiveRecord(legacyID, in: archive) }
+        precondition(fs.fileExists(atPath: legacyRecord.path))
         let revision=try DossierTransfer.revision(dossier)
         try storage.apply(body,expectedRevision:revision)
         let newRecord=try Data(contentsOf:destination);assert(newRecord==savedRecord)
