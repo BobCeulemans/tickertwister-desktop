@@ -3,11 +3,9 @@
 """Stage a separate sandboxed Mac App Store build from the matching desktop app."""
 import argparse
 import datetime
-import hashlib
 import os
 from pathlib import Path
 import plistlib
-import re
 import shutil
 import subprocess
 import tempfile
@@ -51,12 +49,18 @@ def profile_entitlements(path, signing, installer):
             profile["Entitlements"].get("com.apple.security.get-task-allow")):
         raise ValueError("Select a Mac App Store distribution profile")
     lines = output("security", "find-identity", "-v", "-p", "basic").decode()
-    fingerprints = {fp.upper() for fp, name in re.findall(r'([0-9a-fA-F]{40}) "([^"]+)"', lines)
-                    if name == signing}
-    allowed = {hashlib.sha1(cert).hexdigest().upper() for cert in profile["DeveloperCertificates"]}
-    if not fingerprints.intersection(allowed) or f'"{installer}"' not in lines:
+    if f'"{signing}"' not in lines or f'"{installer}"' not in lines:
         raise ValueError("Install the matching application and installer certificates with their private keys")
     return {"com.apple.application-identifier": app_id, "com.apple.developer.team-identifier": team}
+
+
+def verify_signing_certificate(app, work):
+    """Match the DER bytes of the app's actual signer to its embedded profile."""
+    profile = app / "Contents/embedded.provisionprofile"
+    allowed = plistlib.loads(output("security", "cms", "-D", "-i", profile))["DeveloperCertificates"]
+    run("codesign", "--display", f"--extract-certificates={work / 'app-cert'}", app)
+    if (work / "app-cert0").read_bytes() not in allowed:
+        raise ValueError("The app was signed with a certificate outside its provisioning profile")
 
 
 def build_helper(python, tmp, identity, identifier):
@@ -172,6 +176,7 @@ def main():
         if args.sandbox_test:
             app.rename(dest)
         else:
+            verify_signing_certificate(app, tmp)
             package = tmp / "Tickertwister Desktop.pkg"
             run("productbuild", "--component", app, "/Applications", "--sign", args.installer, package)
             run("pkgutil", "--check-signature", package)
