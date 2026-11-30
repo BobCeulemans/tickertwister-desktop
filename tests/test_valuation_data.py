@@ -1,6 +1,7 @@
 import json, sys, tempfile, unittest
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
+from urllib.parse import urlsplit
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'engine'))
 from valuation_data import valuation_inputs, treasury_yield, yahoo_ten_year_quote
 
@@ -34,7 +35,13 @@ class TreasuryTests(unittest.TestCase):
     @classmethod
     def feeds(cls, treasury=None, fred=None):
         def fetch(url):
-            value = treasury if 'home.treasury.gov' in url else fred
+            hostname = urlsplit(url).hostname
+            if hostname == 'home.treasury.gov':
+                value = treasury
+            elif hostname == 'fred.stlouisfed.org':
+                value = fred
+            else:
+                raise AssertionError(f'Unexpected rate provider: {hostname}')
             if value is None:
                 raise OSError('offline')
             return value
