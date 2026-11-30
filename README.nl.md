@@ -8,6 +8,14 @@ Een Mac-app voor financiële screening, waarderingsscenario’s en je eigen onde
 
 De volledige projectinformatie en bouwinstructies staan in de [Engelstalige README](README.md). Lees de [Nederlandse handleiding](Handleiding.pdf) of kies een van de zes andere edities via die startpagina.
 
+## Technische fiche
+
+Deze fiche voor ontwikkelaars en support volgt een ticker van de Yahoo-aanvraag tot de score en de waardering. Het voorbeeld van KBC.BR laat zien hoe je een ontbrekende bèta onderzoekt wanneer de app wel een koers toont.
+
+[Nederlandse technische fiche (PDF)](docs/technical-reference/Tickertwister-Desktop-v1.1.0-NL.pdf) · [Engelse technische fiche (PDF)](docs/technical-reference/Tickertwister-Desktop-v1.1.0-EN.pdf)
+
+## Installatie
+
 Download [Tickertwister Desktop v1.1.0](https://github.com/BobCeulemans/tickertwister-desktop/releases/tag/v1.1.0) voor **Apple Silicon en macOS 14 of nieuwer**. Open de genotariseerde DMG en sleep **Tickertwister Desktop.app** naar Programma’s. De map **Documentatie** bevat de zeven handleidingen, licenties en de bijbehorende broncode. Op de releasepagina vind je de SHA-256-controlesom van het installatiebestand.
 
 Vrije software onder [AGPLv3-only](LICENSE). Externe bibliotheken en financiële gegevens behouden hun eigen licenties en gebruiksvoorwaarden. Een eerste screening is geen beleggingsadvies.

@@ -47,6 +47,12 @@ Yahoo access needs an internet connection. Saved dossiers and local calculations
 
 Dutch and English are full guides; the other five editions are concise localized guides. All are included in the app’s Help menu and every release. Independent native-speaker financial review is pending; see [translation status](TRANSLATING.md).
 
+## Technical reference
+
+For developers and support, the v1.1.0 reference traces a ticker from the Yahoo request to its score and valuation. The KBC.BR case study shows how to diagnose a missing beta when the app still displays a price.
+
+[English technical reference (PDF)](docs/technical-reference/Tickertwister-Desktop-v1.1.0-EN.pdf) · [Dutch technical reference (PDF)](docs/technical-reference/Tickertwister-Desktop-v1.1.0-NL.pdf)
+
 ## Build and test
 
 On an Apple Silicon Mac with Xcode Command Line Tools, Node 22+ and Python 3.14:
