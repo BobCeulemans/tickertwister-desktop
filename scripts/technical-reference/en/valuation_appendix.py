@@ -1,4 +1,4 @@
-"""Build 35 valuation reference. Dates, currencies and numerical units follow the saved report."""
+"""Build 36 valuation reference. Dates, currencies and numerical units follow the saved report."""
 from layout import start, head, para, call, table, end
 
 
