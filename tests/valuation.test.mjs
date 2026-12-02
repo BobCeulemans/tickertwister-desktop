@@ -176,13 +176,13 @@ test('WACC reconciles capital weights, observed costs, fallback assumptions and 
  const r={...report,country:'United States',beta:1.2,quote:{currency:'USD',price:50,marketCap:800},years:[annual],
   treasury:{sourceID:'treasury',date:'2026-11-12',yield:4},waccTreasury:{date:'2026-11-12',yield:4.5}};
  const w=waccEstimate(r);
- near(w.debtWeight,.2); near(w.riskFree,.045); near(w.equityCost,.105); near(w.debtCost,.05); near(w.tax,.30); near(w.rate,.091);
- assert.equal(w.useYahoo,true); assert.equal(w.taxAssumed,false);
+ near(w.debtWeight,.2); near(w.riskFree,.04); near(w.equityCost,.04+1.2*.0446); near(w.debtCost,.05); near(w.tax,.30); near(w.rate,.8*(.04+1.2*.0446)+.2*.05*.7);
+ assert.equal(w.useYahoo,false); assert.equal(w.taxAssumed,false);
  const missing=waccEstimate({...r,beta:null,years:[{...annual,pretax:-10,interest:null}],waccTreasury:{date:'2026-10-01',yield:9}},'1');
- near(missing.tax,.21); near(missing.debtCost,.055); near(missing.rate,.8*.09+.2*.055*.79);
+ near(missing.tax,.21); near(missing.debtCost,.055); near(missing.rate,.8*(.04+.0446)+.2*.055*.79);
  assert.equal(missing.taxAssumed,true); assert.equal(missing.debtCostAssumed,true); assert.equal(missing.useYahoo,false);
- near(waccEstimate({...r,years:[{...annual,interest:0}]}).debtCost,.045);
- near(waccEstimate({...r,years:[{...annual,debt:0,tax:null,interest:null}]}).rate,.105);
+ near(waccEstimate({...r,years:[{...annual,interest:0}]}).debtCost,.04);
+ near(waccEstimate({...r,years:[{...annual,debt:0,tax:null,interest:null}]}).rate,.04+1.2*.0446);
  assert.equal(waccEstimate({...r,beta:null}).rate,null); assert.equal(waccEstimate({...r,treasury:null,waccTreasury:null}).rate,null);
  const cross={...r,currency:'EUR'};
  assert.equal(waccEstimate(cross).rate,null);

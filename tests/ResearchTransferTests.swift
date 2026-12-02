@@ -1,10 +1,19 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import Foundation
+import Darwin
 @main enum ResearchTransferTests {
     static func requireFailure(_ call: () throws -> Void) {
         do {try call(); fatalError("Operation unexpectedly succeeded")} catch {}
     }
     static func main() throws {
+        let args = CommandLine.arguments
+        if args.count == 5, args[1] == "--save-concurrently" {
+            let url = URL(fileURLWithPath: args[2])
+            do {
+                _ = try plainStorage(url).save(Data(args[4].utf8), expectedRevision: args[3])
+            } catch where error.localizedDescription == "DOSSIER_CHANGED" { exit(2) }
+            return
+        }
         let fs=FileManager.default, root=fs.temporaryDirectory.appendingPathComponent("tt-transfer-test-"+UUID().uuidString)
         defer {try? fs.removeItem(at:root)}
         let sender=ProfileStore(root:root.appendingPathComponent("Sender"),removeAccountKey:{_ in})
@@ -26,7 +35,7 @@ import Foundation
         requireFailure {_ = try DossierTransfer.encrypt(body,password:"too short",store:sender)}
         let destination=archive.appendingPathComponent((record["id"] as! String)+".json")
         var abort=true
-        let storage=ResearchImportStorage(dossier:dossier,archive:archive,read:receiver.read,write:{data,url in
+        let storage=ResearchDossierStorage(dossier:dossier,archive:archive,decode:{try receiver.unseal($0,context:$1.lastPathComponent)},write:{data,url in
             if url==dossier && abort {abort=false;throw CocoaError(.fileWriteOutOfSpace)}
             try receiver.write(data,to:url)
         })
@@ -55,6 +64,52 @@ import Foundation
         let different=try JSONSerialization.data(withJSONObject:["dossier":desk,"archive":[conflict]])
         requireFailure {try storage.apply(different,expectedRevision:DossierTransfer.revision(dossier))}
         assert(!fs.fileExists(atPath:storage.journal.path))
-        print("PASS: independent transfer password, cross-account decryption, wrong password, tamper, encrypted journal, interruption recovery, idempotence, stale revision and conflicting archive protection")
+        let importedRevision = try storage.apply(body, expectedRevision: DossierTransfer.revision(dossier))
+        let loaded = try storage.load()
+        precondition(loaded.revision == importedRevision)
+        let savedRevision = try storage.save(Data(loaded.content!.utf8), expectedRevision: importedRevision)
+        requireFailure {try storage.apply(body, expectedRevision: importedRevision)}
+        let snapshot = try storage.load()
+        precondition(snapshot.revision == savedRevision && snapshot.content == loaded.content)
+        requireFailure {_ = try storage.save(Data("stale".utf8), expectedRevision: importedRevision)}
+        let encryptedDossier = try Data(contentsOf: dossier)
+        precondition(encryptedDossier.starts(with: ProfileStore.magic))
+        try concurrentSaves(root)
+        print("PASS: portable transfer, encryption, recovery, archive conflicts, import-to-save revision, legacy dossier and concurrent saves from two processes")
+    }
+
+    static func plainStorage(_ url: URL) -> ResearchDossierStorage {
+        ResearchDossierStorage(dossier: url, archive: url.appendingPathExtension("ai-archive"),
+            decode: {bytes,_ in bytes}, write: {try $0.write(to: $1, options: .atomic)})
+    }
+
+    static func concurrentSaves(_ root: URL) throws {
+        let url = root.appendingPathComponent("legacy.json")
+        let storage = plainStorage(url)
+        let absent = try storage.load()
+        precondition(absent.content == nil && absent.revision == "empty")
+        let prior = #"{"format":"tickertwister-research","version":1,"entries":[]}"#
+        try Data(prior.utf8).write(to: url) // A pre-revision, unencrypted dossier.
+        let original = try storage.load()
+        precondition(original.content == prior)
+        var children = [Process]()
+        let drafts = [prior + " ", prior + "\n"]
+        for draft in drafts {
+            let child = Process()
+            child.executableURL = URL(fileURLWithPath: CommandLine.arguments[0])
+            child.arguments = ["--save-concurrently", url.path, original.revision, draft]
+            try child.run()
+            children.append(child)
+        }
+        for child in children { child.waitUntilExit() }
+        let statuses = children.map(\.terminationStatus)
+        precondition(statuses.sorted() == [0, 2])
+        let current = try storage.load()
+        precondition(current.content == drafts[statuses.firstIndex(of: 0)!])
+        let backup = try String(contentsOf: url.appendingPathExtension("backup"), encoding: .utf8)
+        precondition(backup == prior)
+        let final = try storage.save(Data(prior.utf8), expectedRevision: current.revision)
+        let reopened = try storage.load()
+        precondition(final == reopened.revision && reopened.content == prior)
     }
 }

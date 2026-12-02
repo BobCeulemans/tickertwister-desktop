@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {diagnostics,parseDesk,emptyNotes} from '../web/research.mjs';
+import {diagnostics,parseDesk,emptyNotes,refreshDossier} from '../web/research.mjs';
 import {defaultValuation,calculateValuation,valuationScenarios,reverseGrowth,valuationSensitivity} from '../web/valuation.mjs';
 import {makeSaved} from '../web/saved.mjs';import {normalizeFacts} from '../web/finance.mjs';
 const r={currency:'EUR',valuationShares:100,quote:{price:25,currency:'EUR'},years:[{end:'2024-12-31',income:10,cfo:12,assets:100,shares:100,netMargin:.15},{end:'2025-12-31',income:12,cfo:8,fcf:5,assets:100,equity:5,dividends:4,buybacks:2,shares:105,netMargin:.10,currentAssets:10,currentLiabilities:20,operating:15,interest:6}]};
@@ -20,6 +20,26 @@ test('quality checks distinguish missing from zero and use average assets',()=>{
 const annual={val:100,start:'2025-01-01',end:'2025-12-31',filed:'2026-02-01',form:'10-K',accn:'0000000000-26-000001'};
 const legacy={...normalizeFacts({entityName:'Test',cik:1,facts:{'us-gaap':{Revenues:{units:{USD:[annual]}}}}},'TEST'),quote:null};
 const options={method:'dcf',valuationInputs:inputs,valuationScenarios:valuationScenarios(inputs)};
+test('failed dossier refresh preserves the draft; partial success updates only completed reports',async()=>{
+ const entries=['AAA','BBB','CCC'].map(symbol=>({
+  saved:makeSaved({...r,symbol},options),notes:{...emptyNotes(),thesis:'Draft '+symbol}
+ }));
+ const desk={format:'tickertwister-research',version:1,entries};
+ const selected=entries.slice(0,2);
+ const offline=await refreshDossier(desk,selected,async()=>{throw Error('YAHOO_UNAVAILABLE');});
+ assert.equal(offline.desk,desk);
+ assert.deepEqual(offline.failed,['AAA','BBB']);
+ const refreshed=await refreshDossier(desk,selected,async symbol=>{
+  if(symbol==='BBB')throw Error('YAHOO_UNAVAILABLE');
+  return {...r,symbol,fetchedAt:'2026-11-28T12:00:00Z'};
+ });
+ assert.deepEqual(refreshed.failed,['BBB']);
+ assert.equal(refreshed.desk.entries[0].saved.report.fetchedAt,'2026-11-28T12:00:00Z');
+ assert.equal(refreshed.desk.entries[0].notes,entries[0].notes);
+ assert.equal(refreshed.desk.entries[1],entries[1]);
+ assert.equal(refreshed.desk.entries[2],entries[2]);
+ assert.equal(desk.entries[0].saved.report.fetchedAt,undefined);
+});
 test('research dossier roundtrip retains notes, scenarios and recomputed scores',()=>{const notes={...emptyNotes(),thesis:'Private thesis',disconfirm:'Falling retention',reviewDate:'2026-12-01'},entry={saved:makeSaved(legacy,options),notes};const desk={format:'tickertwister-research',version:1,entries:[entry]};const d=parseDesk(JSON.stringify(desk));assert.equal(d.entries[0].notes.thesis,notes.thesis);assert.deepEqual(d.entries[0].saved.options.valuationScenarios,options.valuationScenarios);assert.throws(()=>parseDesk({...desk,entries:[entry,entry]}),/INVALID_DESK/);assert.throws(()=>parseDesk({...desk,entries:[{...entry,notes:{...notes,status:'purchase'}}]}),/INVALID_DESK/);assert.throws(()=>parseDesk({...desk,version:99}),/INVALID_DESK/);});
 test('extreme scenario inputs never produce infinite model values',()=>{assert.ok(calculateValuation(r,{...inputs,growth:'100',ownerEarnings:'1e300'}).error);});
 test('local reminder preserves optional hours and minutes through dossier storage',()=>{

@@ -59,7 +59,7 @@ test('all three explicit model selections reach requests with supported reasonin
   const req=apiRequest({language:'nl'},{model,effort:'high',limit:16384});
   assert.equal(req.model,model);assert.equal(req.reasoning.effort,'high');assert.equal(req.max_output_tokens,16384);
  }
- assert.deepEqual(aiSettings({model:'untrusted',effort:'none',limit:999999}),{model:'gpt-6-luna',effort:'medium',limit:8192});
+ assert.deepEqual(aiSettings({model:'untrusted',effort:'none',limit:999999}),{provider:'openai',model:'gpt-6-luna',effort:'medium',limit:8192});
 });
 
 import {selectedAIReports} from '../web/research.mjs';
@@ -72,4 +72,12 @@ test('GOOG dossier score and weights cannot be replaced by an open AAPL analysis
  const data=financialInput(selected,{key:p.key,rows:[row]},'nl');
  assert.equal(data.companies[0].quality.baselineScore,90);assert.equal(data.companies[0].quality.activeScore,1800/19);
  assert.equal(selectedAIReports(entries,goog,{scoreWeights:{returnOnEquityHistory:3}})[0].aiWeights.returnOnEquityHistory,3);
+});
+
+test('reopened Desktop and Mobile archives show the actual provider; legacy records use OpenAI',()=>{
+ const raw={id:'saved',language:'nl',input:{companies:[{symbol:'TEST'}]},response};
+ assert.equal(readRecord(raw).provider,'openai');
+ for(const [name,id] of [['OpenAI','openai'],['Google Gemini','gemini'],['Anthropic Claude','claude']]){
+  assert.equal(readRecord({...raw,settings:{provider:name,model:'fixture'}}).provider,id);
+ }
 });

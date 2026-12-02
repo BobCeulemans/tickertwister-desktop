@@ -98,3 +98,42 @@ test('a scratchpad is optional, bounded, and retained in a refreshed snapshot',(
  assert.equal(refreshedValuationOptions(snapshot,r).scratchpad,'Check next report.');
  for(const invalid of [{text:'test'},'x'.repeat(12001)])assert.throws(()=>parseSaved({...snapshot,options:{...snapshot.options,scratchpad:invalid}}),/INVALID_SAVED/);
 });
+
+test('an optional damaged premium is recovered from the offline table without mutating the imported dossier',()=>{
+ const broken={country:{label:'Belgium'},percent:4.7,updated:'2026-01-05',fallback:false};
+ const original=makeSaved({...r,country:'Belgium',equityRiskPremium:broken},options);
+ const parsed=parseSaved(original);
+ assert.equal(parsed.report.equityRiskPremium.percent,5.01);
+ assert.deepEqual(original.report.equityRiskPremium,broken);
+ assert.equal(parseSaved({...original,report:{...original.report,country:{}}}).report.equityRiskPremium.percent,5);
+});
+
+test('exported version-three credit dossiers accept old and migrated valuation fields on disk',()=>{
+ const report={...r,sector:'Financial Services',industry:'Credit Services'};
+ for(const earningsMethod of ['damodaran-sector-v3','sector-revenue-v3']){
+  const defaults=defaultValuation(report),old={...defaults,earningsMethod,rate:'7.25',personalEquityRate:true,netDebt:''};
+  const scenarios=valuationScenarios(old,report,true);
+  scenarios[0]={...scenarios[0],independentEquityRate:true,rate:'7.8'};
+  const saved=parseSaved(JSON.stringify(makeSaved(report,{method:'dcf',valuationInputs:old,valuationScenarios:scenarios})));
+  const {inputs,scenarios:migrated}=restoreValuation(saved.report,saved.options);
+  const reopened=parseSaved(JSON.stringify(makeSaved(report,{method:'dcf',valuationInputs:inputs,valuationScenarios:migrated})));
+  assert.equal(reopened.options.valuationInputs.personalDiscountRate,true);
+  assert.equal(reopened.options.valuationScenarios[0].rate,'7.8');
+  assert.equal(reopened.options.valuationScenarios[0].independentDiscountRate,true);
+ }
+});
+
+test('exported build 34 and provisional build 35 dossiers preserve raw statements while moving to the FCF cross-check',()=>{
+ const report={...r,years:r.years.map(y=>({...y,income:100e6,capex:0,da:0,workingCapitalCashEffect:-65e6})),sector:'Industrials'};
+ for(const [earningsMethod,expectedOld] of [['damodaran-sector-v4','35'],['damodaran-sector-v5','100']]){
+  const old={...defaultValuation(report),earningsMethod,ownerEarnings:expectedOld};
+  const options={method:'dcf',valuationInputs:old,valuationScenarios:valuationScenarios(old,report)};
+  const saved=makeSaved(report,options),original=structuredClone(saved),parsed=parseSaved(JSON.stringify(saved));
+  const {inputs,scenarios}=restoreValuation(parsed.report,parsed.options);
+  assert.equal(inputs.ownerEarnings,'35');
+  assert.deepEqual(scenarios.map(s=>s.ownerEarnings),['29.75','35','40.25']);
+  assert.equal(parsed.report.years[0].workingCapitalCashEffect,-65e6);
+  assert.equal(parseSaved(JSON.stringify(makeSaved(report,{method:'dcf',valuationInputs:inputs,valuationScenarios:scenarios}))).options.valuationInputs.ownerEarnings,'35');
+  assert.deepEqual(saved,original);
+ }
+});

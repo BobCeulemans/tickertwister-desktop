@@ -6,11 +6,12 @@ import json
 import os
 import ssl
 import tempfile
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, wait
 from datetime import date, datetime, timezone, timedelta
 from http.client import HTTPException
 from pathlib import Path
 from urllib.request import Request, urlopen
+from zoneinfo import ZoneInfo
 
 TREASURY_BASE = 'https://home.treasury.gov/resource-center/data-chart-center/interest-rates'
 FRED_SERIES = 'https://fred.stlouisfed.org/series/DGS10'
@@ -39,9 +40,9 @@ def observation(source, observed, value, today):
     return {'yield': rate, 'date': when.isoformat(), 'sourceID': source, 'source': label, 'url': url}
 
 
-def download_csv(url, encoding='utf-8-sig'):
+def download_csv(url, encoding='utf-8-sig', accept='text/csv'):
     import certifi
-    request = Request(url, headers={'User-Agent': 'Tickertwister/1.1', 'Accept': 'text/csv'})
+    request = Request(url, headers={'User-Agent': 'Tickertwister/1.1', 'Accept': accept})
     with urlopen(request, timeout=5, context=ssl.create_default_context(cafile=certifi.where())) as response:
         return response.read(100000).decode(encoding)
 
@@ -108,13 +109,23 @@ def treasury_yield(fetch=download_csv, cache_dir=None, now=None):
         return cached
 
     years = {today.year, (today - timedelta(days=7)).year}
-    feeds = [('treasury', f'{TREASURY_BASE}/daily-treasury-rates.csv/{year}/all'
-              f'?type=daily_treasury_yield_curve&field_tdr_date_value={year}&page&_format=csv')
+    feeds = [('treasury', f'{TREASURY_BASE}/daily-treasury-rate-archives/par-yield-curve-rates-{year}.csv')
              for year in sorted(years)]
-    feeds.append(('fred', 'https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10&cosd='
-                  + str(today - timedelta(days=30))))
-    with ThreadPoolExecutor(max_workers=len(feeds)) as pool:
+    fred_url = 'https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10&cosd=' + str(today - timedelta(days=30))
+    # Treasury observes closing quotes in New York. In the morning the last
+    # weekday's close is current. From noon, conservatively allow a new rate
+    # (including shortened trading days), and consult FRED if Treasury lags.
+    eastern = now.astimezone(ZoneInfo('America/New_York'))
+    latest_close = eastern.date() - timedelta(days=int(eastern.hour < 12))
+    latest_weekday = latest_close - timedelta(days=max(0, latest_close.weekday() - 4))
+    with ThreadPoolExecutor(max_workers=len(feeds) + 1) as pool:
         jobs = [pool.submit(latest_csv, source, url, today, fetch) for source, url in feeds]
+        # Give Treasury a short head start. If it is slow or behind, query FRED
+        # concurrently instead of stacking two full network timeouts.
+        done, _ = wait(jobs, timeout=1)
+        if not any(obs and obs['date'] >= latest_weekday.isoformat()
+                   for obs in (job.result() for job in done)):
+            jobs.append(pool.submit(latest_csv, 'fred', fred_url, today, fetch))
         observations = [item for job in jobs if (item := job.result())]
     if not observations:
         return cached
@@ -142,8 +153,11 @@ def treasury_yield(fetch=download_csv, cache_dir=None, now=None):
     return result
 
 
-def valuation_inputs(report):
-    balances = sorted([*report.get('years', []), *report.get('quarters', [])],
+def valuation_inputs(report, fiscal_quarters=None):
+    # Comparisons only show quarters near calendar quarter-end. Debt and cash
+    # can use any reported fiscal balance date, including a balance-only period.
+    quarters = report.get('quarters', []) if fiscal_quarters is None else fiscal_quarters
+    balances = sorted([*report.get('years', []), *quarters],
                       key=lambda row: row['end'], reverse=True)
     for row in balances:
         # Yahoo TotalDebt already includes its reported capital lease obligations.

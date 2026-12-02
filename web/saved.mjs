@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright ©2026 Bob Ceulemans
-import {directEquityModel,reportedSectorModel,sectorModel} from './valuationSector.mjs';
-import {currentEarningsMethod,defaultValuation,equityDiscountInput,financialDiscountInput,minimumDiscountRate,valuationScenarios,valuationSources,previousEarningsDefaults} from './valuation.mjs';
+import {directEquityModel,previousSectorModel,sectorModel,isBuild33Method,usesDefaultWacc} from './valuationSector.mjs';
+import {countryPremium,valuationCountry,currentEarningsMethod,defaultValuation,equityDiscountInput,financialDiscountInput,minimumDiscountRate,valuationScenarios,valuationSources,previousEarningsDefaults,previousFinancialDiscount} from './valuation.mjs';
+import {modelShares} from './valuationShares.mjs';
 import {canOverride,validOverrides,validWeights} from './weights.mjs';
 import {validBenchmark} from './riskFree.mjs';
 import ORIGINAL_METHODS from './original-methods.mjs';
@@ -21,40 +22,76 @@ export function restoreValuation(report,options={}){
  const migrateEarnings=current && old.earningsMethod!==currentEarningsMethod;
  const oldScenarios=options.valuationScenarios;
  let migratedScenarios;
- if(migrateEarnings){
+ if(migrateEarnings && ['damodaran-sector-v4','damodaran-sector-v5'].includes(old.earningsMethod)){
+  // These versions already share the sector, share and discount policies. Only update
+  // a starting cash flow that still matches its old main or scenario default.
+  const previous=previousEarningsDefaults(report,old.earningsMethod);
+  const updated={...inputs,earningsMethod:currentEarningsMethod};
+  if(inputs.ownerEarnings===previous.ownerEarnings)updated.ownerEarnings=defaultValuation(report).ownerEarnings;
+  if(oldScenarios){
+   const before=valuationScenarios(inputs,report),after=valuationScenarios(updated,report);
+   migratedScenarios=oldScenarios.map((scenario,i)=>({...scenario,earningsMethod:currentEarningsMethod,
+    ownerEarnings:scenario.ownerEarnings===before[i].ownerEarnings ? after[i].ownerEarnings : scenario.ownerEarnings}));
+  }
+  inputs=updated;
+ }else if(migrateEarnings){
   const defaults=defaultValuation(report), previous=previousEarningsDefaults(report,old.earningsMethod);
   const keys=['ownerEarnings','growth'];
-  const sector=sectorModel(report), oldSector=reportedSectorModel(report);
-  const previousEquity=old.earningsMethod==='sector-blend-v1' && (oldSector==='bank'||oldSector==='insurance');
-  if(sector==='financial'){
-   previous.rate=String(minimumDiscountRate(report));
+  const shareSource=modelShares(report);
+  if(!isBuild33Method(old.earningsMethod) && shareSource.shareBasis==='marketCap/currentPrice' && Number.isSafeInteger(shareSource.reportedShares)){
+   previous.shares=String(shareSource.reportedShares);
+   keys.push('shares');
+  }
+  const sector=sectorModel(report), oldSector=previousSectorModel(report,old.earningsMethod);
+  const previousEquity=oldSector==='bank'||oldSector==='insurance';
+  const previousMinimum=String(minimumDiscountRate(report));
+  const previousWacc=oldSector==='financial' ? (isBuild33Method(old.earningsMethod) ? financialDiscountInput(report,old.waccBeta) : previousFinancialDiscount(report,old.waccBeta)) : null;
+  const previousRate=oldSector==='financial' && (old.earningsMethod==='sector-revenue-v2' || isBuild33Method(old.earningsMethod)) ? previousWacc : previousMinimum;
+  const oldUseWacc=old.earningsMethod==='sector-blend-v1' && previousWacc!==null &&
+    inputs.rate===String(Number(Number(previousWacc).toPrecision(12)));
+  if(usesDefaultWacc(sector)){
+   previous.rate=oldUseWacc ? inputs.rate : previousRate;
    defaults.rate=financialDiscountInput(report,old.waccBeta);
-   // Preview 6's "Use WACC" stored twelve significant digits. Recognize that
-   // selection so the sourced rate can follow the next company-data refresh.
-   if(old.earningsMethod==='sector-blend-v1' && inputs.rate===String(Number(Number(defaults.rate).toPrecision(12)))){
-    previous.rate=inputs.rate;
-   }
    keys.push('rate');
   }
   const updated={...inputs,earningsMethod:defaults.earningsMethod};
   for(const key of keys)if(inputs[key]===previous[key])updated[key]=defaults[key];
-  const reclassifiedAsBank=directEquityModel(report) && !previousEquity && old.earningsMethod==='sector-blend-v1';
-  if(reclassifiedAsBank){
-   updated.personalEquityRate=inputs.rate!==String(minimumDiscountRate(report)) && Number(inputs.rate)>0;
+  const currentEquity=directEquityModel(report);
+  const leavingEquity=previousEquity && !currentEquity;
+  const enteringEquity=!previousEquity && currentEquity;
+  if(leavingEquity){
+   if(inputs.personalEquityRate)updated.personalDiscountRate=true;
+   updated.rate=inputs.personalEquityRate?inputs.rate:defaults.rate;
+   updated.netDebt=inputs.netDebt || defaults.netDebt;
+   delete updated.personalEquityRate;
+  }
+  if(enteringEquity){
+   updated.personalEquityRate=inputs.rate!==previousRate && !oldUseWacc && Number(inputs.rate)>0;
    updated.rate=updated.personalEquityRate?inputs.rate:equityDiscountInput(report,inputs.waccBeta);
    updated.netDebt='';
   }
   if(oldScenarios){
-   const baseline=valuationScenarios(old,report,previousEquity), target=valuationScenarios(updated,report);
+   // Equity scenarios followed the main stored rate, including the former bank beta floor.
+   const before=previousEquity?{...old,personalEquityRate:true}:old;
+   const baseline=valuationScenarios(before,report,previousEquity), target=valuationScenarios(updated,report);
    migratedScenarios=oldScenarios.map((scenario,i)=>{
     const revised={...scenario,earningsMethod:defaults.earningsMethod};
     for(const key of keys)if(scenario[key]===baseline[i][key])revised[key]=target[i][key];
-    if(reclassifiedAsBank){
+    if(enteringEquity){
      const ownRate=scenario.rate!==baseline[i].rate;
      if(ownRate)revised.independentEquityRate=true;
      revised.personalEquityRate=ownRate||updated.personalEquityRate;
      revised.rate=ownRate?scenario.rate:updated.rate;
      revised.netDebt='';
+    }
+    if(leavingEquity){
+     const ownRate=scenario.independentEquityRate || scenario.rate!==baseline[i].rate;
+     revised.rate=ownRate?scenario.rate:target[i].rate;
+     if(ownRate)revised.independentDiscountRate=true;
+     if(updated.personalDiscountRate)revised.personalDiscountRate=true;
+     revised.netDebt=scenario.netDebt || updated.netDebt;
+     delete revised.independentEquityRate;
+     delete revised.personalEquityRate;
     }
     return revised;
    });
@@ -74,6 +111,9 @@ function withDiscountPolicy(inputs,report){
   const rate=equityDiscountInput(report,inputs.waccBeta);
   return inputs.rate===rate?inputs:{...inputs,rate};
  }
+ // Keep an explicitly authored assumption visible even if the new enterprise model
+ // rejects it. The valuation displays the minimum in that case.
+ if(inputs.personalDiscountRate || inputs.independentDiscountRate)return inputs;
  const minimum=minimumDiscountRate(report);
  if(inputs.rate===''||!Number.isFinite(Number(inputs.rate))||Number(inputs.rate)>=minimum)return inputs;
  return {...inputs,rate:String(minimum)};
@@ -89,6 +129,10 @@ export function updateValuationScenarios(scenarios,previousInputs,nextInputs,pre
  return next.map((scenario,index)=>{
   const actual=scenarios[index]||{};
   const result=applyOverrides(scenario,previous[index],actual);
+  if(!directEquityModel(nextReport) && actual.independentDiscountRate){
+   result.independentDiscountRate=true;
+   result.rate=actual.rate;
+  }
   if(directEquityModel(nextReport)){
    result.waccBeta=nextInputs.waccBeta;
    if(actual.independentEquityRate){
@@ -106,9 +150,13 @@ export function updateValuationScenarios(scenarios,previousInputs,nextInputs,pre
 export function refreshedValuationOptions(saved,report){
  const {inputs,scenarios}=restoreValuation(saved.report,saved.options);
  const overrides=applyOverrides(defaultValuation(report),defaultValuation(saved.report),inputs);
- if(sectorModel(report)==='financial' && sectorModel(saved.report)==='financial' &&
+ if(usesDefaultWacc(sectorModel(report)) && usesDefaultWacc(sectorModel(saved.report)) && !inputs.personalDiscountRate &&
     inputs.rate===financialDiscountInput(saved.report,inputs.waccBeta)){
   overrides.rate=financialDiscountInput(report,inputs.waccBeta);
+ }
+ if(!directEquityModel(report) && inputs.personalDiscountRate){
+  overrides.personalDiscountRate=true;
+  overrides.rate=inputs.rate;
  }
  if(directEquityModel(report) && inputs.personalEquityRate===true){
   overrides.personalEquityRate=true;
@@ -121,7 +169,10 @@ export function refreshedValuationOptions(saved,report){
 export function parseSaved(input){
  const s=typeof input==='string'?JSON.parse(input):input;
  if(s?.format!=='tickertwister-desktop'||s.version!==1||!s.report||!s.options)throw new Error('INVALID_SAVED');
- const r=s.report;const yahoo=r.schema==='yahoo39-v1';
+ const r={...s.report};
+ if(r.country!==undefined)r.country=valuationCountry(r.country);
+ if(r.equityRiskPremium!==undefined)r.equityRiskPremium=countryPremium(r);
+ const yahoo=r.schema==='yahoo39-v1';
  if(typeof r.symbol!=='string'||!/^[A-Z0-9^][A-Z0-9.^=\-]{0,19}$/.test(r.symbol)||typeof r.name!=='string'||r.name.length>500||(yahoo?!/^[A-Za-z]{3,12}$/.test(r.currency):r.currency!=='USD')||(!yahoo&&!/^\d{10}$/.test(r.cik))||!Array.isArray(r.years)||!r.years.length||r.years.length>4||!Array.isArray(r.provenance))throw new Error('INVALID_SAVED');
  const numericKeys=['revenue','income','gross','cost','operating','interest','assets','equity','liabilities','currentAssets','currentLiabilities','cash','investments','receivables','inventory','payables','longDebt','currentDebt','shortDebt','retained','cfo','capex','debtIssued','debtRepaid','buybacks','dividends','eps','dps','shares','debt','fcf','roe','roa','grossMargin','netMargin','currentRatio','quickRatio','debtEquity','liabilitiesEquity','interestCoverage','fcfMargin','cashConversion','assetTurnover','capexIncome','dividendCoverage','dio','dso','dpo','ccc'];
  for(const y of r.years){if(!/^\d{4}-\d{2}-\d{2}$/.test(y.end))throw new Error('INVALID_SAVED');for(const key of numericKeys){if(y[key]!==null&&!finite(y[key]))throw new Error('INVALID_SAVED');}}
@@ -135,7 +186,7 @@ export function parseSaved(input){
    for(const [k,v] of Object.entries(q))if(!['end','periodKey','periodType'].includes(k)&&v!==null&&!finite(v))throw Error('INVALID_SAVED');
   }
  }
- for(const k of ['website','sector','industry','country'])if(r[k]!==undefined&&(typeof r[k]!=='string'||r[k].length>2000))throw Error('INVALID_SAVED');
+ for(const k of ['website','sector','industry'])if(r[k]!==undefined&&(typeof r[k]!=='string'||r[k].length>2000))throw Error('INVALID_SAVED');
  if(r.provenance.length>300||r.provenance.some(p=>['field','tag','end','filed','accession'].some(k=>typeof p[k]!=='string'||p[k].length>300)))throw new Error('INVALID_SAVED');
  if(r.quote!==null&&(!finite(r.quote?.price)||r.quote.price<=0||typeof r.quote.currency!=='string'))throw new Error('INVALID_SAVED');
  // Optional 5.0.3 currency metadata travels with snapshots; reject corrupt conversion inputs.
@@ -148,9 +199,11 @@ export function parseSaved(input){
  const numericText=value=>typeof value==='string'&&value.length<=32&&(value===''||Number.isFinite(Number(value)));
  const validValuation=v=>{
   if(!v)return false;
+  if(v.personalDiscountRate!==undefined&&typeof v.personalDiscountRate!=='boolean')return false;
+  if(v.independentDiscountRate!==undefined&&(v.independentDiscountRate!==true||v===s.options.valuationInputs))return false;
   if(v.personalEquityRate!==undefined&&typeof v.personalEquityRate!=='boolean')return false;
   if(v.independentEquityRate!==undefined&&(v.independentEquityRate!==true||v.personalEquityRate!==true||v===s.options.valuationInputs))return false;
-  if(ownerModel)return v.model==='dcf'&&(v.earningsMethod===undefined||['sector-blend-v1',currentEarningsMethod].includes(v.earningsMethod))&&v.years==='10'&&(v.waccBeta==null||numericText(v.waccBeta))&&['ownerEarnings','rate','growth','terminal','dividend','netDebt','shares'].every(k=>numericText(v[k]));
+  if(ownerModel)return v.model==='dcf'&&(v.earningsMethod===undefined||isBuild33Method(v.earningsMethod)||['sector-blend-v1','sector-revenue-v2','damodaran-sector-v4','damodaran-sector-v5',currentEarningsMethod].includes(v.earningsMethod))&&v.years==='10'&&(v.waccBeta==null||numericText(v.waccBeta))&&['ownerEarnings','rate','growth','terminal','dividend','netDebt','shares'].every(k=>numericText(v[k]));
   return v.model===undefined&&['equity','enterprise'].includes(v.basis)&&['cashFlow','expansionCapex','interestAdjustment','netDebt','rate','growth','terminal','years','dividend'].every(k=>numericText(v[k]));
  };
  if(s.options.valuationInputs!==undefined&&!validValuation(s.options.valuationInputs))throw Error('INVALID_SAVED');

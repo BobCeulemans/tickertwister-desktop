@@ -9,12 +9,12 @@ const report={currency:'USD',quoteCurrency:'USD',fetchedAt:'2026-11-25',beta:1,t
 const annual=(end,income,extra={})=>({end,income,da:10,capex:14,revenue:income*4,workingCapitalCashEffect:0,...extra});
 const close=(actual,expected)=>assert.ok(Math.abs(actual-expected)<1e-8,`${actual} != ${expected}`);
 
-test('financial-sector activity selects direct equity only for banking and underwriting',()=>{
- for(const [sector,industry,model] of [['Financial Services','Banks - Regional','bank'],['Financials','Insurance - Diversified','insurance'],['Financial Services','Insurance Brokers','financial'],['Financial Services','Credit Services','financial'],['Technology','Transaction & Payment Processing Services','financial'],['Consumer Defensive','Confectioners','other'],['','','other']]){
+test('financial-sector activity selects the prescribed direct equity groups',()=>{
+ for(const [sector,industry,model] of [['Financial Services','Banks - Regional','bank'],['Financials','Insurance - Diversified','insurance'],['Financial Services','Insurance Brokers','insurance'],['Financial Services','Credit Services','credit'],['Banks','','financial'],['Financial Services','Thrifts','financial'],['Technology','Transaction & Payment Processing Services','financial'],['Consumer Defensive','Confectioners','other'],['','','other']]){
   assert.equal(sectorModel({sector,industry}),model);
  }
  const row=annual('2025-12-31',23000,{da:900,capex:1300,workingCapitalCashEffect:-18000});
- const r={...report,sector:'Financial Services',industry:'Credit Services',years:[row]};
+ const r={...report,sector:'Financial Services',industry:'Capital Markets',years:[row]};
  assert.equal(valuationSources(r).ownerEarnings,22600);
  assert.equal(valuationSources(r).workingCapitalCashEffect,-18000);
  const missing=historicalOwnerEarnings({...r,years:[{...row,capex:null,workingCapitalCashEffect:null}]})[0];
@@ -44,7 +44,7 @@ test('growth averages independent available signals and falls back to earnings o
  const r={...report,years:[annual('2020-12-31',100),annual('2024-12-31',100*1.1**4,{revenue:400*1.13**4,workingCapitalCashEffect:100*1.041**4-100*1.1**4})]};
  const blended=historicalGrowthBand(r);
  close(blended.suggested,(.1+.13+.041)/3); assert.equal(blended.diverges,false);
- const bank=historicalGrowthBand({...r,sector:'Banks'});
+ const bank=historicalGrowthBand({...r,sector:'Financial Services',industry:'Banks - Regional'});
  close(bank.suggested,.13); // Financial companies start from historical revenue growth.
  const poorCash=structuredClone(r); poorCash.years[1].workingCapitalCashEffect=-95;
  const fallback=historicalGrowthBand(poorCash);

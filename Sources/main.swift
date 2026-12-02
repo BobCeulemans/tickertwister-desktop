@@ -31,73 +31,102 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         return FileManager.default.urls(for:.applicationSupportDirectory,in:.userDomainMask)[0].appendingPathComponent("Tickertwister",isDirectory:true)
     }
     lazy var profiles=ProfileStore(root:supportDirectory.appendingPathComponent("Profiles",isDirectory:true))
-    var aiKey: String?
+    var aiKeys: [AIProvider:String] = [:]
     var aiBusy=false
     let aiSession: URLSession = {
-        let c=URLSessionConfiguration.ephemeral
-        c.timeoutIntervalForRequest=240;c.timeoutIntervalForResource=300
-        return URLSession(configuration:c)
+        let config=URLSessionConfiguration.ephemeral
+        config.timeoutIntervalForRequest=240
+        config.timeoutIntervalForResource=300
+        config.urlCache=nil
+        config.httpShouldSetCookies=false
+        config.urlCredentialStorage=nil
+        return URLSession(configuration:config, delegate:AIConnectionDelegate(), delegateQueue:nil)
     }()
     @objc func showLicense(){if let url=Bundle.main.resourceURL?.appendingPathComponent("Source"){NSWorkspace.shared.open(url)}}
-    func aiInterpret(_ body:[String:Any],_ id:Int){
-        let outputLanguage=body["language"] as? String ?? "en"
-        guard Localization.languages.contains(outputLanguage) else {reply(id,false,["error":"INVALID_LANGUAGE"]);return}
+
+    private func providerKey(_ provider:AIProvider, language:String, edit:Bool = false) throws -> String {
+        func text(_ key:String)->String { Localization.text(key,language) }
+        func failure(_ key:String)->NSError { NSError(domain:"AI",code:1,userInfo:[NSLocalizedDescriptionKey:text(key)]) }
+        if !edit {
+            if let key=aiKeys[provider] {return key}
+            if profiles.active != nil, let saved=try profiles.loadAPIKey(provider) {
+                aiKeys[provider]=saved
+                return saved
+            }
+        }
+        let alert=NSAlert()
+        alert.messageText=provider.name+" · API"
+        alert.informativeText=text("Enter the API key for this provider. A local account can save it in Keychain.")
+        let accessory=NSView(frame:NSRect(x:0,y:0,width:400,height:70))
+        let field=NSSecureTextField(frame:NSRect(x:0,y:38,width:400,height:28))
+        field.placeholderString=provider.name+" API"
+        field.useWorkspaceInputColors()
+        accessory.addSubview(field)
+        let remember=NSButton(checkboxWithTitle:text("Save in macOS Keychain"),target:nil,action:nil)
+        remember.frame=NSRect(x:0,y:0,width:400,height:28)
+        remember.isEnabled=profiles.active != nil
+        accessory.addSubview(remember)
+        alert.accessoryView=accessory
+        alert.addButton(withTitle:text("Use key"))
+        alert.addButton(withTitle:text("Cancel"))
+        alert.window.initialFirstResponder=field
+        defer {field.stringValue=""}
+        guard alert.runModal() == .alertFirstButtonReturn else {throw failure("Cancelled; no API call.")}
+        let value=field.stringValue.trimmingCharacters(in:.whitespacesAndNewlines)
+        guard (16..<512).contains(value.utf8.count),
+              value.utf8.allSatisfy({ (33...126).contains($0) }) else {throw failure("Invalid key format.")}
+        if remember.state == .on {try profiles.saveAPIKey(value,provider:provider)}
+        else if edit && profiles.active != nil {try profiles.forgetAPIKey(provider)}
+        aiKeys[provider]=value
+        return value
+    }
+
+    private func aiInterpret(_ body:[String:Any],_ id:Int){
+        let language=body["language"] as? String ?? "en"
         let uiLanguage=body["uiLanguage"] as? String ?? Localization.current
-        func text(_ key:String)->String{Localization.text(key,uiLanguage)}
-        func fail(_ a:String,_ b:String){reply(id,false,["error":text(b)])}
-        guard !aiBusy else{fail("AI-aanvraag loopt al.","An AI request is already running.");return}
-        guard let request=body["request"] as? [String:Any],
-              let model=request["model"] as? String,["gpt-6-luna","gpt-6.1-sol","gpt-6-astra"].contains(model),request["store"] as? Bool == false,
-              let limit=request["max_output_tokens"] as? Int,[4096,8192,16384].contains(limit),request["tools"] == nil,
-              let reasoning=request["reasoning"] as? [String:Any],let effort=reasoning["effort"] as? String,["low","medium","high"].contains(effort),
-              let input=request["input"] as? String,input.utf8.count<=64000,
-              let context=body["context"] as? [String:Any],
-              let contextData=try? JSONSerialization.data(withJSONObject:context),contextData.count<=64000,
-              let encoded=try? JSONSerialization.data(withJSONObject:request),encoded.count<96000 else{
-            fail("Ongeldige AI-aanvraag.","Invalid AI request.");return
-        }
-        if aiKey == nil && profiles.active != nil {
-            do {aiKey=try profiles.loadAPIKey()}catch{fail("Sleutelhanger niet toegankelijk. Ontgrendel deze via macOS of gebruik Vergeet API-sleutel om opnieuw te beginnen.","Keychain unavailable. Unlock it in macOS or use Forget API key to start again.");return}
-        }
-        if aiKey == nil {
-            let alert=NSAlert();alert.messageText="OpenAI API · AI-AIC"
-            alert.informativeText=text("Enter your own API key. This paid request sends the displayed financial data to OpenAI. Optionally select Save in Keychain. The key is additionally encrypted for this account. Without an account it stays in memory only.")
-            let accessory=NSView(frame:NSRect(x:0,y:0,width:400,height:70))
-            let field=NSSecureTextField(frame:NSRect(x:0,y:38,width:400,height:28));field.placeholderString="OpenAI API key";field.useWorkspaceInputColors();accessory.addSubview(field)
-            let remember=NSButton(checkboxWithTitle:text("Save in macOS Keychain"),target:nil,action:nil);remember.frame=NSRect(x:0,y:0,width:400,height:28);remember.isEnabled=profiles.active != nil;accessory.addSubview(remember);alert.accessoryView=accessory
-            alert.addButton(withTitle:text("Use key"));alert.addButton(withTitle:text("Cancel"))
-            alert.window.initialFirstResponder=field
-            guard alert.runModal()==NSApplication.ModalResponse.alertFirstButtonReturn else{fail("Geannuleerd; geen API-aanroep.","Cancelled; no API call.");return}
-            let key=field.stringValue.trimmingCharacters(in:.whitespacesAndNewlines);field.stringValue=""
-            guard key.hasPrefix("sk-"),key.count>=20,key.count<512,!key.contains("\n") else{fail("Ongeldige sleutelvorm.","Invalid key format.");return}
-            if remember.state == .on {do{try profiles.saveAPIKey(key)}catch{fail("Bewaren in sleutelhanger mislukt; geen API-aanvraag verstuurd.","Could not save to Keychain; no API request sent.");return}}
-            aiKey=key
-        }
+        func text(_ key:String)->String { Localization.text(key,uiLanguage) }
+        func fail(_ key:String){reply(id,false,["error":text(key)])}
+        guard !aiBusy else {fail("An AI request is already running.");return}
+        guard Localization.languages.contains(language), let provider=AIProvider.selected(body["provider"]),
+              let parameters=body["request"] as? [String:Any], let model=parameters["model"] as? String, provider.models.contains(model),
+              let limit=parameters["max_output_tokens"] as? Int, let reasoning=parameters["reasoning"] as? [String:Any],
+              let effort=reasoning["effort"] as? String,
+              let context=body["context"] as? [String:Any], let companies=context["companies"] as? [[String:Any]], (1...4).contains(companies.count),
+              let encoded=try? JSONSerialization.data(withJSONObject:context), encoded.count<=64000
+        else {fail("Invalid AI request.");return}
+        let request:URLRequest
         aiBusy=true
-        var req=URLRequest(url:URL(string:"https://api.openai.com/v1/responses")!)
-        req.httpMethod="POST";req.httpBody=encoded
-        req.setValue("application/json",forHTTPHeaderField:"Content-Type")
-        req.setValue("Bearer \(aiKey!)",forHTTPHeaderField:"Authorization")
-        aiSession.dataTask(with:req){[weak self] data,response,error in
+        do {
+            let key=try providerKey(provider,language:uiLanguage)
+            request=try provider.request(parameters,key:key)
+        } catch {aiBusy=false;reply(id,false,["error":(error as? AIReplyError)?.rawValue ?? error.localizedDescription]);return}
+        aiSession.dataTask(with:request){[weak self] data,response,error in
             DispatchQueue.main.async {
-                guard let self=self else{return};self.aiBusy=false
-                func failed(_ a:String,_ b:String){self.reply(id,false,["error":text(b)])}
-                guard error==nil else{failed("Netwerkfout of timeout. Geen automatische herhaling; de aanvraag kan al kosten hebben gemaakt.","Network error or timeout. No automatic retry; this request may already have incurred costs.");return}
+                guard let self else{return}
+                self.aiBusy=false
+                func failed(_ key:String){self.reply(id,false,["error":text(key)])}
+                guard error==nil else{failed("Network error or timeout. No automatic retry; this request may already have incurred costs.");return}
                 let status=(response as? HTTPURLResponse)?.statusCode ?? 0
-                guard status==200 else{
-                    if status==401{self.aiKey=nil;failed("API-sleutel geweigerd. Probeer een geldige sleutel.","API key rejected. Enter a valid key.")}
-                    else if status==403 || status==404 {failed("Dit model is niet beschikbaar voor jouw API-project. Kies zelf een ander model; er wordt niet automatisch opnieuw geprobeerd.","This model is unavailable to your API project. Select another model yourself; no automatic retry.")}
-                    else if status==429{failed("API-limiet of tegoed ontoereikend. Controleer je API-account.","API limit or insufficient credit. Check your API account.")}
-                    else{failed("OpenAI-aanvraag mislukt (HTTP \(status)). Geen automatische herhaling.","OpenAI request failed (HTTP \(status)). No automatic retry.")};return
+                guard status==200 else {
+                    switch status {
+                    case 401: self.aiKeys[provider]=nil;failed("API key rejected. Enter a valid key.")
+                    case 403,404: failed("This model is unavailable to your API project. Select another model yourself; no automatic retry.")
+                    case 429: failed("API limit or insufficient credit. Check your API account.")
+                    default: self.reply(id,false,["error":"\(provider.name) · HTTP \(status)"])
+                    }
+                    return
                 }
-                guard let data=data,data.count<200000,let result=try? JSONSerialization.jsonObject(with:data) as? [String:Any] else{failed("Ongeldig API-antwoord.","Invalid API response.");return}
-                var returned=result
-                if result["status"] as? String == "completed" {
-                    let record:[String:Any]=["id":UUID().uuidString,"input":context,"language":outputLanguage,"response":result,"createdAt":ISO8601DateFormatter().string(from:Date()),"translationOf":body["translationOf"] as? String ?? NSNull(),"settings":["model":model,"effort":effort,"limit":limit]]
+                guard let data, data.count<200000, let json=(try? JSONSerialization.jsonObject(with:data)) as? [String:Any] else{failed("Invalid API response.");return}
+                do {
+                    let result=try provider.normalize(json,requestedModel:model)
+                    let record:[String:Any]=["id":UUID().uuidString,"input":context,"language":language,"response":result,
+                                             "createdAt":ISO8601DateFormatter().string(from:Date()),"translationOf":body["translationOf"] as? String ?? NSNull(),
+                                             "settings":["provider":provider.name,"model":model,"effort":provider == .openai ? effort : "","limit":limit] as [String:Any]]
+                    var returned=result
                     returned["_archiveRecord"]=record
                     do {try self.saveAIRecord(record)} catch {returned["_archiveError"]="ARCHIVE_SAVE_FAILED"}
-                }
-                self.reply(id,true,returned)
+                    self.reply(id,true,returned)
+                } catch {self.reply(id,false,["error":(error as? AIReplyError)?.rawValue ?? "AI_INVALID_OUTPUT"])}
             }
         }.resume()
     }
@@ -245,8 +274,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         let resource=code=="nl" ? "Handleiding":"User-Guide-"+code.uppercased()
         if let url=Bundle.main.url(forResource:resource,withExtension:"pdf"){NSWorkspace.shared.open(url)}
     }
-    @objc func showEnglishHelp(){if let url=Bundle.main.url(forResource:"User-Guide-EN",withExtension:"pdf"){NSWorkspace.shared.open(url)}}
-    @objc func showHelp(){if let url=Bundle.main.url(forResource:"Handleiding",withExtension:"pdf") ?? Bundle.main.url(forResource:"Handleiding",withExtension:"html"){NSWorkspace.shared.open(url)}}
     func dispatch(_ name:String,_ object:Any?=nil){
         var detail="null"
         if let object=object,let data=try? JSONSerialization.data(withJSONObject:object,options:[.fragmentsAllowed]),let text=String(data:data,encoding:.utf8){detail=text}
@@ -323,7 +350,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
     }
     func reply(_ id:Int,_ ok:Bool,_ object:Any){
         guard let data=try? JSONSerialization.data(withJSONObject:object,options:[.fragmentsAllowed]) else{return}
-        webView.evaluateJavaScript("window.__tickertwisterReply(\(id),\(ok ? "true":"false"),'\(data.base64EncodedString())');",completionHandler:nil)
+        replyJSON(id, ok, String(decoding: data, as: UTF8.self))
+    }
+    private func replyJSON(_ id: Int, _ ok: Bool, _ json: String) {
+        webView.callAsyncJavaScript("window.__tickertwisterReply(id, ok, json)",
+            arguments: ["id": id, "ok": ok, "json": json], in: nil, in: .page, completionHandler: nil)
     }
     func confirmDiscardResearch()->Bool {
         if aiBusy && !testing {
@@ -352,38 +383,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         try FileManager.default.createDirectory(at:directory,withIntermediateDirectories:true,attributes:[.posixPermissions:0o700])
         return directory.appendingPathComponent("research.json")
     }
-    func loadCompanyIcon(_ website:String,id:Int){
-        guard let url=URL(string:website),["http","https"].contains(url.scheme ?? ""),let host=url.host,
-          host.range(of:"^[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*\\.[A-Za-z]{2,63}$",options:.regularExpression) != nil,
-          !host.hasSuffix(".local"),!host.hasSuffix(".internal"),url.port==nil,url.user==nil,url.password==nil else{reply(id,false,["error":"NO_LOGO"]);return}
-        let root="https://"+host
-        var candidates=[root+"/apple-touch-icon.png",root+"/favicon.ico"]
-        if host=="www.coca-colacompany.com" || host=="coca-colacompany.com" {
-            candidates.insert("https://www.coca-colacompany.com/content/dam/corporate/us/en/tccc/home/carousel/tccc-icon.jpg",at:0)
-        }
-        func attempt(_ index:Int){
-            guard index<candidates.count,let target=URL(string:candidates[index]) else{self.reply(id,false,["error":"NO_LOGO"]);return}
-            var request=URLRequest(url:target);request.timeoutInterval=5
-            self.session.dataTask(with:request){data,response,error in DispatchQueue.main.async {
-                guard error==nil,let http=response as? HTTPURLResponse,http.statusCode==200,http.url?.scheme=="https",
-                  let finalHost=http.url?.host,(finalHost==host || finalHost=="www."+host || "www."+finalHost==host),
-                  let data=data,data.count<2_000_000,let bitmap=NSBitmapImageRep(data:data),bitmap.pixelsWide<=2048,bitmap.pixelsHigh<=2048,
-                  let png=bitmap.representation(using:.png,properties:[:]) else{attempt(index+1);return}
-                self.reply(id,true,["image":"data:image/png;base64,"+png.base64EncodedString(),"source":http.url!.absoluteString])
-            }}.resume()
-        }
-        attempt(0)
-    }
-
-    func allowed(_ url:URL)->Bool {
-        guard url.scheme=="https",url.user==nil,url.password==nil,url.port==nil else { return false }
-        switch url.host {
-        case "www.sec.gov": return url.path=="/files/company_tickers.json" && url.query==nil
-        case "data.sec.gov": return url.path.range(of:"^/api/xbrl/companyfacts/CIK[0-9]{10}\\.json$",options:.regularExpression) != nil && url.query==nil
-        case "query1.finance.yahoo.com": return url.path.range(of:"^/v8/finance/chart/[A-Z0-9][A-Z0-9.\\-]{0,19}$",options:.regularExpression) != nil && url.query=="interval=1d&range=5d"
-        default:return false
-        }
-    }
     func userContentController(_ controller:WKUserContentController,didReceive message:WKScriptMessage){
         guard message.frameInfo.isMainFrame,message.webView===webView,
               message.frameInfo.request.url?.isFileURL==true,
@@ -401,7 +400,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
             do {if !(try profiles.accounts()).isEmpty && profiles.active==nil {reply(id,false,["error":"PROFILE_LOCKED"]);return}}
             catch{reply(id,false,["error":"ACCOUNT_INDEX_INVALID"]);return}
         }
-        if ["research-load","research-save","ai-archive-list","ai-archive-save","ai-archive-delete","research-import-apply"].contains(action) {
+        if ["ai-archive-list","ai-archive-save","ai-archive-delete"].contains(action) {
             do { try recoverResearchTransfer() } catch { reply(id, false, ["error":"TRANSFER_RECOVERY_FAILED"]); return }
         }
         switch action {
@@ -423,37 +422,42 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
             }catch{reply(id,false,["error":"ARCHIVE_READ_FAILED"])}
         case "ai-archive-save":
             do {guard let record=body["record"] as? [String:Any] else{throw NSError(domain:"AI_ARCHIVE",code:1)};try saveAIRecord(record);reply(id,true,["saved":true])}catch{reply(id,false,["error":"ARCHIVE_SAVE_FAILED"])}
-        case "ai-clear":
-            aiKey=nil
-            do{if profiles.active != nil {try profiles.forgetAPIKey()};reply(id,true,["done":true])}catch{reply(id,false,["error":"KEYCHAIN_DELETE_FAILED"])}
-        case "company-logo":
-            guard let website=body["website"] as? String else{reply(id,false,["error":"NO_LOGO"]);return}
-            loadCompanyIcon(website,id:id)
+        case "ai-configure-key", "ai-clear":
+            guard !aiBusy else {
+                reply(id,false,["error":Localization.text("An AI request is already running.")]);return
+            }
+            guard let provider=AIProvider.selected(body["provider"]) else {reply(id,false,["error":Localization.text("Invalid AI request.")]);return}
+            aiBusy=true
+            defer {aiBusy=false}
+            do {
+                if action=="ai-clear" {
+                    if profiles.active != nil {try profiles.forgetAPIKey(provider)}
+                    aiKeys[provider]=nil
+                } else {
+                    _=try providerKey(provider,language:body["uiLanguage"] as? String ?? Localization.current,edit:true)
+                }
+                reply(id,true,["done":true])
+            } catch {reply(id,false,["error":error.localizedDescription])}
         case "ui-state":
             uiCanSave=body["canSave"] as? Bool ?? false;uiCanPrint=body["canPrint"] as? Bool ?? false;uiHasAnalysis=body["hasAnalysis"] as? Bool ?? false;uiBusy=body["busy"] as? Bool ?? false
             reply(id,true,["done":true])
         case "research-dirty": researchDirty=body["dirty"] as? Bool ?? false;reply(id,true,["done":true])
         case "research-load":
             do {
-                let url=try researchURL()
-                if FileManager.default.fileExists(atPath:url.path){
-                    let attrs=try FileManager.default.attributesOfItem(atPath:url.path)
-                    guard ((attrs[.size] as? NSNumber)?.intValue ?? Int.max)<5_000_100 else{reply(id,false,["error":"INVALID_DESK"]);return}
-                    guard let content=String(data:try readPrivate(url),encoding:.utf8) else{throw profiles.failure("INVALID_DESK")}
-                    reply(id,true,["content":content])
-                }else{reply(id,true,["content":NSNull()])}
+                let snapshot = try researchStorage(at: researchURL()).load()
+                reply(id, true, ["content": snapshot.content as Any? ?? NSNull(), "revision": snapshot.revision])
             }catch{reply(id,false,["error":"DESK_READ_FAILED"])}
         case "research-save":
-            guard let content=body["content"] as? String,let data=content.data(using:.utf8),data.count<5_000_000,
+            guard let revision=body["revision"] as? String,let content=body["content"] as? String,let data=content.data(using:.utf8),data.count<5_000_000,
                   let object=(try? JSONSerialization.jsonObject(with:data)) as? [String:Any],object["format"] as? String=="tickertwister-research",object["version"] as? Int==1,
                   let entries=object["entries"] as? [[String:Any]],entries.count<=30 else{reply(id,false,["error":"INVALID_DESK"]);return}
             do {
-                let url=try researchURL(),backup=url.appendingPathExtension("backup")
-                if FileManager.default.fileExists(atPath:url.path){try Data(contentsOf:url).write(to:backup,options:.atomic);try FileManager.default.setAttributes([.posixPermissions:0o600],ofItemAtPath:backup.path)}
-                try writePrivate(data,to:url)
-                try FileManager.default.setAttributes([.posixPermissions:0o600],ofItemAtPath:url.path)
-                reply(id,true,["saved":true])
-            }catch{reply(id,false,["error":"DESK_SAVE_FAILED"])}
+                let savedRevision = try researchStorage(at: researchURL()).save(data, expectedRevision: revision)
+                reply(id,true,["saved":true,"revision":savedRevision])
+            } catch {
+                let code = error.localizedDescription == "DOSSIER_CHANGED" ? "DOSSIER_CHANGED" : "DESK_SAVE_FAILED"
+                reply(id,false,["error":code])
+            }
         case "analyse":
             if testing,let i=CommandLine.arguments.firstIndex(of:"--analysis-fixture"),CommandLine.arguments.count>i+1,
                let data=try? Data(contentsOf:URL(fileURLWithPath:CommandLine.arguments[i+1])),let fixture=try? JSONSerialization.jsonObject(with:data){reply(id,true,fixture);return}
@@ -474,24 +478,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
             DispatchQueue.main.asyncAfter(deadline:.now()+150){if self.engineProcesses[token]?.isRunning == true {self.engineProcesses[token]?.terminate()}}
             DispatchQueue.global(qos:.userInitiated).async {
                 let data=pipe.fileHandleForReading.readDataToEndOfFile();process.waitUntilExit()
+                let json = data.count < 5_000_000 ? String(data: data, encoding: .utf8) : nil
                 DispatchQueue.main.async {
                     self.engineProcesses.removeValue(forKey:token)
-                    guard data.count<5_000_000,let object=try? JSONSerialization.jsonObject(with:data) else {self.reply(id,false,["error":"YAHOO_UNAVAILABLE"]);return}
-                    self.reply(id,true,object)
+                    guard let json else {self.reply(id,false,["error":"YAHOO_UNAVAILABLE"]);return}
+                    self.replyJSON(id, true, json)
                 }
             }
-        case "fetch":
-            guard let text=body["url"] as? String,let url=URL(string:text),allowed(url) else{reply(id,false,["error":"URL_NOT_ALLOWED"]);return}
-            var request=URLRequest(url:url)
-            request.setValue("TickertwisterDesktop/1.0 (+https://tickertwister-investor-bob.arcane-berry-6457.chatgpt.site)",forHTTPHeaderField:"User-Agent")
-            request.setValue("application/json",forHTTPHeaderField:"Accept")
-            session.dataTask(with:request){[weak self] data,response,error in
-                DispatchQueue.main.async {
-                    guard let self=self else{return}
-                    guard error==nil,let response=response as? HTTPURLResponse,response.statusCode==200,let finalURL=response.url,self.allowed(finalURL),let data=data,data.count<25_000_000,let object=try? JSONSerialization.jsonObject(with:data) else{self.reply(id,false,["error":"DATA_UNAVAILABLE"]);return}
-                    self.reply(id,true,object)
-                }
-            }.resume()
         case "print":
             guard let html=body["html"] as? String else {reply(id,false,["error":"PRINT_FAILED"]);return}
             preparePrint(html,id:id)

@@ -159,8 +159,18 @@ class FinAnalysis(OriginalAnalysisRules):
         try:
             from datetime import date
             dividends = self.stock.get_dividends()
-            yearly = dividends.resample('YE').sum()
+            amounts = dividends['Dividends'] if isinstance(dividends, pd.DataFrame) else dividends
+            yearly = amounts.resample('YE').sum()
             yearly = yearly[yearly.index.year < date.today().year].tail(4)
+            if isinstance(dividends, pd.DataFrame):
+                # yfinance can return events with an explicit payout currency.
+                # Only compare amounts in the reported currency within the years scored.
+                events = dividends[dividends.index.year.isin(yearly.index.year)]
+                currency = self.data.get('financialCurrency')
+                if not currency or not events['currency'].eq(currency).fillna(False).all():
+                    raise ValueError('Incomparable dividend currencies')
+                if events['Dividends'].map(number).isna().any():
+                    raise ValueError('Incomplete dividend amounts')
             vals = [number(v) for v in yearly]
             if len(vals) < 4 or any(v is None for v in vals): raise ValueError('Incomplete dividend history')
         except Exception:

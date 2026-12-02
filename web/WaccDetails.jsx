@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
+import {EquityPremiumNote} from './ValuationNotes.jsx';
 import {dateLabel} from './presentation.mjs';
 import {treasuryReference} from './valuation.mjs';
 
@@ -28,8 +29,8 @@ export default function WaccDetails({wacc:w,field,t,currency}){
      {row('D/V',pct(w.debtWeight),'D / (E + D)')}
     </>}
     {row('Rf',pct(w.riskFree),<>{treasury?<a href={treasury.url} target="_blank" rel="noreferrer">{treasury.label} ↗</a>:currency} · {dateLabel(w.riskObservation?.date,t.language)}</>)}
-    {row('β',precision(w.beta),w.personalBeta?term('Personal beta (optional)'):term('Beta (5Y monthly)'))}
-    {row('ERP',pct(w.premium),t('Assumed equity risk premium'))}
+    {row('β',precision(w.beta),w.personalBeta?term('Personal beta (optional)'):term('Beta (5Y monthly)')+' · '+precision(w.reportedBeta)+(w.betaFloored?' · '+t('Model floor')+' 1.0':''))}
+    {row('ERP',pct(w.premium),<EquityPremiumNote erp={w.erp} t={t}/>)}
     {row('Rₑ',pct(w.equityCost),'Rf + β × ERP')}
     {!w.equityOnly&&<>
      {row(term('Interest expense'),money(w.interest),asOf)}
@@ -40,6 +41,6 @@ export default function WaccDetails({wacc:w,field,t,currency}){
     </>}
    </tbody></table></div>
   <div className="input-grid">{field('waccBeta',term('Personal beta (optional)'))}</div>
-  <p>{t('An empty beta field uses Yahoo’s five-year monthly beta.')}</p>
+  <p>{w.equityOnly?t('The model uses the greater of Yahoo’s reported beta and 1.0. A personal beta takes precedence. If Yahoo supplies no beta, enter one to calculate CAPM.'):t('An empty beta field uses Yahoo’s five-year monthly beta.')}</p>
  </details>;
 }

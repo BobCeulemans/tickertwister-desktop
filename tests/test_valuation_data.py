@@ -57,6 +57,41 @@ class TreasuryTests(unittest.TestCase):
                 raise AssertionError('A recent checked cache should be reused')
             self.assertEqual(treasury_yield(cache_hit, folder, self.saturday + timedelta(minutes=10)), latest)
 
+    def test_current_official_friday_rate_needs_no_second_provider_on_weekend(self):
+        urls = []
+        def fetch(url):
+            urls.append(url)
+            return self.treasury
+        with tempfile.TemporaryDirectory() as folder:
+            latest = treasury_yield(fetch, folder, self.saturday)
+        self.assertEqual(latest['date'], '2026-11-20')
+        self.assertEqual(len(urls), 1)
+        self.assertIn('home.treasury.gov', urls[0])
+
+    def test_previous_close_is_current_in_new_york_morning_including_dst(self):
+        examples = [
+            ('2026-07-13T15:00:00+00:00', '07/10/2026'),  # Monday, 11 am EDT
+            ('2026-12-02T16:00:00+00:00', '12/01/2026'),  # Wednesday, 11 am EST
+        ]
+        for timestamp, previous in examples:
+            with self.subTest(timestamp=timestamp), tempfile.TemporaryDirectory() as folder:
+                urls = []
+                def fetch(url):
+                    urls.append(url)
+                    return f'Date,10 Yr\n{previous},5.06\n'
+                result = treasury_yield(fetch, folder, datetime.fromisoformat(timestamp))
+                self.assertEqual(result['yield'], 5.06)
+                self.assertEqual(urls, [
+                    'https://home.treasury.gov/resource-center/data-chart-center/interest-rates/'
+                    'daily-treasury-rate-archives/par-yield-curve-rates-2026.csv'])
+
+    def test_afternoon_checks_fred_when_official_rate_is_from_yesterday(self):
+        friday = datetime(2026, 11, 20, 17, tzinfo=timezone.utc)  # noon EST
+        with tempfile.TemporaryDirectory() as folder:
+            result = treasury_yield(self.feeds('Date,10 Yr\n11/19/2026,5.04\n',
+                                               'DATE,DGS10\n2026-11-20,5.10\n'), folder, friday)
+            self.assertEqual((result['date'], result['sourceID']), ('2026-11-20', 'fred'))
+
     def test_newer_fred_observation_wins_and_treasury_has_priority_on_same_date(self):
         fred = self.fred + '2026-11-20,4.91\n'
         with tempfile.TemporaryDirectory() as folder:
@@ -104,9 +139,9 @@ class TreasuryTests(unittest.TestCase):
 
     def test_year_boundary_can_read_previous_year_official_series(self):
         def fetch(url):
-            if '/2025/all?' in url:
+            if url.endswith('/par-yield-curve-rates-2025.csv'):
                 return 'Date,10 Yr\n12/31/2025,4.25\n'
-            if '/2026/all?' in url:
+            if url.endswith('/par-yield-curve-rates-2026.csv'):
                 return 'Date,10 Yr\n'
             raise OSError('offline')
         with tempfile.TemporaryDirectory() as folder:

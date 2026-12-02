@@ -289,16 +289,6 @@ class OriginalAnalysisRules:
             website = ''
             return website
 
-    def logoUrl(self):
-        """ URL Company's Logo """
-        data = self.data
-        try:
-            logoUrl = data['logo_url']
-            return logoUrl
-        except KeyError:
-            logoUrl = ''
-            return logoUrl
-
     def businessSector(self):
         """ Business sector """
         data = self.data

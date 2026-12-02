@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import Foundation
+import Security
 @main struct ProfileStoreTests {
  static func check(_ value: @autoclosure () throws -> Bool) throws { let result=try value();precondition(result) }
  static func main() throws {
@@ -92,10 +93,36 @@ import Foundation
   try cleaned.login(other.id, credential)
   try cleaned.deleteActive(password: credential)
   try check(cleaned.accounts().isEmpty && removedKeys == [first.id, other.id])
+  // Both copies can be open while their password dialogs are displayed.
+  let shared = root.appendingPathComponent("concurrent")
+  let firstCopy = ProfileStore(root: shared, removeAccountKey: { _ in })
+  let secondCopy = ProfileStore(root: shared, removeAccountKey: { _ in })
+  try firstCopy.create("Original", credential)
+  let id = firstCopy.active!.id
+  try secondCopy.login(id, credential)
+  try secondCopy.renameActive(to: "New name", password: credential)
+  let newPassword = "new test password only"
+  try firstCopy.changePassword(newPassword)
+  try check(firstCopy.accounts().first?.name == "New name")
+  do { try secondCopy.changePassword("another test password"); fatalError("stale password change accepted") } catch {}
+  try secondCopy.login(id, newPassword)
+  try secondCopy.deleteActive(password: newPassword)
+  do { try firstCopy.changePassword(credential); fatalError("password change accepted after deletion") } catch {}
+  // Legacy OpenAI service and account identifiers remain readable; other providers use disjoint entries.
+  let services = try AIProvider.allCases.map { try changed.keychainQuery($0)[kSecAttrService as String] as! String }
+  precondition(services.first == "be.bobceulemans.tickertwister.openai.v5" && Set(services).count == 3)
+  try check(changed.keychainQuery(.gemini)[kSecAttrAccount as String] as? String == previous)
   // Optional isolated Keychain integration. Only this random account item is touched.
   if CommandLine.arguments.contains("--keychain") {
    try changed.saveAPIKey("sk-test-not-a-real-api-key")
    try check(changed.loadAPIKey()=="sk-test-not-a-real-api-key")
+   try changed.saveAPIKey("gemini-fixture-only",provider:.gemini)
+   try changed.saveAPIKey("claude-fixture-only",provider:.claude)
+   try changed.forgetAPIKey(.gemini)
+   try check(changed.loadAPIKey(.gemini)==nil)
+   try check(changed.loadAPIKey(.claude)=="claude-fixture-only")
+   try check(changed.loadAPIKey()=="sk-test-not-a-real-api-key")
+   try changed.forgetAPIKey(.claude)
    try changed.forgetAPIKey();try check(changed.loadAPIKey()==nil)
   }
   print("PASS: strict path identifiers, account-index validation, encryption, locked access, wrong password, relaunch, password change, profile isolation, tamper detection, associated context, atomic migration rollback, legacy preservation, authenticated rename and removal, recovery and isolated Keychain cleanup" )

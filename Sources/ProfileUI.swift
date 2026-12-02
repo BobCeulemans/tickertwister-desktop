@@ -16,7 +16,10 @@ extension AppDelegate {
         let list=usesProfiles ? try profiles.accounts():[]
         return ["accounts":list.map{["id":$0.id,"name":$0.name]},"active":profiles.active.map{["id":$0.id,"name":$0.name]} as Any? ?? NSNull(),"testing":testing && !profileTesting]
     }
-    func readPrivate(_ url:URL) throws -> Data {try profiles.active != nil && usesProfiles ? profiles.read(url):Data(contentsOf:url)}
+    func decodePrivate(_ data: Data, at url: URL) throws -> Data {
+        try profiles.active != nil && usesProfiles ? profiles.unseal(data, context: url.lastPathComponent) : data
+    }
+    func readPrivate(_ url:URL) throws -> Data {try decodePrivate(Data(contentsOf: url), at: url)}
     func writePrivate(_ data:Data,to url:URL) throws {
         if profiles.active != nil && usesProfiles {try profiles.write(data,to:url)}else{try data.write(to:url,options:.atomic);try FileManager.default.setAttributes([.posixPermissions:0o600],ofItemAtPath:url.path)}
     }
@@ -28,7 +31,7 @@ extension AppDelegate {
             guard !aiBusy,engineProcesses.isEmpty,printView==nil else{throw profiles.failure(text("Wacht tot de lopende analyse of afdruk klaar is.","Wait for the current analysis or print job to finish."))}
             guard !researchDirty else{throw profiles.failure(text("Bewaar eerst je dossierwijzigingen.","Save your dossier changes first."))}
             if action=="profile-lock" {
-                aiKey=nil;profiles.lock();pendingOpen=nil
+                aiKeys.removeAll();profiles.lock();pendingOpen=nil
                 reply(id,true,["done":true]);webView.reload();return
             }
             if action=="profile-rename" || action=="profile-delete" {
@@ -54,7 +57,7 @@ extension AppDelegate {
                 guard dialog.runModal()==NSApplication.ModalResponse.alertFirstButtonReturn else{reply(id,true,["cancelled":true]);return}
                 if deleting {
                     try profiles.deleteActive(password:password.stringValue)
-                    aiKey=nil;pendingOpen=nil;researchDirty=false
+                    aiKeys.removeAll();pendingOpen=nil;researchDirty=false
                     let keyPrefix="tt-profile:"+account.id+":"
                     webView.callAsyncJavaScript("for(const key of Object.keys(localStorage))if(key.startsWith(prefix))localStorage.removeItem(key)",arguments:["prefix":keyPrefix],in:nil,in:.page){_ in self.webView.reload()}
                 }else{
@@ -101,12 +104,12 @@ extension AppDelegate {
                 guard let account=profiles.active,confirm.stringValue==repeatNew.stringValue else{throw profiles.failure(text("Wachtwoorden verschillen.","Passwords do not match."))}
                 try profiles.login(account.id,password.stringValue)
                 try profiles.changePassword(confirm.stringValue)
-                aiKey=nil;reply(id,true,try profileStatus());return
+                aiKeys.removeAll();reply(id,true,try profileStatus());return
             }else{
                 guard let account=body["account"] as? String else{throw profiles.failure("LOGIN_FAILED")}
                 try profiles.login(account,password.stringValue)
             }
-            aiKey=nil;researchDirty=false
+            aiKeys.removeAll();researchDirty=false
             reply(id,true,["done":true]);webView.reload()
         }catch{reply(id,false,["error":error.localizedDescription])}
     }

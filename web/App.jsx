@@ -1,5 +1,5 @@
 import packageMetadata from '../package.json';
-import {languageInfo,translator} from './i18n.mjs';
+import {formatNumber,translator} from './i18n.mjs';
 import MacShell from './MacShell.jsx';
 import {initialHistory,visit,move,forgetAnalysis} from './workspaceNavigation.mjs';
 import FocusHome from './FocusHome.jsx';
@@ -8,17 +8,16 @@ import AnalysisActions from './AnalysisActions.jsx';
 import RatioFormulas from './RatioFormulas.jsx';
 import {CompanyDescription,PriceHistory} from './CompanyDetails.jsx';
 import FindPanel from './FindPanel.jsx';
-import {tableScale} from './presentation.mjs';
+import {dateLabel,tableScale} from './presentation.mjs';
 import CurrencyNote from './CurrencyNote.jsx';
 import {profileStorage as localStorage} from './profileStorage.mjs';
 import ScoreEvidence from './CriterionEvidence.jsx';
-import {dateLabel,shortAmount,marketValue} from './presentation.mjs';
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright ©2026 Bob Ceulemans
 import WeightEditor from './WeightEditor.jsx';
 import {personalScore,validWeights} from './weights.mjs';
 import Fold from './Fold.jsx';
-import CompanyLogo from './CompanyLogo.jsx';
+import TickerBadge from './TickerBadge.jsx';
 import ResearchDesk from './ResearchDesk.jsx';
 import ValuationLab from './ValuationLab.jsx';
 import QualityReview from './QualityReview.jsx';
@@ -31,7 +30,7 @@ import {loadAnalysis} from './data.mjs';
 import {nativeCall} from './native.mjs';
 import {parseSaved,makeSaved,restoreValuation,refreshedValuationOptions,updateValuationScenarios} from './saved.mjs';
 'use client';
-import {useEffect,useState,useRef} from 'react';
+import {useEffect,useMemo,useState,useRef} from 'react';
 import {finite} from './finance.mjs';
 const buffettQuotes = [
  ["Our favorite holding period is forever.", "1988"],
@@ -70,8 +69,13 @@ export default function Home({preferences,onPreference}){
  const lang=preferences.language;
  const [history,setHistory]=useState(initialHistory);
  const historyRef=useRef(history);
- const scrollTask=useRef(0);
- function updateHistory(next){historyRef.current=next;setHistory(next);}
+ const scrollTask=useRef(0),refreshGeneration=useRef(0);
+ function updateHistory(next){
+  const previous=historyRef.current;
+  const from=previous.entries[previous.index],to=next.entries[next.index];
+  if(from.view!==to.view||from.ticker!==to.ticker)refreshGeneration.current++;
+  historyRef.current=next;setHistory(next);
+ }
  function currentPosition(){return capturePosition(historyRef.current.entries[historyRef.current.index].view);}
  function record(route,position=currentPosition()){updateHistory(visit(historyRef.current,route,position));}
  function restorePosition(route){
@@ -132,14 +136,14 @@ export default function Home({preferences,onPreference}){
  const [englishTerms,setEnglishTerms]=useState(()=>localStorage.getItem('tt-english-terms')==='true');
  const t=translator(lang,englishTerms);
  useEffect(()=>{localStorage.setItem('tt-english-terms',String(englishTerms));},[englishTerms]);
- const number=(v,digits=2)=>finite(v)?new Intl.NumberFormat(languageInfo(lang).locale,{minimumFractionDigits:digits,maximumFractionDigits:digits}).format(v):'—';
+ const number=(v,digits=2)=>formatNumber(v,lang,digits);
  const percent=v=>finite(v)?number(v*100)+'%':'—';
  const scaleFor=values=>{const m=Math.max(0,...values.filter(finite).map(Math.abs));return m>=1e12?[1e12,t("trillion")]:m>=1e9?[1e9,t("billion")]:m>=1e6?[1e6,t("million")]:m>=1e3?[1e3,t("thousand")]:[1,t("units")];};
  const compact=v=>{if(!finite(v))return '—';const [d,s]=scaleFor([v]);return number(v/d)+' '+s;};
  const errors={PRINT_FAILED:t("The report could not be printed. Please try again."),YAHOO_UNAVAILABLE:t("Yahoo Finance is temporarily unavailable or rate-limiting requests. Try again later."),ENGINE_UNAVAILABLE:t("The bundled analysis engine could not start. Reinstall the complete app."),ENGINE_BUSY:t("Two analyses are already running. Please wait."),NO_ANNUAL_DATA:t("Yahoo did not provide usable annual statements for this ticker."),CURRENCY_MISMATCH:t("Currency is missing or differs between the price/dividend and financial statements. No automatic currency conversion."),INVALID_SAVED:t("This file is not a valid Tickertwister analysis."),SAVE_FAILED:t("The file could not be saved."),INVALID_TICKER:t("Enter a valid ticker symbol."),TICKER_NOT_FOUND:t("This ticker is not in the SEC directory. Use a US SEC ticker such as AAPL, MSFT or KO."),UNSUPPORTED_GAAP:t("This company does not use the supported US-GAAP taxonomy. IFRS and foreign exchange listings are not yet supported."),NO_ANNUAL_USD:t("No usable annual US-GAAP figures in USD were found."),SEC_UNAVAILABLE:t("SEC is temporarily unavailable or limiting requests. Please try again later."),DATA_UNAVAILABLE:t("The data could not be retrieved. Please try again later."),INVALID_ASSUMPTIONS:t("Choose a discount rate above 0% and up to 50%, higher than terminal growth (0–10%). Annual growth must exceed −100%; no upper cap. Fill in all required fields; results must be finite."),NO_CASHFLOW:t("DCF needs positive free cash flow and a reported share count. You can enter your own normalized cash flow."),NO_DIVIDEND:t("No positive dividend per share reported; Gordon Growth is not applicable.")};
  useEffect(()=>{try{const q=(Number(localStorage.getItem('tt-quote')??-1)+1)%QUOTES.length;setQuote(q);localStorage.setItem('tt-quote',String(q));}catch{}const ticker=window.__tickertwisterTestTicker||new URLSearchParams(location.search).get('ticker');if(ticker){setSymbol(ticker);analyse(ticker,false);}},[]);
  async function analyse(ticker){const position=currentPosition();setWorkspaceView('analysis');setDeskOpen(false);const requestId=++requestSerial.current;setBusy(true);setError('');setReport(null);setLegacyValuation(false);setOpen(false);try{const data=await loadAnalysis(ticker);if(requestId!==requestSerial.current)return;record({view:'analysis',ticker:data.symbol},position);restorePosition({view:'analysis'});const options=optionsForReport(data);
-   showAnalysis(data,options);}catch(e){if(requestId===requestSerial.current){setError(e.message||'DATA_UNAVAILABLE');record({view:'overview'},position);setWorkspaceView('overview');restorePosition({view:'overview'});}}finally{if(requestId===requestSerial.current)setBusy(false);}}
+   showAnalysis(data,options);setSymbol('');}catch(e){if(requestId===requestSerial.current){setError(e.message||'DATA_UNAVAILABLE');record({view:'overview'},position);setWorkspaceView('overview');restorePosition({view:'overview'});}}finally{if(requestId===requestSerial.current)setBusy(false);}}
  function optionsForReport(data){
   const previous=openAnalyses.find(item=>item.report.symbol===data.symbol)||researchEntries.find(entry=>entry.saved.report.symbol===data.symbol)?.saved;
   if(previous)return refreshedValuationOptions(previous,data);
@@ -147,7 +151,7 @@ export default function Home({preferences,onPreference}){
   return {method:'dcf',scoreWeights,valuationInputs:inputs,valuationScenarios:valuationScenarios(inputs,data)};
  }
  function showAnalysis(data,options){
-  setReport(data);setSymbol(data.symbol);setScoreWeights(options.scoreWeights||{});setScratchpad(options.scratchpad||'');
+  setReport(data);setScoreWeights(options.scoreWeights||{});setScratchpad(options.scratchpad||'');
   setScoreOverrides(options.scoreOverrides||[]);setMethod(options.method);
   const restored=restoreValuation(data,options);setLegacyValuation(restored.legacy);
   setValuationInputs(restored.inputs);setLabScenarios(restored.scenarios);
@@ -185,12 +189,24 @@ export default function Home({preferences,onPreference}){
  async function saveReport(){if(deskOpen){document.querySelector('[data-action=desk-save]')?.click();return;}if(!report)return;try{await nativeCall('save',{filename:report.symbol+'-analyse.tickertwister',content:JSON.stringify(makeSaved(report,currentOptions),null,2)});}catch{setError('SAVE_FAILED');}}
  function reset(){record({view:'overview'});setWorkspaceView('overview');const q=(Number(localStorage.getItem('tt-quote')??-1)+1)%QUOTES.length;setQuote(q);localStorage.setItem('tt-quote',String(q));requestSerial.current++;setBusy(false);setReport(null);setError('');setDeskOpen(false);setOpen(false);window.scrollTo({top:0,behavior:'instant'});}
  const latest=report?.years.at(-1),score=report?.score,personal=report?personalScore(report,scoreWeights,scoreOverrides):null;
- const valuationValue=report?calculateValuation(report,valuationInputs,method):{};
+ const valuationValue=useMemo(()=>report?calculateValuation(report,valuationInputs,method):null,[report,valuationInputs,method]);
  function changeValuation(next){
   setLabScenarios(scenarios=>updateValuationScenarios(scenarios,valuationInputs,next,report));
   setValuationInputs(next);
  }
  const currentOptions={method,scoreWeights,scoreOverrides,scratchpad,valuationInputs,valuationScenarios:labScenarios};
+ const liveAnalysis=useRef(null);
+ liveAnalysis.current={report,options:currentOptions};
+ async function refreshAnalysis(){
+  const ticker=report.symbol,id=requestSerial.current,generation=++refreshGeneration.current;
+  const fresh=await loadAnalysis(ticker);
+  const route=historyRef.current.entries[historyRef.current.index];
+  const latest=liveAnalysis.current;
+  if(generation!==refreshGeneration.current||id!==requestSerial.current||route.view!=='analysis'||latest.report?.symbol!==ticker)return false;
+  if(fresh.symbol!==ticker||!Array.isArray(fresh.years)||!fresh.years.length||!fresh.score)throw Error('DATA_UNAVAILABLE');
+  showAnalysis(fresh,refreshedValuationOptions(latest,fresh));
+  return true;
+ }
  useEffect(()=>{if(report)storeOpen(makeSaved(report,currentOptions));},[report,method,valuationInputs,labScenarios,scoreWeights,scoreOverrides,scratchpad]);
  function navigate(view){
   if(!['overview','research','archive'].includes(view))return;
@@ -219,19 +235,19 @@ export default function Home({preferences,onPreference}){
  }
  return <><MacShell t={t} preferences={preferences} onPreference={onPreference} onBack={()=>browse(-1)} onForward={()=>browse(1)} canBack={history.index>0} canForward={history.index<history.entries.length-1} englishTerms={englishTerms} setEnglishTerms={setEnglishTerms} deskOpen={deskOpen} report={report} busy={busy} onHome={()=>navigate('overview')} onNew={reset} view={workspaceView} entries={researchEntries} openAnalyses={openAnalyses} onNavigate={navigate} onSwitch={openSession} onCloseAnalysis={closeAnalysis} onResearch={showResearch} onClose={closeResearch} onOpen={()=>nativeCall('open',{}).catch(()=>setError('INVALID_SAVED'))} onSave={saveReport} onPrint={printReport} expanded={open} onExpand={()=>{setOpen(!open);[...document.querySelectorAll('.analysis-view details')].reverse().forEach(el=>{el.open=!open;});}} version={packageMetadata.version}/><FindPanel t={t} viewKey={String(deskOpen)+report?.symbol}/><main className="mac-main" data-fetching={busy||queue.batch?.running||undefined}>
  <TickerBatchStatus queue={queue} t={t} errors={errors}/>
- <ResearchDesk ref={deskRef} mode={workspaceView} requestedEntry={requestedEntry} onEntries={setResearchEntries} onClose={closeResearch} visible={deskOpen} report={report} options={currentOptions} t={t} number={number} percent={percent}/>
+ <ResearchDesk ref={deskRef} mode={workspaceView} requestedEntry={requestedEntry} onEntries={setResearchEntries} visible={deskOpen} report={report} options={currentOptions} t={t} number={number} percent={percent}/>
  <div className="analysis-view" key={requestSerial.current} hidden={deskOpen}>
 
  {workspaceView==='overview'&&!busy&&<FocusHome t={t} symbol={symbol} setSymbol={setSymbol} onAnalyse={analyse} onBatch={queue.start} batchRunning={!!queue.batch?.running} error={error?(errors[error]||errors.DATA_UNAVAILABLE):''} quote={QUOTES[quote]} entries={researchEntries} onResearch={showResearch} onOpenAnalysis={openStored} onEntry={symbol=>{setRequestedEntry({symbol,nonce:Date.now()});showResearch();}}/>}
  {busy&&<section className="loading card" role="status" aria-live="polite"><div className="spinner"/><div className="eyebrow">{symbol}</div><h2>{t("Opening the financial statements.")}</h2><p>{t("Retrieving data, aligning fiscal years and calculating ratios…")}</p><p className="muted">{t("This may take up to two minutes.")}</p></section>}
- {report&&workspaceView==='analysis'&&<>{error&&<div className="error" role="alert">{errors[error]||errors.DATA_UNAVAILABLE}</div>}{report.savedAt&&<p className="saved-note">{t("Saved analysis — no fresh data retrieved.")} {dateLabel(report.savedAt,t.language)} <button onClick={()=>analyse(report.symbol)}>{t("Refresh data")}</button></p>}<section className="report-head"><div><div className="eyebrow">{report.symbol} · {report.source || 'SEC EDGAR (bewaard)'} · {report.currency}</div><h1 className="company-title"><CompanyLogo report={report} t={t}/><span>{report.name}</span></h1><p className="muted">{t("Fiscal years")} {dateLabel(report.years[0].end,t.language)} — {dateLabel(latest.end,t.language)}</p></div><span className="source-badge">{t("Reported figures, not estimates")}</span></section>
- <AnalysisActions key={report.symbol} t={t} notes={scratchpad} onNotes={setScratchpad} onPin={()=>deskRef.current?.saveCurrent()??Promise.reject(Error('DOSSIER_NOT_READY'))}/>
- <CompanyDescription report={report} t={t}/>
+ {report&&workspaceView==='analysis'&&<>{error&&<div className="error" role="alert">{errors[error]||errors.DATA_UNAVAILABLE}</div>}{report.savedAt&&<p className="saved-note">{t("Saved analysis — no fresh data retrieved.")} {dateLabel(report.savedAt,t.language)}</p>}<section className="report-head"><div><div className="eyebrow">{report.symbol} · {report.source || 'SEC EDGAR (bewaard)'} · {report.currency}</div><h1 className="company-title"><TickerBadge report={report}/><span>{report.name}</span></h1><p className="muted">{t("Fiscal years")} {dateLabel(report.years[0].end,t.language)} — {dateLabel(latest.end,t.language)}</p></div><span className="source-badge">{t("Reported figures, not estimates")}</span></section>
+ <AnalysisActions key={report.symbol} t={t} onRefresh={refreshAnalysis} errors={errors} notes={scratchpad} onNotes={setScratchpad} onPin={()=>deskRef.current?.saveCurrent()??Promise.reject(Error('DOSSIER_NOT_READY'))}/>
 
  <div className="kpis"><article className="score-kpi"><div className="eyebrow">{personal?.custom?t("MY QUALITY SCORE"):t("QUALITY SCORE")}</div><strong>{number(personal?.custom?personal.value:score.value,personal?.custom?2:0)}<small>/100</small></strong><p>{personal?.custom?t("My personal weighting"):t("Original weighting")}</p>{report.schema==='yahoo39-v1'&&<a className="weight-link" href="#score-weights">{t("Adjust my weights")}</a>}{personal?.custom&&<p className="personal-score">{t("Original score: ")}<b>{number(score.value)}/100</b></p>}<p>{personal?.custom&&personal.value===null?t("No active score weight"):score.coverage<.6?t("Limited supporting data"):(personal?.custom?personal.value:score.value)>=75?t("Strong model signals"):(personal?.custom?personal.value:score.value)>=50?t("Mixed profile"):t("Areas of concern")}</p></article><article><div className="eyebrow">{t("DATA COVERAGE")}</div><strong>{score.available}<small>/{score.total}</small></strong><p>{percent(score.coverage)} {t("of analysis criteria available")}</p></article><article><div className="eyebrow">{t.term("Free cash flow")}</div><strong className="amount">{compact(latest.fcf)}</strong><p>{report.currency} · {dateLabel(latest.end,t.language)}</p></article><article><div className="eyebrow">{t.term("Return on Equity (ROE)")}</div><strong>{percent(latest.roe)}</strong><p>{t("Net income / closing equity")}</p></article></div>
+ <ValuationPanel legacy={legacyValuation} report={report} inputs={valuationInputs} value={valuationValue} onInputs={changeValuation} method={method} onMethod={setMethod} t={t} number={number} percent={percent}/>
  <PriceHistory report={report} t={t}/>
- <ValuationPanel legacy={legacyValuation} report={report} inputs={valuationInputs} onInputs={changeValuation} method={method} onMethod={setMethod} t={t} number={number} percent={percent} compact={compact}/>
- <p className="method-note">{report.schema==='yahoo39-v1'?t("The quality score is a weighted percentage from up to 39 analysis criteria with adjustable weights. Missing criteria are excluded. It is a screening model, not a probability of returns."):t("Saved SEC analysis from version 1: 16 criteria. Choose Refresh data for a new Yahoo analysis with 39 criteria.")}</p>{report.warnings?.map((w,i)=><p className="error" key={i}>{t(w)}</p>)}
+ <CompanyDescription report={report} t={t}/>
+ {report.warnings?.map((w,i)=><p className="error" key={i}>{t(w)}</p>)}
  {(report.stale||(finite(latest.equity)&&latest.equity<=0))&&<p className="error">{report.stale?t("The latest available fiscal year ended more than 18 months ago."):''} {(finite(latest.equity)&&latest.equity<=0)?t("Non-positive equity: review solvency separately; excluded ratios can make the score appear more favourable."):''}</p>}
  <Fold title={t("03 · Valuation lab")}><ValuationLab report={report} inputs={valuationInputs} onInputs={changeValuation} scenarios={labScenarios} onScenarios={setLabScenarios} t={t} number={number} percent={percent}/></Fold>
  <Fold id="ratios" title={t("04 · Financial ratios")}><section className="card ratios"><div className="eyebrow">{t("RETURNS, LIQUIDITY & DEBT")}</div><h2>{t("The key ratios.")}</h2><div className="ratio-grid">{ratioRows.slice(0,8).map(([key,label,unit])=><div key={key}><span>{t.term(label)}</span><strong>{unit==='%'?percent(latest[key]):number(latest[key])+(finite(latest[key])?' ×':'')}</strong></div>)}</div><details><summary>{t("All ratios by fiscal year")}</summary><div className="table-scroll"><table><thead><tr><th>{t("Ratio")}</th>{report.years.slice().reverse().map(y=><th key={y.end}>{dateLabel(y.end,t.language)}</th>)}</tr></thead><tbody>{ratioRows.map(([k,l,u])=><tr key={k}><th>{t.term(l)}</th>{report.years.slice().reverse().map(y=><td key={y.end}>{u==='%'?percent(y[k]):number(y[k])+(finite(y[k])?' '+u:'')}</td>)}</tr>)}</tbody></table></div></details><RatioFormulas rows={ratioRows} t={t}/></section></Fold>
@@ -239,8 +255,8 @@ export default function Home({preferences,onPreference}){
  <Fold id="statements" title={t("06 · Financial statements")}><section className="card statements"><div className="eyebrow">{t("ANNUAL FIGURES")}</div><h2>{t("The financial backbone.")}</h2>{(()=>{const [d,s]=tableScale(report.years.flatMap(r=>moneyRows.map(([k])=>r[k])),t);return <div className="table-scroll"><table className="statement-table"><colgroup><col style={{width:'34%'}}/>{report.years.map(y=><col key={y.end} style={{width:(66/report.years.length)+'%'}}/>)}</colgroup><caption>{t("All amounts in")} {s} {report.currency} · {t("two decimal places")}</caption><thead><tr><th>{t("Metric")}</th>{report.years.slice().reverse().map(y=><th key={y.end}>{dateLabel(y.end,t.language)}</th>)}</tr></thead><tbody>{moneyRows.map(([key,label])=><tr key={key}><th>{t.term(label)}</th>{report.years.slice().reverse().map(y=><td key={y.end} title={number(y[key])}>{finite(y[key])?number(y[key]/d):'—'}</td>)}</tr>)}</tbody></table></div>;})()}<div className="table-scroll"><table className="statement-table"><colgroup><col style={{width:'34%'}}/>{report.years.map(y=><col key={y.end} style={{width:(66/report.years.length)+'%'}}/>)}</colgroup><caption>{t("Per-share amounts")+' · '+report.currency+' · '+t("margins in percent")}</caption><tbody>{[['eps','Diluted EPS'],['dps','Dividends per share *'],['grossMargin','Gross profit margin'],['netMargin','Net profit margin']].map(([k,l])=><tr key={k}><th>{t.term(l)}</th>{report.years.slice().reverse().map(y=><td key={y.end} title={k==='dps'?y.dpsSource||'':''}>{k.includes('Margin')?percent(y[k]):number(y[k])}</td>)}</tr>)}</tbody></table></div><p className="small muted">{t("* DPS: sum of per-share dividend events by ex-dividend date within the fiscal year, on a split-adjusted share basis. Refresh saved analyses to retrieve these data.")}</p></section></Fold>
 
  <Fold title={t("07 · Quality review")}><QualityReview report={report} t={t} number={number} percent={percent}/></Fold>
- <Fold id="criteria" title={t("08 · Score criteria")}><section className="card score-details"><div className="eyebrow">{t("ANALYSIS AND TREND RULES")}</div><h2>{t("All analysis criteria.")}</h2><WeightEditor report={report} weights={scoreWeights} overrides={scoreOverrides} onWeights={setScoreWeights} t={t} number={number}/><p>{number(personal.points)} / {number(personal.weight)} {t("weighted points × 100.")}</p><p className="method-note">{report.schema!=='yahoo39-v1'?t("Saved 16-criterion score from version 1."):t("A criterion may contain several base and trend weights. Annual series and current Yahoo/TTM values remain separate.")}</p><ScoreEvidence overrides={scoreOverrides} onOverrides={setScoreOverrides} criteria={report.schema==='yahoo39-v1'?personal.criteria:score.criteria} histories={report.originalHistories} currency={report.currency} t={t} number={number}/></section></Fold>
+ <Fold id="criteria" title={t("08 · Score criteria")}><section className="card score-details"><div className="eyebrow">{t("ANALYSIS AND TREND RULES")}</div><h2>{t("All analysis criteria.")}</h2><p className="method-note">{report.schema==='yahoo39-v1'?t("The quality score is a weighted percentage from up to 39 analysis criteria with adjustable weights. Missing criteria are excluded. It is a screening model, not a probability of returns."):t("Saved SEC analysis from version 1: 16 criteria. Choose Refresh data for a new Yahoo analysis with 39 criteria.")}</p><WeightEditor report={report} weights={scoreWeights} overrides={scoreOverrides} onWeights={setScoreWeights} t={t} number={number}/><p>{number(personal.points)} / {number(personal.weight)} {t("weighted points × 100.")}</p><p className="method-note">{report.schema!=='yahoo39-v1'?t("Saved 16-criterion score from version 1."):t("A criterion may contain several base and trend weights. Annual series and current Yahoo/TTM values remain separate.")}</p><ScoreEvidence overrides={scoreOverrides} onOverrides={setScoreOverrides} criteria={report.schema==='yahoo39-v1'?personal.criteria:score.criteria} histories={report.originalHistories} currency={report.currency} t={t} number={number}/></section></Fold>
  <section className="card source-details"><h3>{t("Sources & interpretation")}</h3><p>{report.source||'SEC EDGAR (saved v1)'} · <a href={'https://finance.yahoo.com/quote/'+encodeURIComponent(report.symbol)+'/financials/'} target="_blank" rel="noreferrer">Yahoo Finance ↗</a></p><p>{t("Retrieved")}: {dateLabel(report.fetchedAt,t.language)}</p><p>{t("The score criteria use up to four fiscal years and current Yahoo data. Not every field is available for every ticker. Summary charts use unrounded source data; some series are rounded according to the analysis rules.")}</p><p>{t("Statement currency")}: {report.currency} · {t("Quote currency")}: {report.quoteCurrency||report.quote?.currency||'—'}</p></section></>}
- {report&&<PrintReport notes={researchEntries.find(e=>e.saved.report.symbol===report.symbol)?.notes} report={report} valuationValue={valuationValue} options={currentOptions} valuationInputs={valuationInputs} t={t} number={number} percent={percent} compact={compact} Chart={Chart}/>}
+ {report&&<PrintReport notes={researchEntries.find(e=>e.saved.report.symbol===report.symbol)?.notes} report={report} valuationValue={valuationValue} options={currentOptions} valuationInputs={valuationInputs} t={t} number={number} percent={percent} Chart={Chart}/>}
  </div></main><footer><span className="brand">Ticker<span>twister</span><small>DESKTOP · v{packageMetadata.version}</small></span><p>{t("A first investigation, not a final verdict.")}<br/>{t("For personal financial analysis. Not investment advice.")}</p><span>Copyright ©2026 Bob Ceulemans<br/>All Rights Reserved.</span></footer></>;
 }

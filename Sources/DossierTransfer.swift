@@ -52,16 +52,53 @@ enum DossierTransfer {
     // This digest covers the encrypted file as well as legacy, unencrypted storage.
     static func revision(_ url: URL) throws -> String {
         guard FileManager.default.fileExists(atPath: url.path) else {return "empty"}
-        return SHA256.hash(data: try Data(contentsOf: url)).map{String(format:"%02x",$0)}.joined()
+        return revision(try Data(contentsOf: url))
+    }
+    static func revision(_ bytes: Data) -> String {
+        SHA256.hash(data: bytes).map{String(format:"%02x",$0)}.joined()
     }
 }
 
-struct ResearchImportStorage {
+struct ResearchDossierStorage {
     let dossier: URL
     let archive: URL
-    let read: (URL) throws -> Data
+    let decode: (Data, URL) throws -> Data
     let write: (Data, URL) throws -> Void
     var journal: URL {dossier.appendingPathExtension("import-pending")}
+    private func read(_ url: URL) throws -> Data { try decode(Data(contentsOf: url), url) }
+
+    func load() throws -> (content: String?, revision: String) {
+        try locked {
+            try recoverLocked()
+            guard FileManager.default.fileExists(atPath: dossier.path) else { return (nil, "empty") }
+            let size = try dossier.resourceValues(forKeys: [.fileSizeKey]).fileSize
+            guard let size, size < 5_000_100 else { throw DossierTransfer.failure("INVALID_DESK") }
+            let raw = try Data(contentsOf: dossier)
+            guard raw.count < 5_000_100, let content = String(data: try decode(raw, dossier), encoding: .utf8) else {
+                throw DossierTransfer.failure("INVALID_DESK")
+            }
+            return (content, DossierTransfer.revision(raw))
+        }
+    }
+
+    func save(_ data: Data, expectedRevision: String) throws -> String {
+        try locked {
+            try recoverLocked()
+            guard try DossierTransfer.revision(dossier) == expectedRevision else {
+                throw DossierTransfer.failure("DOSSIER_CHANGED")
+            }
+            try backUpDossier()
+            try write(data, dossier)
+            return try DossierTransfer.revision(dossier)
+        }
+    }
+
+    private func backUpDossier() throws {
+        guard FileManager.default.fileExists(atPath: dossier.path) else { return }
+        let backup = dossier.appendingPathExtension("backup")
+        try Data(contentsOf: dossier).write(to: backup, options: .atomic)
+        try FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: backup.path)
+    }
 
     private func dictionary(_ data: Data) throws -> [String:Any] {
         guard let object = try JSONSerialization.jsonObject(with:data) as? [String:Any] else {throw DossierTransfer.failure("INVALID_TRANSFER")}
@@ -98,21 +135,18 @@ struct ResearchImportStorage {
 
     // New records are additive. The atomic dossier write is last. A durable, private
     // journal completes the same transaction after interruption without overwriting AI records.
-    func apply(_ payload: Data, expectedRevision: String) throws {
+    @discardableResult func apply(_ payload: Data, expectedRevision: String) throws -> String {
         try locked {
             try recoverLocked()
             guard try DossierTransfer.revision(dossier)==expectedRevision else {throw DossierTransfer.failure("DOSSIER_CHANGED")}
             guard payload.count<DossierTransfer.maxBytes else {throw DossierTransfer.failure("TRANSFER_SIZE")}
             var packet=try dictionary(payload)
             let work = try entries(packet)
-            if FileManager.default.fileExists(atPath:dossier.path) {
-                let backup=dossier.appendingPathExtension("backup")
-                try Data(contentsOf:dossier).write(to:backup,options:.atomic)
-                try FileManager.default.setAttributes([.posixPermissions:0o600],ofItemAtPath:backup.path)
-            }
+            try backUpDossier()
             packet["baseRevision"]=expectedRevision
             try write(JSONSerialization.data(withJSONObject:packet),journal)
             try finish(work,base:expectedRevision)
+            return try DossierTransfer.revision(dossier)
         }
     }
     func recover() throws {try locked {try recoverLocked()}}
@@ -129,13 +163,13 @@ struct ResearchImportStorage {
             }
         }
     }
-    private func locked(_ operation: () throws -> Void) throws {
+    private func locked<T>(_ operation: () throws -> T) throws -> T {
         let lockfile=dossier.appendingPathExtension("transfer-lock")
         let fd=Darwin.open(lockfile.path,O_RDWR | O_CREAT | O_CLOEXEC | O_NOFOLLOW,0o600)
         guard fd>=0 else {throw POSIXError(.EIO)}
         defer {Darwin.close(fd)}
         guard flock(fd,LOCK_EX)==0 else {throw POSIXError(.EIO)}
-        try operation()
+        return try operation()
     }
     private func finish(_ work: (Data,[(URL,Data)]),base:String) throws {
         let changed=try DossierTransfer.revision(dossier) != base
@@ -146,6 +180,9 @@ struct ResearchImportStorage {
                   try NSDictionary(dictionary:dictionary(read(dossier))).isEqual(to:dictionary(work.0)) else {
                 throw DossierTransfer.failure("DOSSIER_CHANGED")
             }
+        }
+        if !work.1.isEmpty {
+            try FileManager.default.createDirectory(at: archive, withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700])
         }
         for (url,data) in work.1 {try write(data,url)}
         if !changed {try write(work.0,dossier)}

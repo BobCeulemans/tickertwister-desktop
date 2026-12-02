@@ -1,9 +1,26 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright ©2026 Bob Ceulemans
 import {finite,cagr} from './finance.mjs';
-import {parseSaved} from './saved.mjs';
+import {makeSaved,parseSaved,refreshedValuationOptions} from './saved.mjs';
 export const emptyDesk=()=>({format:'tickertwister-research',version:1,entries:[]});
+export const dossierConflictMessage='Another copy of Tickertwister saved this dossier. Your edits are still in this window. Copy any edits you want to keep, then reopen the app to load the latest dossier.';
 export const emptyNotes=()=>({status:'research',reviewDate:'',thesis:'',risks:'',disconfirm:'',nextStep:''});
+export async function refreshDossier(desk,targets,loadAnalysis){
+ const refreshed=new Map(),failed=[];
+ for(const entry of targets){
+  const symbol=entry.saved.report.symbol;
+  try{
+   const report=await loadAnalysis(symbol);
+   refreshed.set(symbol,makeSaved(report,refreshedValuationOptions(entry.saved,report)));
+  }catch{failed.push(symbol);}
+ }
+ if(!refreshed.size)return {desk,failed};
+ const entries=desk.entries.map(entry=>{
+  const saved=refreshed.get(entry.saved.report.symbol);
+  return saved?{...entry,saved}:entry;
+ });
+ return {desk:{...desk,entries},failed};
+}
 export function parseDesk(input){
  const d=typeof input==='string'?JSON.parse(input):input;
  if(d?.format!=='tickertwister-research'||d.version!==1||!Array.isArray(d.entries)||d.entries.length>30)throw Error('INVALID_DESK');

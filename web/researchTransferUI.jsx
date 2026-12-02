@@ -16,7 +16,7 @@ export const transferErrors={
  ARCHIVE_UNAVAILABLE:'The complete AI archive could not be read. Check the archive before exporting.',
 };
 
-export default function ResearchTransfer({desk,committed,selected,full,dirty,busy,setBusy,onImported,t}){
+export default function ResearchTransfer({desk,committed,selected,full,dirty,busy,setBusy,onImported,refreshButton,t}){
  const archive=useAIArchive();
  const [pending,setPending]=useState(null),[replace,setReplace]=useState(false),[message,setMessage]=useState('');
  function fail(e){setMessage(transferErrors[e.message]||'The transfer could not be completed. Check the file and try again.');}
@@ -39,21 +39,22 @@ export default function ResearchTransfer({desk,committed,selected,full,dirty,bus
    if(!sameDossier(disk.content?parseDesk(disk.content):emptyDesk(),committed))throw Error('DOSSIER_CHANGED');
    const file=parseTransfer(info.content);
    const plan=planImport(desk,file);
-   setPending({file,revision:info.revision,matching:plan.matching,added:plan.added});
+   setPending({file,revision:disk.revision,matching:plan.matching,added:plan.added});
   }catch(e){fail(e);}finally{setBusy(false);}
  }
  async function apply(){
   setBusy(true);setMessage('');
   try{
    const plan=planImport(desk,pending.file,replace);
-   await nativeCall('research-import-apply',{revision:pending.revision,content:JSON.stringify({dossier:plan.desk,archive:pending.file.archive})});
-   onImported(plan.desk);setPending(null);setReplace(false);setMessage('Dossier imported.');
+   const result=await nativeCall('research-import-apply',{revision:pending.revision,content:JSON.stringify({dossier:plan.desk,archive:pending.file.archive})});
+   onImported(plan.desk,result.revision);setPending(null);setReplace(false);setMessage('Dossier imported.');
    await loadArchive();
   }catch(e){fail(e);}finally{setBusy(false);}
  }
  return <div className="desk-transfer"><div className="desk-transfer-buttons">
   <button onClick={exportFile} disabled={busy||!!pending||(!selected.length&&!(full&&archive.records.length))}>{t('Export dossier')}{selected.length?' · '+selected.length:''}</button>
   <button onClick={openFile} disabled={busy||dirty||!!pending}>{t('Import dossier')}</button>
+  {refreshButton&&!pending&&refreshButton}
  </div>{dirty&&<small>{t('Save your dossier changes before importing.')}</small>}
  {pending&&<section className="desk-import-review"><strong>{t('Import dossier')}</strong><p>{t('New companies')} · {pending.added}　{t('Saved AI analyses')} · {pending.file.archive.length}</p>
  {pending.matching.length>0&&<><p>{t('Existing companies')} · {pending.matching.join(', ')}</p>

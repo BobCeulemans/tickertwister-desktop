@@ -18,7 +18,10 @@ GILT = 'https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.a
 CONFEDERATION = 'https://www.snb.ch/en/srv/current_interest_exchange_rates'
 JGB = 'https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv'
 CANADA = 'https://www.bankofcanada.ca/valet/observations/BD.CDN.10YR.DQ.YLD/json'
-IDS = {'EUR': 'bund', 'GBP': 'gilt', 'CHF': 'snb', 'JPY': 'jgb', 'CAD': 'boc'}
+RIKSBANK = 'https://api.riksbank.se/swea/v1/Observations/Latest/'
+RIKSBANK_SERIES = {'SEK': 'SEGVB10YC', 'NOK': 'NOGVB10Y', 'DKK': 'DKGVB10Y'}
+IDS = {'EUR': 'bund', 'GBP': 'gilt', 'CHF': 'snb', 'JPY': 'jgb', 'CAD': 'boc',
+       'SEK': 'riksbank-se', 'NOK': 'riksbank-no', 'DKK': 'riksbank-dk'}
 MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()
 
 
@@ -78,6 +81,10 @@ def foreign_feed(currency, today, fetch):
         content = fetch(CONFEDERATION)
         match = re.search(r'Yield on Swiss Confederation bonds</span>\s*<span>\s*([−+\-\d.]+)%\s*</span>\s*<span[^>]*>\s*(\d{2}\.\d{2}\.\d{4})\s*\(Spot interest rate for 10-year maturities\)', content)
         rows = [(datetime.strptime(match[2], '%d.%m.%Y').date().isoformat(), match[1].replace('−','-'))] if match else []
+    elif currency in RIKSBANK_SERIES:
+        # SWEA publishes distinct domestic and international ten-year series.
+        item = json.loads(fetch(RIKSBANK + RIKSBANK_SERIES[currency]))
+        rows = [(item.get('date'), item.get('value'))] if isinstance(item, dict) else []
     else:
         return None
     valid = (observation(currency, day, value, today) for day, value in rows)
@@ -86,7 +93,8 @@ def foreign_feed(currency, today, fetch):
 
 def download_sovereign(url):
     # English JGB CSV data have Japanese Shift-JIS punctuation in the footnotes.
-    return download_csv(url, encoding='cp932' if url == JGB else 'utf-8-sig')
+    return download_csv(url, encoding='cp932' if url == JGB else 'utf-8-sig',
+                        accept='application/json' if url.startswith((RIKSBANK, CANADA)) else '*/*')
 
 
 def foreign_rate(currency, now, folder=None, fetch=download_sovereign):
@@ -139,7 +147,8 @@ def currency_benchmark(currency, now, folder):
         official = pool.submit(treasury_yield, cache_dir=folder, now=now)
         yahoo = pool.submit(yahoo_ten_year_quote, cache_dir=folder, now=now)
         candidates = []
-        for future, source in [(yahoo, 'tnx'), (official, None)]:
+        # A same-day observation from the official series takes precedence.
+        for future, source in [(official, None), (yahoo, 'tnx')]:
             try:
                 item = future.result()
                 if item:

@@ -4,6 +4,17 @@
  * Values are raw USD; ratios are fractions. Missing data is never zero-filled. */
 export const finite = v => typeof v === 'number' && Number.isFinite(v);
 export const div = (a,b) => finite(a)&&finite(b)&&b>0 ? a/b : null;
+// Represent a ratio of finite decimal inputs without rounding its cutoffs.
+function decimalParts(value) {
+ const [mantissa, exponent = '0'] = String(value).split('e');
+ const [whole, fraction = ''] = mantissa.split('.');
+ return {units:BigInt(whole + fraction), power:Number(exponent) - fraction.length};
+}
+export function decimalRatio(value, reference) {
+ const a=decimalParts(value), b=decimalParts(reference), power=a.power-b.power;
+ return {numerator:a.units * 10n ** BigInt(Math.max(0,power)),
+  denominator:b.units * 10n ** BigInt(Math.max(0,-power))};
+}
 const sum = (...v) => v.every(finite) ? v.reduce((a,b)=>a+b,0) : null;
 const sub = (a,b) => finite(a)&&finite(b) ? a-b : null;
 const tags = {

@@ -1,14 +1,28 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-import {finite, cagr} from './finance.mjs';
-import {sectorModel, reportedSectorModel, directEquityModel} from './valuationSector.mjs';
+import {finite, cagr, decimalRatio} from './finance.mjs';
+import {sectorModel, previousSectorModel, sectorEarningsBasis, directEquityModel, isBuild33Method, usesDefaultWacc} from './valuationSector.mjs';
+import erpTable from '../engine/data/damodaran_erp_2026.json' with {type:'json'};
 import {marketValue} from './presentation.mjs';
+import {modelShares,majorQuoteUnit} from './valuationShares.mjs';
 import {waccAccounts} from './waccAccounts.mjs';
 import {taxReference} from './statutoryTax.mjs';
 import {comparablePrice, dividendInStatementCurrency, fxRate} from './currency.mjs';
 
 const million = 1e6;
 const projectionYears = 10;
-export const currentEarningsMethod = 'sector-revenue-v2';
+
+// Compare the market price with 85–115% of the model value per ordinary share.
+export function valuationRating(value) {
+  if (!finite(value?.perShare) || !finite(value.price) || value.price <= 0 || value.error) return null;
+  if (value.perShare <= 0) return 'overvalued';
+  const {numerator, denominator} = decimalRatio(value.price, value.perShare);
+  const market = 100n * numerator;
+  if (market > 115n * denominator) return 'overvalued';
+  if (market < 85n * denominator) return 'undervalued';
+  return 'fair';
+}
+
+export const currentEarningsMethod = 'damodaran-sector-v6';
 const text = value => finite(value) ? String(Number(value.toPrecision(12))) : '';
 const percentInput = value => finite(value) ? String(Number(value.toFixed(4))) : '';
 const numeric = value => (typeof value === 'number' || typeof value === 'string' && value.trim()) ? Number(value) : NaN;
@@ -34,7 +48,8 @@ function savedStatementValue(table, name, end) {
 }
 
 export function historicalOwnerEarnings(report, sector=sectorModel(report)) {
-  const equityProxy = sector === 'bank' || sector === 'insurance';
+  const basis = sectorEarningsBasis(report,sector);
+  const equityProxy = basis === 'bank' || basis === 'insurance';
   const cashFlows = report.originalTables?.find(table => table.title === 'Kasstromen');
   const years = [...(report.years || [])].sort((a,b) => a.end.localeCompare(b.end));
   return years.map(year => {
@@ -47,17 +62,18 @@ export function historicalOwnerEarnings(report, sector=sectorModel(report)) {
       ? Math.min(capex, depreciation) : null;
     // Missing source cells stay missing. Zero assumptions apply only to components in this model.
     const assumedZero = [];
-    const investment = sector === 'financial' ? capex : maintenanceCapex;
+    const investment = basis === 'financial' ? capex : maintenanceCapex;
     if (!equityProxy && depreciation === null) assumedZero.push('Depreciation & amortisation');
-    if (!equityProxy && investment === null) assumedZero.push(sector === 'financial' ? 'Capital expenditure' : 'Maintenance capex estimate');
-    if (sector === 'other' && !finite(workingCapitalCashEffect)) assumedZero.push('Working capital cash effect');
+    if (!equityProxy && investment === null) assumedZero.push(basis === 'financial' ? 'Capital expenditure' : 'Maintenance capex estimate');
+    if (basis === 'other' && !finite(workingCapitalCashEffect)) assumedZero.push('Working capital cash effect');
     let ownerEarnings = null;
     if (finite(netIncome)) {
       if (equityProxy) ownerEarnings = netIncome;
       else if ((depreciation ?? 0) >= 0) ownerEarnings = netIncome + (depreciation ?? 0) - (investment ?? 0)
-        + (sector === 'other' && finite(workingCapitalCashEffect) ? workingCapitalCashEffect : 0);
+        + (basis === 'other' && finite(workingCapitalCashEffect) ? workingCapitalCashEffect : 0);
     }
-    return {end: year.end, revenue:year.revenue, netIncome, depreciation, capex, maintenanceCapex, workingCapitalCashEffect, ownerEarnings, assumedZero};
+    const directFcf = finite(year.cfo) && finite(capex) ? year.cfo - capex : null;
+    return {end: year.end, revenue:year.revenue, netIncome, depreciation, capex, directFcf, maintenanceCapex, workingCapitalCashEffect, ownerEarnings, assumedZero};
   });
 }
 
@@ -67,12 +83,12 @@ function growthHistory(rows, key) {
   return {growth:cagr(ends,key), period:ends.length ? ends.map(row=>row.end.slice(0,4)).join('–') : null, ends};
 }
 
-function earningsGrowthBand(rows, sector, revenuePolicy) {
+function earningsGrowthBand(rows, sector, revenuePolicy, [strictCap, moderateCap]) {
   const earnings = growthHistory(rows, 'ownerEarnings');
   const income = growthHistory(rows, 'netIncome');
   const revenue = growthHistory(rows, 'revenue');
   // All inputs to the blend must cover the same fiscal endpoints.
-  const useRevenue = revenuePolicy && sector !== 'other';
+  const useRevenue = revenuePolicy && sector !== 'other' && sector !== 'credit';
   const available = useRevenue ? [revenue, income, earnings] : [earnings, income, revenue];
   const anchor = available.find(series => finite(series.growth));
   const ends = anchor?.ends || [];
@@ -90,38 +106,85 @@ function earningsGrowthBand(rows, sector, revenuePolicy) {
     suggested = diverges ? ni : mean;
     method = diverges ? 'Net income growth fallback' : 'Growth estimate before caps';
   }
-  const limit = cap => finite(suggested) ? percentInput(Math.max(-20, Math.min(cap, suggested*100))) : '';
+  const floor = -20;
+  const limit = cap => finite(suggested) ? percentInput(Math.max(floor, Math.min(cap, suggested*100))) : '';
   return {historical:earnings.growth, period:earnings.period, incomeGrowth:income.growth, incomePeriod:income.period,
     revenueGrowth:revenue.growth, revenuePeriod:revenue.period, suggested, suggestedPeriod:anchor?.period||null,
-    method, diverges, comparable:{oe, ni, sales}, strict:limit(10), moderate:limit(12)};
+    method, diverges, comparable:{oe, ni, sales}, floor, strictCap, moderateCap, strict:limit(strictCap), moderate:limit(moderateCap)};
 }
 
 export function historicalGrowthBand(report) {
   const sector = sectorModel(report);
-  return earningsGrowthBand(historicalOwnerEarnings(report,sector),sector,true);
+  return sectorGrowthBand(historicalOwnerEarnings(report,sector),sector);
 }
 
-function startingEarnings(rows) {
-  const latest = rows.at(-1)?.ownerEarnings ?? null;
+function sectorGrowthBand(rows, sector) {
+  const caps = sector === 'bank' ? [5,6] : sector === 'insurance' ? [6,8] : [10,12];
+  return earningsGrowthBand(rows,sector,true,caps);
+}
+
+function threeYearAverage(rows, key) {
   const lastThree = rows.slice(-3);
   const consistent = lastThree.length === 3 && lastThree.every((row,index) => {
-    if (!finite(row.ownerEarnings)) return false;
+    if (!finite(row[key])) return false;
     if (!index) return true;
     const days = (Date.parse(row.end)-Date.parse(lastThree[index-1].end))/864e5;
     return days >= 330 && days <= 400;
   });
-  const average = consistent ? lastThree.reduce((sum,row)=>sum+row.ownerEarnings,0)/3 : null;
+  return consistent ? lastThree.reduce((sum,row)=>sum+row[key],0)/3 : null;
+}
+
+function startingEarnings(rows) {
+  const latest = rows.at(-1)?.ownerEarnings ?? null;
+  const average = threeYearAverage(rows,'ownerEarnings');
   const normalized = finite(average) && Math.abs(latest-average) > .30*Math.abs(average);
   return {average, normalized, starting:normalized ? average : latest};
 }
 
+function sectorStartingEarnings(rows, sector) {
+  if (sector !== 'bank') return startingEarnings(rows);
+  const latest = rows.findLast(row => finite(row.netIncome));
+  return {starting:latest ? latest.netIncome * .65 : null, average:null, normalized:false};
+}
+
+// Only the projection base changes. The annual rows and their historical growth
+// continue to use the signed cash effects actually reported for those years.
+function workingCapitalAdjustment(rows, earningsBasis) {
+  const latest = rows.at(-1);
+  if (earningsBasis !== 'other' || !finite(latest?.netIncome) || latest.netIncome <= 0 ||
+      !finite(latest.ownerEarnings) || !finite(latest.workingCapitalCashEffect)) return null;
+  const threshold = -.25 * latest.netIncome;
+  if (latest.workingCapitalCashEffect >= threshold) return null;
+  const lastThree = rows.slice(-3);
+  const sample = lastThree.filter(row => finite(row.workingCapitalCashEffect));
+  const mean = sample.reduce((sum,row) => sum + row.workingCapitalCashEffect, 0) / sample.length;
+  const balanceEstimate = latest.ownerEarnings - latest.workingCapitalCashEffect + mean;
+  const latestFcf = latest.directFcf;
+  const fcfThreshold = finite(latestFcf) && latestFcf > 0 ? .60 * latestFcf : null;
+  const meanFcf = threeYearAverage(lastThree,'directFcf');
+  const useFcf = mean < threshold && fcfThreshold !== null && balanceEstimate < fcfThreshold && finite(meanFcf);
+  return {raw:latest.workingCapitalCashEffect, mean, threshold, balanceEstimate, latestFcf, fcfThreshold, meanFcf,
+    useFcf, starting:useFcf ? meanFcf : balanceEstimate, years:sample.map(row => row.end),
+    fcfHistory:lastThree.map(row=>({end:row.end, fcf:row.directFcf}))};
+}
+
 // Reconstruct the default offered when a dossier was saved so personal edits survive a model update.
 export function previousEarningsDefaults(report, method) {
-  const sector = method === 'sector-blend-v1' ? reportedSectorModel(report) : 'other';
+  const sector = previousSectorModel(report,method);
   const rows = historicalOwnerEarnings(report,sector);
-  if (method === 'sector-blend-v1') {
+  if (isBuild33Method(method) || method === 'damodaran-sector-v4' || method === 'damodaran-sector-v5') {
+    let {starting} = sectorStartingEarnings(rows, sector);
+    if (method === 'damodaran-sector-v5') {
+      // Identify automatic amounts from the provisional model when opening old dossiers.
+      const adjustment = workingCapitalAdjustment(rows, sectorEarningsBasis(report,sector));
+      if (adjustment) starting = adjustment.mean < adjustment.threshold
+        ? rows.at(-1).ownerEarnings - adjustment.raw : adjustment.balanceEstimate;
+    }
+    return {growth:sectorGrowthBand(rows,sector).strict, ownerEarnings:text(finite(starting) ? starting/million : null)};
+  }
+  if (method === 'sector-blend-v1' || method === 'sector-revenue-v2') {
     const {starting} = startingEarnings(rows);
-    return {growth:earningsGrowthBand(rows,sector,false).strict,
+    return {growth:earningsGrowthBand(rows,sector,method === 'sector-revenue-v2',[10,12]).strict,
       ownerEarnings:text(finite(starting) ? starting/million : null)};
   }
   const last = rows.at(-1)?.ownerEarnings;
@@ -144,8 +207,10 @@ export function valuationGrowthBand(report,inputs) {
 }
 
 export function valuationSources(report) {
-  const rows = historicalOwnerEarnings(report);
-  const latest = rows.at(-1) || {};
+  const sector = sectorModel(report);
+  const rows = historicalOwnerEarnings(report,sector);
+  const latestIncome = sector === 'bank' ? rows.findLast(row => finite(row.netIncome)) : null;
+  const latest = latestIncome || rows.at(-1) || {};
   const data = report.valuationData || {};
   const balances = [...(report.quarters || []), ...(report.years || [])].sort((a,b) => b.end.localeCompare(a.end));
   const balance = balances.find(row => finite(row.debt) && finite(row.cash));
@@ -155,7 +220,7 @@ export function valuationSources(report) {
 
   // Older normalized 'shares' can refer to ShareIssued including treasury
   // stock. Use reported outstanding shares or an identified ordinary count.
-  let shares = report.valuationShares;
+  let shares = modelShares(report).valuationShares;
   // Legacy SEC dossiers use CommonStockSharesOutstanding for the annual count.
   if ((!finite(shares) || shares <= 0) && report.schema !== 'yahoo39-v1' && report.cik) {
     shares = balances.find(row => finite(row.shares) && row.shares > 0)?.shares;
@@ -171,7 +236,13 @@ export function valuationSources(report) {
       if (finite(shares) && shares > 0) break;
     }
   }
-  return {...data, ...latest, ...startingEarnings(rows), sector:sectorModel(report), ownerEarningsDate: latest.end, netDebt, balanceDate, shares};
+  const earningsBasis = sectorEarningsBasis(report,sector);
+  const adjustment = workingCapitalAdjustment(rows, earningsBasis);
+  const base = adjustment
+    ? {starting:adjustment.starting, average:null, normalized:false}
+    : sectorStartingEarnings(rows, sector);
+  return {...data, ...latest, ...base, sector, earningsBasis, workingCapitalAdjustment:adjustment,
+    ownerEarningsDate:latest.end, netDebt, balanceDate, shares};
 }
 
 // Yahoo supplies the quote and market capitalisation in market units. The model
@@ -182,8 +253,7 @@ export function valuationMarket(report) {
   if (!currency) return {currency:null, price:null, capitalisation:null};
   const price = finite(quote.price) && quote.price > 0 ? quote.price : null;
   // A subunit quote (e.g. GBp) does not establish the unit of Yahoo's market cap.
-  const majorUnit = /^[A-Z]{3}$/.test(currency) && !['GBX', 'ZAC', 'ILA'].includes(currency);
-  const capitalisation = majorUnit ? marketValue(report) : null;
+  const capitalisation = majorQuoteUnit(currency) ? marketValue(report) : null;
   return {currency, price, capitalisation};
 }
 
@@ -194,15 +264,43 @@ export function revenueHistory(report) {
   return {growth:cagr(sample,'revenue'), period:sample.length > 1 ? sample[0].end.slice(0,4)+'–'+sample.at(-1).end.slice(0,4) : null};
 }
 
-export function waccEstimate(report, betaInput = '', basis = 'quote') {
-  const equityOnly = directEquityModel(report);
+const countryRows = new Map(Object.entries(erpTable.countries).map(([name, row]) =>
+  [name.toLowerCase(), {country:name, percent:row.erp}]));
+
+export function valuationCountry(value) {
+  return typeof value === 'string' && value.length <= 2000 ? value.trim() : '';
+}
+
+export function countryPremium(report) {
+  const snapshot = report.equityRiskPremium;
+  if (snapshot && typeof snapshot.country === 'string' && snapshot.country.length <= 2000 &&
+      typeof snapshot.fallback === 'boolean' && (snapshot.fallback || snapshot.country.trim()) &&
+      finite(snapshot.percent) && snapshot.percent >= 0 && snapshot.percent <= 100 &&
+      typeof snapshot.updated === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(snapshot.updated)) {
+    const timestamp = Date.parse(snapshot.updated);
+    if (Number.isFinite(timestamp) && new Date(timestamp).toISOString().startsWith(snapshot.updated)) {
+      return {country:snapshot.country.trim(), fallback:snapshot.fallback, percent:snapshot.percent, updated:snapshot.updated};
+    }
+  }
+  // Old dossiers and incomplete premium metadata can use the offline table.
+  const country = valuationCountry(report.country);
+  const row = countryRows.get(country.toLowerCase());
+  return {...(row || {country, percent:erpTable.metadata.default_fallback_erp}),
+    updated:erpTable.metadata.updated, fallback:!row};
+}
+
+// During migration only, reproduce a formerly automatic WACC to recognise personal edits.
+function capitalEstimate(report, betaInput, basis, equityOnly, legacy = false) {
   const riskObservation = riskFreeObservation(report,basis);
   const riskFree = riskObservation ? riskObservation.yield / 100 : null;
   const personalBeta = betaInput !== '' && betaInput != null;
-  const beta = personalBeta ? numeric(betaInput) : report.beta;
-  const premium = .05;
+  const reportedBeta = finite(report.beta) ? report.beta : null;
+  const betaFloored = !legacy && equityOnly && !personalBeta && reportedBeta !== null && reportedBeta < 1;
+  const beta = personalBeta ? numeric(betaInput) : betaFloored ? 1 : reportedBeta;
+  const erp = countryPremium(report);
+  const premium = legacy ? .05 : erp.percent / 100;
   const equityCost = finite(beta) && riskFree !== null ? riskFree + beta * premium : null;
-  const reference = {equityOnly, riskFree, riskObservation, beta:finite(beta)?beta:null, personalBeta, premium, equityCost,
+  const reference = {equityOnly, riskFree, riskObservation, beta:finite(beta)?beta:null, reportedBeta, betaFloored, personalBeta, erp, premium, equityCost,
     useYahoo:riskObservation?.sourceID==='tnx'};
   if (equityOnly) return {...reference, rate:equityCost};
 
@@ -215,7 +313,8 @@ export function waccEstimate(report, betaInput = '', basis = 'quote') {
   const debtWeight = debt === 0 ? 0 : total ? debt / total : null;
 
   const taxAssumed = !(finite(flows.tax) && finite(flows.pretax) && flows.pretax > 0);
-  const taxBenchmark = taxAssumed ? taxReference(report.country) : null;
+  const country = valuationCountry(report.country);
+  const taxBenchmark = taxAssumed ? taxReference(country) : null;
   const rawTax = taxAssumed ? taxBenchmark.rate : flows.tax / flows.pretax;
   const tax = Math.max(0,Math.min(.35,rawTax));
   const interest = finite(flows.interest) ? Math.abs(flows.interest) : null;
@@ -232,8 +331,17 @@ export function waccEstimate(report, betaInput = '', basis = 'quote') {
   const rate = debt === 0 ? equityCost : sameRateCurrency && [equityWeight,debtWeight,equityCost,debtCost].every(finite)
     ? equityWeight * equityCost + debtWeight * debtCost * (1-tax) : null;
   return {...reference, rate:finite(rate)?rate:null, equity, debt, total, equityWeight, debtWeight,
-    interest,debtCost,rawDebtCost,debtCostAssumed,tax,rawTax,taxAssumed,taxBenchmark,country:report.country,
+    interest,debtCost,rawDebtCost,debtCostAssumed,tax,rawTax,taxAssumed,taxBenchmark,country,
     incomeTax:flows.tax,pretax:flows.pretax,flowBasis,fiscalDate:flowBasis?balanceDate:null,balanceDate};
+}
+
+export function waccEstimate(report,betaInput='',basis='quote') {
+  return capitalEstimate(report,betaInput,basis,directEquityModel(report));
+}
+
+export function previousFinancialDiscount(report,betaInput) {
+  const rate = capitalEstimate(report,betaInput,'cashFlow',false,true).rate;
+  return discountInputWithMinimum(report,rate);
 }
 
 // A bank or insurer's DCF is an equity model. Its discount rate follows the
@@ -246,7 +354,10 @@ export function equityDiscountInput(report,beta) {
 // Preserve the ordinary DCF floor when a capital-cost estimate is unavailable
 // or below the floor. The discount benchmark must match the projected currency.
 export function financialDiscountInput(report,beta='') {
-  const estimate = waccEstimate(report,beta,'cashFlow').rate;
+  return discountInputWithMinimum(report,waccEstimate(report,beta,'cashFlow').rate);
+}
+
+function discountInputWithMinimum(report,estimate) {
   const minimum = minimumDiscountRate(report);
   return finite(estimate) && estimate > 0 && estimate <= 1 ? String(Math.max(minimum,estimate*100)) : String(minimum);
 }
@@ -256,7 +367,7 @@ export function defaultValuation(report) {
   const years = [...(report.years || [])].sort((a,b) => a.end.localeCompare(b.end));
   const growth = historicalGrowthBand(report).strict;
   const equityOnly = directEquityModel(report);
-  const rate = equityOnly ? equityDiscountInput(report) : data.sector === 'financial' ? financialDiscountInput(report) : minimumDiscountRate(report);
+  const rate = equityOnly ? equityDiscountInput(report) : usesDefaultWacc(data.sector) ? financialDiscountInput(report) : minimumDiscountRate(report);
   const dividend = finite(report.dividendPerShare) ? dividendInStatementCurrency(report, report.dividendPerShare) : years.at(-1)?.dps;
   return {
     model: 'dcf', earningsMethod:currentEarningsMethod, ownerEarnings: text(finite(data.starting) ? data.starting / million : null),

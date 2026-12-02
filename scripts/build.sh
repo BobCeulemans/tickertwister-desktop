@@ -37,11 +37,11 @@ PY
 "$BUILD_PYTHON" "$PROJECT_DIR/scripts/check-release.py"
 # The seven reviewed PDFs are shipped in source. Regenerate deliberately with
 # scripts/manual.py and visually review before a release, not on every app build.
-"$BUILD_PYTHON" -m PyInstaller "${SIGNING_ARGS[@]}" --onedir --name YahooEngine --distpath "$BUILD_TMP/dist" --workpath "$BUILD_TMP/pyinstaller" --specpath "$BUILD_TMP" --add-data "$PROJECT_DIR/engine/labels.json:." --collect-all curl_cffi --collect-all yfinance --copy-metadata yfinance "$PROJECT_DIR/engine/engine.py"
+"$BUILD_PYTHON" -m PyInstaller "${SIGNING_ARGS[@]}" --onedir --name YahooEngine --distpath "$BUILD_TMP/dist" --workpath "$BUILD_TMP/pyinstaller" --specpath "$BUILD_TMP" --add-data "$PROJECT_DIR/engine/labels.json:." --add-data "$PROJECT_DIR/engine/data/damodaran_erp_2026.json:data" --collect-all curl_cffi --collect-all yfinance --copy-metadata yfinance "$PROJECT_DIR/engine/engine.py"
 ditto "$BUILD_TMP/dist/YahooEngine" "$APP_TMP/Contents/Resources/Engine"
 node "$PROJECT_DIR/scripts/build.mjs" "$APP_TMP"
 cp "$PROJECT_DIR/Info.plist" "$APP_TMP/Contents/Info.plist"
-cp "$PROJECT_DIR/Handleiding.html" "$PROJECT_DIR/Handleiding.pdf" "$PROJECT_DIR"/User-Guide-*.pdf "$PROJECT_DIR/NOTICE" "$PROJECT_DIR/LICENSE-React.txt" "$PROJECT_DIR/LICENSE" "$PROJECT_DIR/LICENSE-Apache-2.0.txt" "$APP_TMP/Contents/Resources/"
+cp "$PROJECT_DIR/Handleiding.html" "$PROJECT_DIR/Handleiding.pdf" "$PROJECT_DIR"/User-Guide-{EN,FR,DE,ES,IT,PT}.pdf "$PROJECT_DIR/NOTICE" "$PROJECT_DIR/LICENSE-React.txt" "$PROJECT_DIR/LICENSE" "$PROJECT_DIR/LICENSE-Apache-2.0.txt" "$APP_TMP/Contents/Resources/"
 if [ -d "$PROJECT_DIR/licenses" ]; then ditto "$PROJECT_DIR/licenses" "$APP_TMP/Contents/Resources/Licenses"; fi
 swiftc -swift-version 5 -O -target arm64-apple-macos14.0 -module-cache-path "$BUILD_TMP/module-cache" "$PROJECT_DIR"/Sources/*.swift -o "$APP_TMP/Contents/MacOS/Tickertwister" -framework AppKit -framework WebKit -framework PDFKit
 cp "$PROJECT_DIR/AppIcon.icns" "$APP_TMP/Contents/Resources/AppIcon.icns"

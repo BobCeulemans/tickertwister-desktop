@@ -13,25 +13,25 @@ const near=(a,b)=>assert.ok(Number.isFinite(a)&&Math.abs(a-b)<1e-11,`${a} ≠ ${
 const qr=[['2025-12-31','2025-Q4'],['2026-03-31','2026-Q1'],['2026-06-30','2026-Q2'],['2026-09-30','2026-Q3']]
   .map(([end,periodKey])=>({end,periodKey,debt:100,interest:2,tax:3,pretax:12}));
 
-test('banks and insurers discount by their reporting-currency cost of equity only, including below the ordinary floor',()=>{
+test('banks and insurers discount by their reporting-currency cost of equity only with a sector beta floor',()=>{
  for(const industry of ['Banks - Regional','Insurance - Diversified']){
   const report={...base,beta:.184,sector:'Financial Services',industry};
   const w=waccEstimate(report);
-  near(w.rate,.0417); assert.equal(w.equityOnly,true); assert.equal(w.debtCost,undefined);
+  near(w.rate,.0826); assert.equal(w.equityOnly,true); assert.equal(w.debtCost,undefined);
   const inputs={...defaultValuation(report),growth:'2'};
-  assert.equal(inputs.rate,'4.17'); assert.equal(inputs.netDebt,'');
+  assert.equal(inputs.rate,'8.26'); assert.equal(inputs.netDebt,'');
   const value=calculateValuation(report,{...inputs,rate:'18.55',netDebt:'99999'});
-  near(value.rate,.0417); assert.equal(value.enterpriseValue,null); near(value.total,value.equityValue);
-  for(const scenario of valuationScenarios(inputs,report)) assert.equal(scenario.rate,'4.17');
-  assert.deepEqual(valuationSensitivity(report,inputs).rates,[4.17]);
+  near(value.rate,.0826); assert.equal(value.enterpriseValue,null); near(value.total,value.equityValue);
+  for(const scenario of valuationScenarios(inputs,report)) assert.equal(scenario.rate,'8.26');
+  assert.deepEqual(valuationSensitivity(report,inputs).rates,[8.26]);
   const restored=restoreValuation(report,{valuationInputs:{...inputs,rate:'17'},valuationScenarios:valuationScenarios(inputs,report)});
-  assert.equal(restored.inputs.rate,'4.17'); assert.ok(restored.scenarios.every(s=>s.rate==='4.17'));
+  assert.equal(restored.inputs.rate,'8.26'); assert.ok(restored.scenarios.every(s=>s.rate==='8.26'));
   assert.ok(calculateValuation({...report,riskFreeRates:{}},inputs).error);
  }
 });
 
-test('Visa payments is valued with WACC, not a bank; TTM shares the debt balance date and avoids mismatched FY',()=>{
- const report={...base,industry:'Credit Services',sector:'Financial Services',quarters:qr};
+test('Capital Markets uses WACC; TTM shares the debt balance date and avoids mismatched FY',()=>{
+ const report={...base,industry:'Capital Markets',sector:'Financial Services',quarters:qr};
  const w=waccEstimate(report);
  assert.equal(w.equityOnly,false); assert.equal(w.balanceDate,qr[3].end); assert.equal(w.fiscalDate,w.balanceDate);
  assert.equal(w.interest,8); assert.equal(w.incomeTax,12); assert.equal(w.pretax,48); near(w.debtCost,.08); near(w.tax,.25);
@@ -50,7 +50,7 @@ test('outliers, loss, unknown jurisdiction, missing interest and debt-free edge 
  near(taxReference('Switzerland').rate,.19607821);
  near(run({interest:1}).debtCost,.0325); near(run({interest:0}).debtCost,.0325);
  near(run({interest:90}).debtCost,.1325); near(run({interest:null}).debtCost,.0475);
- near(run({debt:0,interest:90}).debtCost,0); near(run({debt:0,interest:90}).rate,.0667);
+ near(run({debt:0,interest:90}).debtCost,0); near(run({debt:0,interest:90}).rate,.0325+.684*.0501);
  assert.equal(run({flowDate:'2026-03-31'}).interest,null);
 });
 
@@ -59,8 +59,8 @@ test('equity and borrowing benchmarks respect currency even for banks and cross 
  assert.equal(waccEstimate(dual).rate,null); near(waccEstimate(dual).riskFree,.049);
  near(waccEstimate(dual,'','cashFlow').riskFree,.0325); near(waccEstimate(dual,'','cashFlow').equity,900);
  const bank={...dual,industry:'Banks - Diversified'};
- near(waccEstimate(bank).equityCost,.0832); near(waccEstimate(bank,'','cashFlow').equityCost,.0667);
- assert.equal(defaultValuation(bank).rate,'6.67');
+ near(waccEstimate(bank).equityCost,.0991); near(waccEstimate(bank,'','cashFlow').equityCost,.0826);
+ assert.equal(defaultValuation(bank).rate,'8.26');
  const old={...bank,riskFreeRates:undefined,treasury:{sourceID:'treasury',yield:5,date}};
  assert.equal(defaultValuation(old).rate,''); // no EUR benchmark in this file
 });
@@ -78,11 +78,11 @@ test('personal equity return prices DCF, Gordon, growth sensitivity and reverse 
  assert.equal(calculateValuation(report,{...inputs,rate:''}).error,'Enter a personal cost of equity.');
  assert.ok(calculateValuation(report,{...inputs,rate:'2'}).error);
  near(calculateValuation({...report,riskFreeRates:{}},inputs).perShare,price.perShare);
- near(calculateValuation(report,{...inputs,personalEquityRate:false}).rate,.0667);
+ near(calculateValuation(report,{...inputs,personalEquityRate:false}).rate,.0826);
 });
 
 test('personal equity return survives saving and refresh even if it equals original CAPM, and resets all scenario rates',()=>{
- const report={...base,sector:'Banks'},nextReport={...report,beta:1};
+ const report={...base,sector:'Financial Services',industry:'Banks - Diversified'},nextReport={...report,beta:1};
  const defaults=defaultValuation(report),manual={...defaults,personalEquityRate:true,growth:'3'};
  const scenarios=valuationScenarios(manual,report);
  scenarios[0].growth='-1';
@@ -90,11 +90,11 @@ test('personal equity return survives saving and refresh even if it equals origi
  const loaded=restoreValuation(report,JSON.parse(JSON.stringify(options)));
  assert.equal(loaded.inputs.personalEquityRate,true);
  const refresh=refreshedValuationOptions({report,options},nextReport);
- assert.equal(refresh.valuationInputs.rate,'6.67');
- assert.ok(refresh.valuationScenarios.every(row=>row.rate==='6.67'&&row.personalEquityRate));
+ assert.equal(refresh.valuationInputs.rate,'8.26');
+ assert.ok(refresh.valuationScenarios.every(row=>row.rate==='8.26'&&row.personalEquityRate));
  const reset=defaultValuation(nextReport);
  const following=updateValuationScenarios(refresh.valuationScenarios,refresh.valuationInputs,reset,nextReport);
- assert.ok(following.every(row=>row.rate==='8.25'&&!row.personalEquityRate));
+ assert.ok(following.every(row=>row.rate==='8.26'&&!row.personalEquityRate));
  assert.equal(following[0].growth,'-1');
 });
 

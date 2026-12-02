@@ -3,10 +3,15 @@ import AppKit
 import UniformTypeIdentifiers
 
 extension AppDelegate {
+    func researchStorage(at url: URL) -> ResearchDossierStorage {
+        let archive = url.deletingPathExtension().appendingPathExtension("ai-archive")
+        return ResearchDossierStorage(dossier: url, archive: archive, decode: decodePrivate, write: writePrivate)
+    }
+
     func recoverResearchTransfer() throws {
         let url=try researchURL()
         guard FileManager.default.fileExists(atPath:url.appendingPathExtension("import-pending").path) else {return}
-        try ResearchImportStorage(dossier:url,archive:aiArchiveURL(),read:readPrivate,write:writePrivate).recover()
+        try researchStorage(at: url).recover()
     }
 
     private func transferPassword(export: Bool) throws -> String? {
@@ -42,9 +47,8 @@ extension AppDelegate {
                 reply(id,true,["deleted":true])
             case "research-import-apply":
                 guard let content=body["content"] as? String,let revision=body["revision"] as? String else {throw DossierTransfer.failure("INVALID_TRANSFER")}
-                let storage=ResearchImportStorage(dossier:url,archive:try aiArchiveURL(),read:readPrivate,write:writePrivate)
-                try storage.apply(Data(content.utf8),expectedRevision:revision)
-                reply(id,true,["imported":true])
+                let savedRevision = try researchStorage(at: url).apply(Data(content.utf8), expectedRevision: revision)
+                reply(id,true,["imported":true,"revision":savedRevision])
             case "research-export":
                 guard let content=body["content"] as? String else {throw DossierTransfer.failure("INVALID_TRANSFER")}
                 let panel=NSSavePanel();panel.allowedContentTypes=[type];panel.nameFieldStringValue="Tickertwister.ttdossier"
@@ -62,7 +66,7 @@ extension AppDelegate {
                 guard let password=try transferPassword(export:false) else {reply(id,true,["cancelled":true]);return}
                 let data=try DossierTransfer.decrypt(Data(contentsOf:source),password:password,store:profiles)
                 guard let content=String(data:data,encoding:.utf8) else {throw DossierTransfer.failure("INVALID_TRANSFER")}
-                reply(id,true,["content":content,"revision":try DossierTransfer.revision(url)])
+                reply(id,true,["content":content])
             default: throw DossierTransfer.failure("INVALID_TRANSFER")
             }
         }catch {reply(id,false,["error":error.localizedDescription])}

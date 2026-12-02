@@ -1,3 +1,4 @@
+import AIProviderSettings from './AIProviderSettings.jsx';
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright ©2026 Bob Ceulemans
 import {useEffect,useRef,useState} from 'react';
@@ -22,12 +23,20 @@ export function PreferenceFields({preferences,onChange,t}){
 export default function MacShell({t,preferences,onPreference,onBack,onForward,canBack,canForward,englishTerms,setEnglishTerms,deskOpen,report,busy,onHome,onNew,view,entries=[],openAnalyses=[],onNavigate,onSwitch,onCloseAnalysis,onResearch,onClose,onOpen,onSave,onPrint,onExpand,expanded,version}) {
  const [settings,setSettings]=useState(false);
  const [collapsed,setCollapsed]=useState(()=>{try{return profileStorage.getItem('tt-sidebar-hidden')==='true';}catch{return false;}});
+ const [companiesExpanded,setCompaniesExpanded]=useState(()=>{
+  try{return profileStorage.getItem('tt-saved-companies-expanded')!=='false';}catch{return true;}
+ });
+ function toggleCompanies(){
+  const expanded=!companiesExpanded;
+  setCompaniesExpanded(expanded);
+  try{profileStorage.setItem('tt-saved-companies-expanded',String(expanded));}catch{}
+ }
  function toggleSidebar(){
   const hide=!collapsed;setCollapsed(hide);
   try{profileStorage.setItem('tt-sidebar-hidden',String(hide));}catch{}
  }
  const dialog=useRef(null),trigger=useRef(null);
- useEffect(()=>{if(settings)dialog.current?.showModal();else if(dialog.current?.open)dialog.current.close();},[settings]);
+ useEffect(()=>{if(settings){delete dialog.current.dataset.pointerFocus;dialog.current.showModal();dialog.current.querySelector('h2').focus();}else if(dialog.current?.open)dialog.current.close();},[settings]);
  function close(){setSettings(false);trigger.current?.focus();}
  useEffect(()=>{const show=()=>setSettings(true);window.addEventListener('desktop-preferences',show);return()=>window.removeEventListener('desktop-preferences',show);},[]);
  const sections=[['valuation','value','Value'],['lab','chart','Valuation lab'],['ratios','table','Financial ratios'],['charts','chart','Charts'],['statements','table','Financial statements'],['quality-review','quality','Quality review'],['criteria','quality','Score criteria']];
@@ -37,18 +46,31 @@ export default function MacShell({t,preferences,onPreference,onBack,onForward,ca
   <div className="mac-sidebar-fixed">
   <a className="sponsor-link" aria-label="GitHub Sponsors" title="GitHub Sponsors" href="https://github.com/sponsors/BobCeulemans" target="_blank" rel="noopener noreferrer"><MacIcon name="heart"/><span>GitHub Sponsors ↗</span></a>
   <div className="mac-nav-label">{t('Workspace')}</div>
-  <nav className="mac-workspaces">{[['overview','home','Analysis'],['research','library','Research dossier']].map(([key,icon,label])=><button key={key} data-action={key==='research'?'research-toggle':undefined} aria-current={view===key?'page':undefined} onClick={()=>onNavigate(key)}><MacIcon name={icon}/><span>{t(label)}</span>{key==='research'&&<small className="nav-count">{entries.length}</small>}</button>)}</nav>
-  <div className="mac-nav-label">{t('Tools')}</div><nav className="mac-workspaces"><button aria-current={view==='archive'?'page':undefined} onClick={()=>onNavigate('archive')}><MacIcon name="quality"/>{t('AI archive')}</button></nav>
+  <nav className="mac-workspaces">{[['overview','home','Analysis'],['research','library','Research dossier'],['archive','quality','AI archive']].map(([key,icon,label])=><button key={key} data-action={key==='research'?'research-toggle':undefined} aria-current={view===key?'page':undefined} onClick={()=>onNavigate(key)}><MacIcon name={icon}/><span>{t(label)}</span>{key==='research'&&<small className="nav-count">{entries.length}</small>}</button>)}</nav>
+
   </div><div className="mac-sidebar-scroll">
+  {entries.length>0&&<><button type="button" className="mac-nav-label saved-companies-toggle" id="saved-companies-title"
+    aria-label={t('My companies')} title={t('My companies')} aria-expanded={companiesExpanded}
+    aria-controls="saved-companies-list" onClick={toggleCompanies}><MacIcon name="forward"/><span>{t('My companies')}</span></button>
+   <nav className="mac-workspaces saved-companies" id="saved-companies-list" hidden={!companiesExpanded} aria-labelledby="saved-companies-title">{entries.map(({saved})=>{
+    const {symbol,name}=saved.report;
+    return <button type="button" key={symbol} title={symbol+' · '+name} aria-label={symbol+' · '+name}
+     aria-current={view==='analysis'&&report?.symbol===symbol?'page':undefined} onClick={()=>onSwitch(saved)}>
+     <span className="ticker-mark">{symbol}</span><span className="saved-company-name">{name}</span>
+    </button>;
+   })}</nav></>}
   {openAnalyses.length>0&&<><div className="mac-nav-label">{t('Open analyses')}</div><nav className="mac-workspaces">{openAnalyses.map(saved=><div className="open-analysis-row" key={saved.report.symbol}><button aria-current={view==='analysis'&&report?.symbol===saved.report.symbol?'page':undefined} title={saved.report.symbol+' · '+saved.report.name} onClick={()=>onSwitch(saved)}><MacIcon name="chart"/><span>{saved.report.symbol}<small>{saved.report.name}</small></span></button><button className="close-analysis" title={t('Close analysis')} aria-label={t('Close analysis')+' '+saved.report.symbol} onClick={()=>onCloseAnalysis(saved.report.symbol)}>×</button></div>)}</nav></>}
   {report&&view==='analysis'&&<><div className="mac-nav-label">{t('In this analysis')}</div><nav className="mac-sections">{sections.map(([id,icon,label])=><a href={'#'+id} key={id}><MacIcon name={icon}/>{t(label)}</a>)}</nav></>}
   </div><div className="mac-sidebar-bottom"><button className="sidebar-profile profile-button" aria-label={window.__ttProfile?.name||t('Account')} title={window.__ttProfile?.name||t('Account')} onClick={()=>window.dispatchEvent(new Event('profile-panel'))}><span className="profile-initials" aria-hidden="true">{window.__ttProfile?.name?.trim()?Array.from(window.__ttProfile.name.trim())[0].toLocaleUpperCase(t.language):<MacIcon name="account"/>}</span><span>{window.__ttProfile?.name||t('Account')}</span></button><span>Tickertwister · v{version}</span></div>
  </aside><header className="mac-toolbar">
   <div className="mac-history"><button type="button" className="mac-tool" onClick={toggleSidebar} aria-controls="workspace-sidebar" aria-expanded={!collapsed} aria-label={t(collapsed?'Show sidebar':'Hide sidebar')} title={t(collapsed?'Show sidebar':'Hide sidebar')}><MacIcon name="sidebar"/></button>{action('back',t('Back'),onBack,!canBack||busy)}{action('forward',t('Forward'),onForward,!canForward||busy)}</div><div className="mac-toolbar-title">{view==='analysis'&&report?report.symbol:t({overview:'Analysis',research:'Research dossier',archive:'AI archive'}[view]||'Analysis')}<small>{deskOpen?t('Your private research desk'):view==='analysis'&&report?report.name:t('The Value Investor’s Notebook')}</small></div>
   <div className="mac-tools">{view==='analysis'&&report&&<>{action('plus',t('New analysis'),onNew)}{action('save',t('Save analysis'),onSave)}{action('expand',expanded?t('Collapse all'):t('Expand all'),onExpand)}{action('print',t('Print report'),onPrint)}</>}{action('open',t('Open analysis…'),onOpen,busy)}{action('search',t('Find')+' ⌘F',()=>window.dispatchEvent(new Event('desktop-find')))}<button ref={trigger} className="mac-tool" aria-label={t('Preferences')} title={t('Preferences')} onClick={()=>setSettings(true)}><MacIcon name="settings"/><span>{t('Preferences')}</span></button></div>
- </header><dialog className="mac-preferences" ref={dialog} aria-labelledby="preferences-title" onCancel={close} onClose={()=>setSettings(false)}><div className="mac-dialog-title"><h2 id="preferences-title">{t('Preferences')}</h2><button onClick={close} aria-label={t('Close')}>×</button></div>
+ </header><dialog className="mac-preferences" ref={dialog} aria-labelledby="preferences-title"
+  onPointerDownCapture={e=>{e.currentTarget.dataset.pointerFocus='true';}}
+  onKeyDownCapture={e=>{delete e.currentTarget.dataset.pointerFocus;}} onCancel={close} onClose={()=>setSettings(false)}><div className="mac-dialog-title"><h2 id="preferences-title" tabIndex={-1}>{t('Preferences')}</h2><button onClick={close} aria-label={t('Close')}>×</button></div>
   <PreferenceFields preferences={preferences} onChange={onPreference} t={t}/>
   <label className="mac-checkbox"><input type="checkbox" checked={englishTerms} onChange={e=>setEnglishTerms(e.target.checked)}/>{t('Keep financial terms in English')}</label>
+  <AIProviderSettings t={t}/>
   <p className="muted small">{t('AI output language is chosen separately in the research desk.')}</p><button className="primary" onClick={close}>{t('Done')}</button>
  </dialog></>;
 }

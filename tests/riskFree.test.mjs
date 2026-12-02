@@ -22,3 +22,12 @@ test('old euro reports never reuse their historic US yield, while dollar dossier
  assert.equal(riskFreeObservation(legacy,'cashFlow'),null);
  assert.equal(riskFreeObservation({...legacy,currency:'USD'},'cashFlow').yield,4.8);
 });
+
+test('Scandinavian currencies use separate sovereign yields and trusted source links',()=>{
+ for (const [currency, sourceID, series] of [['DKK','riksbank-dk','DKGVB10Y'], ['NOK','riksbank-no','NOGVB10Y'], ['SEK','riksbank-se','SEGVB10YC']]) {
+  const observation={currency, sourceID, date:'2026-11-26', yield:3};
+  assert.equal(riskFreeObservation({...report,currency,riskFreeRates:{[currency]:observation}},'cashFlow'),observation);
+  assert.equal(treasuryReference(observation).url, 'https://api.riksbank.se/swea/v1/Observations/Latest/'+series);
+  assert.equal(validBenchmark('EUR', {...observation, currency:'EUR'}),false);
+ }
+});

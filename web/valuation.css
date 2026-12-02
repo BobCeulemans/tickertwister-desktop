@@ -17,8 +17,7 @@
   :is(.lab-formulas,.valuation-formulas) dl>div {display:grid;gap:5px;padding:12px 0;}
   :is(.lab-formulas,.valuation-formulas) dl>div+div {border-top:1px solid var(--line);}
   :is(.lab-formulas,.valuation-formulas) dt {font:600 12px/1.45 -apple-system,BlinkMacSystemFont,sans-serif;color:var(--muted);}
-  :is(.lab-formulas,.valuation-formulas) dd {margin:0;color:var(--ink);font:16px/1.5 ui-serif,Georgia,serif;overflow-wrap:anywhere;}
-  .lab-formulas math {font-size:1.1em;math-style:normal;}
+  :is(.lab-formulas,.valuation-formulas) dd {margin:0;color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,sans-serif;overflow-wrap:break-word;}
   .cashflow-projection table :is(td,th):not(:first-child) {text-align:right;}
   .primary-valuation>.cashflow-projection {margin-top:18px;}
   .primary-valuation .growth-comparison th {white-space:normal;}
@@ -29,3 +28,10 @@
   .primary-valuation .valuation-wacc td:last-child {text-align:left;white-space:normal;}
   .primary-valuation .valuation-imputation {border-left:2px solid var(--line);padding-left:10px;}
 }
+.primary-valuation .value-label.valuation-heading {
+  display:grid;grid-template-columns:minmax(0,1fr) fit-content(70%);align-items:start;gap:10px;
+}
+.valuation-heading>span:first-child {min-width:0;overflow-wrap:anywhere;}
+.valuation-ticker-rating {min-width:0;display:flex;align-items:center;justify-content:flex-end;gap:8px;text-align:right;}
+.valuation-ticker-rating>.valuation-flag {min-width:0;text-align:center;}
+.valuation-ticker-rating>strong {overflow-wrap:anywhere;min-width:min-content;}

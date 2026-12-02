@@ -4,6 +4,7 @@ from pathlib import Path
 from datetime import datetime,timezone
 from tickertwister import FinAnalysis,ANALYSIS_METHODS
 from market_data import number
+from valuation_profile import equity_risk_premium, valuation_share_count
 LABELS=json.loads(Path(__file__).with_name('labels.json').read_text())
 NUMERIC_KEYS='revenue income gross cost operating interest assets equity liabilities currentAssets currentLiabilities cash investments receivables inventory payables longDebt currentDebt shortDebt retained cfo capex debtIssued debtRepaid buybacks dividends eps dps shares debt fcf fcfe netBorrowings roe roa grossMargin netMargin currentRatio quickRatio debtEquity liabilitiesEquity interestCoverage fcfMargin cashConversion assetTurnover capexIncome dividendCoverage dio dso dpo ccc'.split()
 MAP={'revenue':(0,'TotalRevenue'),'income':(0,'NetIncome'),'gross':(0,'GrossProfit'),'cost':(0,'CostOfRevenue'),'operating':(0,'OperatingIncome'),'interest':(0,'InterestExpense','InterestExpenseNonOperating'),'assets':(1,'TotalAssets'),'equity':(1,'StockholdersEquity'),'liabilities':(1,'TotalLiabilitiesNetMinorityInterest'),'currentAssets':(1,'CurrentAssets'),'currentLiabilities':(1,'CurrentLiabilities'),'cash':(1,'CashAndCashEquivalents'),'investments':(1,'OtherShortTermInvestments'),'receivables':(1,'Receivables','AccountsReceivable'),'inventory':(1,'Inventory'),'payables':(1,'AccountsPayable'),'retained':(1,'RetainedEarnings'),'cfo':(2,'OperatingCashFlow'),'capex':(2,'CapitalExpenditure'),'debt':(1,'TotalDebt'),'dividends':(2,'CashDividendsPaid','CommonStockDividendPaid'),'buybacks':(2,'RepurchaseOfCapitalStock'),'eps':(0,'DilutedEPS'),'shares':(1,'OrdinarySharesNumber','ShareIssued'),'netBorrowings':(2,'NetIssuancePaymentsOfDebt')}
@@ -32,11 +33,37 @@ def build_rows(matrices,dates):
         y['ccc']=minus(plus(y['dio'],y['dso']),y['dpo']);years.append(y)
     return years
 
+def daily_dividend_history(stock, start, end):
+    """Reuse the daily observations already fetched for the dividend score."""
+    import pandas as pd
+    # In pinned yfinance 1.8, get_dividends() keeps both the untouched events
+    # (including their currencies) and their daily series on this ticker.
+    # Look up only an existing entry; a missing cache takes the public API path.
+    cache = getattr(getattr(stock, '_price_history', None), '_history_cache', None)
+    entry = cache.get(('1d', 'max', False)) if isinstance(cache, dict) else None
+    prices = entry.get('prices') if isinstance(entry, dict) else None
+    if (isinstance(prices, pd.DataFrame) and 'Dividends' in prices and prices.columns.is_unique and not prices.empty
+            and isinstance(prices.index, pd.DatetimeIndex) and prices.index.is_monotonic_increasing and prices.index.is_unique
+            and prices.index[0].date() <= start and prices.index[-1].date() >= end):
+        window = prices.loc[start.isoformat():end.isoformat(), ['Dividends']]
+        amounts = window['Dividends']
+        if (not amounts.empty and pd.api.types.is_numeric_dtype(amounts)
+                and amounts.notna().all() and (amounts >= 0).all()):
+            return window
+    return stock.history(start=start.isoformat(), end=(end + pd.Timedelta(days=1)).isoformat(),
+                         auto_adjust=False, actions=True)
+
+
 def fiscal_dividends(stock, years, same_currency=True):
-    if not same_currency:return
+    if not same_currency or not years:return
     try:
         import pandas as pd
-        history=stock.history(period='max', auto_adjust=False, actions=True)
+        # Request only the fiscal years on screen, with room for holidays at
+        # either boundary. Yahoo treats the end of the range as exclusive.
+        first = pd.Timestamp(years[0]['end']) - pd.DateOffset(years=1)
+        last = pd.Timestamp(years[-1]['end'])
+        history = daily_dividend_history(stock, (first - pd.Timedelta(days=7)).date(),
+                                         (last + pd.Timedelta(days=7)).date())
         if history.empty or 'Dividends' not in history:return
         history=history.copy()
         history.index=pd.to_datetime(history.index).tz_localize(None).normalize()
@@ -74,7 +101,8 @@ def convert(analysis):
         fetchedAt=r['fetched_at'],latestEnd=dates[-1],stale=(datetime.now(timezone.utc)-datetime.fromisoformat(dates[-1]).replace(tzinfo=timezone.utc)).days>550,
         score=dict(value=r['score'],points=r['points'],weight=r['weight'],available=r['available'],total=r['total'],coverage=r['available']/r['total'],criteria=criteria),
         originalHistories=histories,originalTables=r['tables'],summary=r['summary'],warnings=r['warnings'],provenance=[],cik='',
-        beta=number(info.get('beta')),revenueGrowth=number(info.get('revenueGrowth')),valuationShares=number(info.get('sharesOutstanding')),dividendPerShare=trailing,dividendCurrency=quote_currency,shareBasis='Yahoo sharesOutstanding')
+        beta=number(info.get('beta')),revenueGrowth=number(info.get('revenueGrowth')),dividendPerShare=trailing,dividendCurrency=quote_currency,
+        equityRiskPremium=equity_risk_premium(info.get('country')), **valuation_share_count(info))
 
 def main():
     symbol=sys.argv[1].strip().upper() if len(sys.argv)==2 else ''
@@ -85,12 +113,12 @@ def main():
     with contextlib.redirect_stdout(sys.stderr):
         analysis=FinAnalysis(symbol);result=convert(analysis)
         from period_data import supplement
-        supplement(analysis,result,build_rows)
+        fiscal_rows = supplement(analysis,result,build_rows)
         from currency_data import supplement_currency
         supplement_currency(result)
         from valuation_data import valuation_inputs
         from sovereign_rates import supplement_benchmarks
-        result["valuationData"] = valuation_inputs(result)
+        result["valuationData"] = valuation_inputs(result, fiscal_rows)
         supplement_benchmarks(result)
     print(json.dumps(result,allow_nan=False,ensure_ascii=False,default=str))
 if __name__=='__main__':

@@ -12,6 +12,12 @@ mkdir "$STAGE/content" "$STAGE/content/Documentatie"
 ditto "$APP" "$STAGE/content/$APP_NAME"
 ln -s /Applications "$STAGE/content/Applications"
 cp "$ROOT/LICENSE" "$ROOT/NOTICE" "$ROOT/TRANSLATING.md" "$ROOT/RELEASE-NOTES.md" "$ROOT/Handleiding.html" "$ROOT/Handleiding.pdf" "$ROOT"/User-Guide-*.pdf "$STAGE/content/Documentatie/"
+for lang in NL EN; do
+  reference="$ROOT/docs/technical-reference/Tickertwister-Desktop-v$VERSION-$lang.pdf"
+  if [ -f "$reference" ]; then
+    cp "$reference" "$STAGE/content/Documentatie/"
+  fi
+done
 cp "$APP/Contents/Resources/Source/Tickertwister-source.zip" "$STAGE/content/Documentatie/"
 VOLUME_NAME="${4:-Tickertwister Desktop $VERSION}"
 hdiutil create -volname "$VOLUME_NAME" -srcfolder "$STAGE/content" -fs HFS+ -format UDRW "$STAGE/layout.dmg"

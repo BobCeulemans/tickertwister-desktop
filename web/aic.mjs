@@ -4,13 +4,17 @@ import {personalScore} from './weights.mjs';
 import {metrics,formulaText} from './comparison.mjs';
 export const AI_MODEL='gpt-6-luna';
 export const OUTPUT_LIMIT=8192;
-export const AI_MODELS=['gpt-6-luna','gpt-6.1-sol','gpt-6-astra'];
-export const DEFAULT_AI_SETTINGS={model:AI_MODEL,effort:'medium',limit:OUTPUT_LIMIT};
+export const AI_MODELS=AI_PROVIDERS.openai.models;
+export {aiProviders as AI_PROVIDERS} from './aiProviders.mjs';
+import {aiProviders as AI_PROVIDERS} from './aiProviders.mjs';
+export const DEFAULT_AI_SETTINGS={provider:'openai',model:AI_MODEL,effort:'medium',limit:OUTPUT_LIMIT};
 export function aiSettings(value={}){
- const model=AI_MODELS.includes(value.model)?value.model:AI_MODEL;
- const effort=['low','medium','high'].includes(value.effort)?value.effort:'medium';
- const limit=[4096,8192,16384].includes(value.limit)?value.limit:OUTPUT_LIMIT;
- return {model,effort,limit};
+ const provider=Object.hasOwn(AI_PROVIDERS,value?.provider)?value.provider:'openai';
+ const models=AI_PROVIDERS[provider].models;
+ const model=models.includes(value?.model)?value.model:models[0];
+ const effort=['low','medium','high'].includes(value?.effort)?value.effort:'medium';
+ const limit=[4096,8192,16384].includes(value?.limit)?value.limit:OUTPUT_LIMIT;
+ return {provider,model,effort,limit};
 }
 // Cash outflows in the normalized engine are positive; missing is never zero.
 export function cashChecks(y,currency){

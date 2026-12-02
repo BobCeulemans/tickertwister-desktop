@@ -6,6 +6,10 @@ import CryptoKit
 import Security
 import CommonCrypto
 
+enum AIProvider: String, CaseIterable {
+    case openai, gemini, claude
+}
+
 // No passwords or unwrapped encryption keys are persisted. Account metadata is public;
 // each random vault key is wrapped by a PBKDF2-derived key using authenticated AES-GCM.
 final class ProfileStore {
@@ -125,12 +129,16 @@ final class ProfileStore {
     }
     func changePassword(_ password:String) throws {
         try withIndexLock {
-            guard var account=active,let key=key,password.count>=12,password.utf8.count<=1024 else{throw failure("USE_12_CHARACTER_PASSWORD")}
+            guard let authenticated=active,let key=key,password.count>=12,password.utf8.count<=1024 else{throw failure("USE_12_CHARACTER_PASSWORD")}
+            var accounts = try self.accounts()
+            guard let position = accounts.firstIndex(where: { $0.id == authenticated.id }),
+                  accounts[position].wrappedKey == authenticated.wrappedKey else { throw failure("LOGIN_FAILED") }
+            var account = accounts[position]
             account.salt=try random(32)
             let derived=try derive(password,account.salt,account.rounds)
             account.wrappedKey=try AES.GCM.seal(key.withUnsafeBytes{Data($0)},using:derived,authenticating:Data(account.id.utf8)).combined!
-            let list=try accounts().map{$0.id==account.id ? account:$0}
-            try writeIndex(list);active=account
+            accounts[position] = account
+            try writeIndex(accounts);active=account
         }
     }
 
@@ -217,21 +225,24 @@ final class ProfileStore {
         try FileManager.default.setAttributes([.posixPermissions:0o600],ofItemAtPath:url.path)
     }
     func read(_ url:URL) throws -> Data {try unseal(Data(contentsOf:url),context:url.lastPathComponent)}
-    private static func keychainQuery(_ accountID: String) -> [String:Any] {
-        [kSecClass as String:kSecClassGenericPassword,kSecAttrService as String:"be.bobceulemans.tickertwister.openai.v5",kSecAttrAccount as String:accountID,kSecAttrSynchronizable as String:false]
+    private static func keychainQuery(_ accountID: String, _ provider: AIProvider) -> [String:Any] {
+        [kSecClass as String:kSecClassGenericPassword,kSecAttrService as String:"be.bobceulemans.tickertwister.\(provider.rawValue).v5",kSecAttrAccount as String:accountID,kSecAttrSynchronizable as String:false]
     }
     private static func deleteKeychainItem(_ accountID: String) throws {
-        let status = SecItemDelete(keychainQuery(accountID) as CFDictionary)
+        for provider in AIProvider.allCases { try deleteKeychainItem(accountID, provider) }
+    }
+    private static func deleteKeychainItem(_ accountID: String, _ provider: AIProvider) throws {
+        let status = SecItemDelete(keychainQuery(accountID, provider) as CFDictionary)
         guard status == errSecSuccess || status == errSecItemNotFound else {
             throw NSError(domain: "Profile", code: 1, userInfo: [NSLocalizedDescriptionKey:"KEYCHAIN_DELETE_FAILED"])
         }
     }
-    func keychainQuery() throws -> [String:Any] {
+    func keychainQuery(_ provider: AIProvider = .openai) throws -> [String:Any] {
         guard let active=active,key != nil else{throw failure("PROFILE_LOCKED")}
-        return Self.keychainQuery(active.id)
+        return Self.keychainQuery(active.id, provider)
     }
-    func saveAPIKey(_ value:String) throws {
-        let query=try keychainQuery(),data=try seal(Data(value.utf8),context:"openai-api-key")
+    func saveAPIKey(_ value:String, provider:AIProvider = .openai) throws {
+        let query=try keychainQuery(provider),data=try seal(Data(value.utf8),context:provider.rawValue+"-api-key")
         let updated=SecItemUpdate(query as CFDictionary,[kSecValueData as String:data] as CFDictionary)
         if updated==errSecItemNotFound {
             // Native macOS login Keychain, not the entitlement-dependent iOS-style store.
@@ -241,15 +252,15 @@ final class ProfileStore {
             guard status==errSecSuccess else{throw failure("KEYCHAIN_SAVE_FAILED (\(status))")}
         }else if updated != errSecSuccess{throw failure("KEYCHAIN_SAVE_FAILED (\(updated))")}
     }
-    func loadAPIKey() throws -> String? {
-        var query=try keychainQuery();query[kSecReturnData as String]=true;query[kSecMatchLimit as String]=kSecMatchLimitOne
+    func loadAPIKey(_ provider:AIProvider = .openai) throws -> String? {
+        var query=try keychainQuery(provider);query[kSecReturnData as String]=true;query[kSecMatchLimit as String]=kSecMatchLimitOne
         var result:CFTypeRef?;let status=SecItemCopyMatching(query as CFDictionary,&result)
         if status==errSecItemNotFound{return nil}
-        guard status==errSecSuccess,let data=result as? Data,let value=String(data:try unseal(data,context:"openai-api-key"),encoding:.utf8) else{throw failure("KEYCHAIN_READ_FAILED")}
+        guard status==errSecSuccess,let data=result as? Data,let value=String(data:try unseal(data,context:provider.rawValue+"-api-key"),encoding:.utf8) else{throw failure("KEYCHAIN_READ_FAILED")}
         return value
     }
-    func forgetAPIKey() throws {
+    func forgetAPIKey(_ provider:AIProvider = .openai) throws {
         guard let active = active, key != nil else { throw failure("PROFILE_LOCKED") }
-        try Self.deleteKeychainItem(active.id)
+        try Self.deleteKeychainItem(active.id, provider)
     }
 }

@@ -145,3 +145,36 @@ def test_quarterly_ambiguous_dates_are_missing_not_annual_substitutes():
     result=matrix(frame)
     assert all(str(DATES[0].date()) not in values for values in result.values())
     assert result['NetIncome'][str(DATES[1].date())]==frame.loc['NetIncome',DATES[1]]
+
+
+def test_quarterly_matrix_preserves_gaps_and_rejects_dates_that_only_differ_by_time():
+    dates = pd.to_datetime(['2026-09-30 00:00', '2026-09-30 16:00',
+                            '2026-06-30 16:00', '2026-03-31 16:00'])
+    frame = pd.DataFrame([[1, 2, None, 4], [11, 12, 13, 14], [21, 22, 23, 24]],
+                         index=['Revenue', 'Cash', 'Cash'], columns=dates)
+    warnings = []
+    assert matrix(frame, warnings) == {'Revenue': {'2026-06-30': None, '2026-03-31': 4.}}
+    assert warnings
+
+
+@pytest.mark.parametrize('cash,expected', [
+    ([4., 5.], ('2026-08-31', 16.)), ([None, 5.], ('2026-05-31', 19.)),
+    ([None, None], ('2025-11-30', 45.)),
+])
+def test_valuation_uses_actual_fiscal_balance_dates_before_calendar_comparison_filter(cash, expected):
+    from types import SimpleNamespace
+    from valuation_data import valuation_inputs
+
+    dates = pd.to_datetime(['2026-08-31', '2026-05-31'])
+    class Fiscal:
+        def get_income_stmt(self, **kwargs):
+            return pd.DataFrame([[25.]], index=['TotalRevenue'], columns=dates[1:])
+        def get_balance_sheet(self, **kwargs):
+            return pd.DataFrame([[20., 24.], cash], index=['TotalDebt', 'CashAndCashEquivalents'], columns=dates)
+        def get_cashflow(self, **kwargs):
+            return pd.DataFrame()
+    report = {'years': [{'end': '2025-11-30', 'debt': 55., 'cash': 10.}]}
+    quarters = supplement(SimpleNamespace(data={}, stock=Fiscal()), report, build_rows)
+    assert report['quarters'] == [] and report['waccAccounts']['balanceDate'] == '2026-08-31'
+    selected = valuation_inputs(report, quarters)
+    assert (selected['balanceDate'], selected['netDebt']) == expected

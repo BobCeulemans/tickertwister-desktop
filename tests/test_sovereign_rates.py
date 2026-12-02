@@ -4,7 +4,7 @@ import unittest
 from datetime import datetime, timezone
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'engine'))
-from sovereign_rates import foreign_rate, major_currency
+from sovereign_rates import currency_benchmark, foreign_rate, major_currency
 from period_data import wacc_accounts
 
 
@@ -38,6 +38,23 @@ class TenYearInputs(unittest.TestCase):
         canada='{"observations":[{"d":"2026-11-26","BD.CDN.10YR.DQ.YLD":{"v":"3.8"}},{"d":"2026-11-27","x":{"v":"5"}}]}'
         cad=foreign_rate('CAD',self.now,fetch=lambda url:canada)
         self.assertEqual((cad['sourceID'],cad['date'],cad['yield']),('boc','2026-11-26',3.8))
+
+    def test_nordic_ten_year_series_use_the_matching_sovereign(self):
+        for currency, series in [('SEK','SEGVB10YC'), ('NOK','NOGVB10Y'), ('DKK','DKGVB10Y')]:
+            def fetch(url):
+                self.assertEqual(url, 'https://api.riksbank.se/swea/v1/Observations/Latest/' + series)
+                return '{"date":"2026-11-26","value":3.025}'
+            rate = foreign_rate(currency, self.now, fetch=fetch)
+            self.assertEqual((rate['date'], rate['currency'], rate['yield']), ('2026-11-26', currency, 3.025))
+            self.assertIsNone(foreign_rate(currency, self.now, fetch=lambda url: '{"date":"2027-01-02","value":9}'))
+        self.assertIsNone(currency_benchmark('ZZZ', self.now, None))
+
+    def test_official_treasury_precedes_tnx_for_same_date(self):
+        from unittest.mock import patch
+        official = {'date': '2026-11-26', 'yield': 4.5, 'sourceID': 'treasury'}
+        yahoo = {'date': '2026-11-26', 'yield': 4.51}
+        with patch('sovereign_rates.treasury_yield', return_value=official), patch('sovereign_rates.yahoo_ten_year_quote', return_value=yahoo):
+            self.assertEqual(currency_benchmark('USD', self.now, None)['sourceID'], 'treasury')
 
     def test_wacc_trailing_year_uses_actual_fiscal_quarters_and_latest_balance(self):
         dates=['2025-10-31','2026-01-31','2026-04-30','2026-07-31','2026-10-31']

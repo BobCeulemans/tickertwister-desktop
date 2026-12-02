@@ -10,6 +10,7 @@ import shutil
 import subprocess
 import tempfile
 import zipfile
+from source import source_files
 
 PROJECT = Path(__file__).resolve().parents[1]
 BUNDLE = "be.bobceulemans.tickertwister.desktop"
@@ -20,6 +21,7 @@ HOST = {
     "com.apple.security.print": True,
 }
 CHILD = {"com.apple.security.app-sandbox": True, "com.apple.security.inherit": True}
+FORBIDDEN_XATTRS = ("com.apple.quarantine", "com.apple.FinderInfo", "com.apple.ResourceFork")
 
 
 def run(*args):
@@ -28,6 +30,32 @@ def run(*args):
 
 def output(*args):
     return subprocess.check_output(args)
+
+
+def verify_distribution_attributes(path):
+    for line in output("/usr/bin/xattr", "-rs", path).splitlines():
+        if os.fsdecode(line.rpartition(b": ")[2]) in FORBIDDEN_XATTRS:
+            raise ValueError(f"Unsupported attribute in Mac App Store payload: {os.fsdecode(line)}")
+
+
+def verify_desktop_inputs(root, archive_path):
+    """The Store package reuses the native executable, web bundle and resources."""
+    def used_by_desktop(path):
+        return (path.parts[0] in {"Sources", "web", "engine", "licenses"}
+                or path.as_posix() in {"scripts/build.sh", "scripts/build.mjs", "Info.plist",
+                                      "AppIcon.icns", "requirements-engine.txt", "package.json",
+                                      "package-lock.json", "Handleiding.html", "README.md",
+                                      "NOTICE", "LICENSE", "LICENSE-Apache-2.0.txt", "LICENSE-React.txt"}
+                or (len(path.parts) == 1 and path.suffix == ".pdf"))
+
+    current = {p.relative_to(root) for p in source_files(root) if used_by_desktop(p.relative_to(root))}
+    with zipfile.ZipFile(archive_path) as archive:
+        archived = {Path(n.removeprefix("Tickertwister/")) for n in archive.namelist()
+                    if n.startswith("Tickertwister/") and not n.endswith("/")}
+        for path in sorted(current | {p for p in archived if used_by_desktop(p)}):
+            if (path not in current or path not in archived
+                    or archive.read("Tickertwister/" + path.as_posix()) != (root / path).read_bytes()):
+                raise ValueError(f"Rebuild the desktop app from this checkout before packaging ({path})")
 
 
 def profile_entitlements(path, signing, installer):
@@ -80,6 +108,7 @@ for line in Path(sys.argv[1]).read_text().splitlines():
     run(python, "-m", "PyInstaller", "--noconfirm", "--onedir", "--windowed", "--name", "YahooEngine",
         "--osx-bundle-identifier", identifier + ".engine", "--distpath", tmp / "dist",
         "--workpath", tmp / "work", "--specpath", tmp, "--add-data", f"{engine}/labels.json:.",
+        "--add-data", f"{engine}/data/damodaran_erp_2026.json:data",
         "--collect-all", "curl_cffi", "--collect-all", "yfinance", "--copy-metadata", "yfinance",
         *([] if identity == "-" else ["--codesign-identity", identity]), engine / "engine.py")
     return tmp / "dist/YahooEngine.app"
@@ -99,6 +128,8 @@ def sign(target, identity, tmp, entitlements=None):
 def stage(base, helper, app, tmp, args, entitlements):
     run("ditto", "--norsrc", "--noextattr", "--noqtn", base, app)
     contents = app / "Contents"
+    # A ticket stapled to the Developer ID app belongs only to that signature.
+    (contents / "CodeResources").unlink(missing_ok=True)
     old = contents / "Resources/Engine"
     shutil.rmtree(old)
     old.mkdir()
@@ -114,13 +145,17 @@ def stage(base, helper, app, tmp, args, entitlements):
     if info["CFBundleIdentifier"] != BUNDLE:
         raise ValueError("The input is not the desktop application")
     info["LSApplicationCategoryType"] = "public.app-category.finance"
+    info["CFBundleLocalizations"] = ["nl", "en", "fr", "de", "es", "it", "pt-PT"]
+    if args.build_number is not None:
+        info["CFBundleVersion"] = str(args.build_number)
     if args.sandbox_test:
         info["CFBundleIdentifier"] += ".sandboxtest"
         info["CFBundleDisplayName"] += " Sandbox Test"
         info.pop("CFBundleDocumentTypes", None)
         info.pop("UTExportedTypeDeclarations", None)
     else:
-        shutil.copyfile(args.profile, contents / "embedded.provisionprofile")
+        # Copy only the signed CMS bytes from the downloaded provisioning profile.
+        (contents / "embedded.provisionprofile").write_bytes(args.profile.read_bytes())
     info_path.write_bytes(plistlib.dumps(info))
     nested_info_path = nested / "Contents/Info.plist"
     nested_info = plistlib.loads(nested_info_path.read_bytes())
@@ -128,6 +163,10 @@ def stage(base, helper, app, tmp, args, entitlements):
                        CFBundleVersion=info["CFBundleVersion"],
                        CFBundleShortVersionString=info["CFBundleShortVersionString"])
     nested_info_path.write_bytes(plistlib.dumps(nested_info))
+    run(args.python, PROJECT / "scripts/source.py", contents / "Resources/Source/Tickertwister-source.zip")
+    for attribute in FORBIDDEN_XATTRS:
+        run("/usr/bin/xattr", "-drs", attribute, app)
+    verify_distribution_attributes(app)
     for framework in sorted((p for p in nested.rglob("*.framework") if not p.is_symlink()),
                             key=lambda p: len(p.parts), reverse=True):
         sign(framework, args.identity, tmp)
@@ -144,8 +183,11 @@ def main():
     parser.add_argument("--identity")
     parser.add_argument("--installer")
     parser.add_argument("--profile", type=Path)
+    parser.add_argument("--build-number", type=int, help="Store-only integer CFBundleVersion, also used by the helper")
     parser.add_argument("--sandbox-test", action="store_true", help="local ad-hoc .app with a separate identifier")
     args = parser.parse_args()
+    if args.build_number is not None and not 1 <= args.build_number <= 9999:
+        parser.error("--build-number must be between 1 and 9999")
     if args.sandbox_test:
         if args.identity or args.installer or args.profile or args.output.suffix != ".app":
             parser.error("--sandbox-test creates a local .app without signing credentials")
@@ -157,17 +199,13 @@ def main():
         entitlements = HOST | profile_entitlements(args.profile, args.identity, args.installer)
 
     run("codesign", "--verify", "--deep", "--strict", args.app)
-    with zipfile.ZipFile(args.app / "Contents/Resources/Source/Tickertwister-source.zip") as source:
-        paths = [PROJECT / "requirements-engine.txt", PROJECT / "Info.plist"]
-        paths.extend(p for p in (PROJECT / "engine").rglob("*") if p.suffix in {".py", ".json"})
-        for path in paths:
-            if source.read("Tickertwister/" + str(path.relative_to(PROJECT))) != path.read_bytes():
-                raise ValueError(f"Rebuild the desktop app from this checkout before packaging ({path.name})")
+    verify_desktop_inputs(PROJECT, args.app / "Contents/Resources/Source/Tickertwister-source.zip")
     dest = args.output.absolute()
     if os.path.lexists(dest):
         raise FileExistsError(dest)
     dest.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=dest.parent) as work:
+    # File providers can attach Finder information to an app being assembled in Documents.
+    with tempfile.TemporaryDirectory(dir=dest.parent if args.sandbox_test else "/private/tmp") as work:
         tmp = Path(work)
         identifier = BUNDLE + (".sandboxtest" if args.sandbox_test else "")
         helper = build_helper(args.python, tmp, args.identity, identifier)
@@ -180,7 +218,18 @@ def main():
             package = tmp / "Tickertwister Desktop.pkg"
             run("productbuild", "--component", app, "/Applications", "--sign", args.installer, package)
             run("pkgutil", "--check-signature", package)
-            os.link(package, dest)
+            expanded = tmp / "expanded"
+            run("pkgutil", "--expand-full", package, expanded)
+            verify_distribution_attributes(expanded)
+            installed_app, = expanded.glob("*.pkg/Payload/Tickertwister Desktop.app")
+            for signed_app in (installed_app, installed_app / "Contents/Helpers/YahooEngine.app"):
+                run("codesign", "--verify", "--deep", "--strict", signed_app)
+            # Stage the verified bytes on the output volume, then publish without overwriting.
+            with tempfile.TemporaryDirectory(dir=dest.parent) as delivery:
+                pending = Path(delivery) / "installer.pkg"
+                with package.open("rb") as source, pending.open("xb") as target:
+                    shutil.copyfileobj(source, target)
+                os.link(pending, dest)
     print(dest)
 
 

@@ -1,5 +1,5 @@
 """Optional current FX snapshot; never infer an ADR ratio from a price difference."""
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import math
 import re
 import yfinance as yf
@@ -29,7 +29,7 @@ def supplement_currency(report, factory=yf.Ticker, now=None):
         stamp = closes.index[-1].to_pydatetime()
         if stamp.tzinfo is None:
             stamp = stamp.replace(tzinfo=timezone.utc)
-        if not math.isfinite(rate) or rate <= 0 or abs((now-stamp).total_seconds()) > 7*86400:
+        if not math.isfinite(rate) or rate <= 0 or not timedelta(0) <= now - stamp <= timedelta(days=7):
             return
         report['fx'] = dict(fromCurrency=source, to=target, rate=rate, at=stamp.isoformat(), source='Yahoo Finance', symbol=symbol)
         report['fx']['from'] = report['fx'].pop('fromCurrency')

@@ -11,8 +11,8 @@ test('SONY FX comparison preserves the statement model and converts only the quo
  assert.equal(a.perShare,b.perShare);assert.equal(a.margin,b.margin);assert.equal(a.price,3000);
  assert.equal(dividendInStatementCurrency(r,1),150);assert.equal(calculateValuation(r,inputs,'gordon').base,150);
 });
-test('FX refuses missing, stale and mismatched rates or an unconfirmed share basis',()=>{
- for(const x of [{...r,fx:null},{...r,fx:{...r.fx,at:'2026-10-01'}},{...r,fx:{...r.fx,to:'EUR'}},{...r,fx:{...r.fx,rate:0}},{...r,quoteBasis:undefined}]){
+test('FX refuses missing, stale, future and mismatched rates or an unconfirmed share basis',()=>{
+ for(const x of [{...r,fx:null},{...r,fx:{...r.fx,at:'2026-10-01'}},{...r,fx:{...r.fx,at:'2026-11-07'}},{...r,fx:{...r.fx,to:'EUR'}},{...r,fx:{...r.fx,rate:0}},{...r,quoteBasis:undefined}]){
   assert.equal(comparablePrice(x),null);assert.equal(calculateValuation(x,inputs).margin,null);
   assert.equal(defaultValuation(x).dividend,'');
  }

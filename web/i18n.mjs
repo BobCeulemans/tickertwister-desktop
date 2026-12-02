@@ -24,5 +24,28 @@ export function translator(code='en',englishTerms=false){
  t.term=(key,legacyDutch)=>englishTerms?(en[key]||key):t(legacyDutch||key,key);
  return t;
 }
-export function formatDate(value,code){const s=String(value||''),m=s.match(/^(\d{4})-(\d{2})-(\d{2})/);if(!m)return '—';const d=new Date(Date.UTC(+m[1],+m[2]-1,+m[3]));if(!Number.isFinite(d.getTime()))return '—';return new Intl.DateTimeFormat(languageInfo(code).locale,{day:'2-digit',month:'2-digit',year:'numeric',timeZone:'UTC'}).format(d);}
+const numberFormats=new Map();
+const dateFormats=new Map();
+
+export function formatNumber(value,code,digits=2){
+ if(!Number.isFinite(value))return '—';
+ const {locale}=languageInfo(code);
+ const key=locale+'/'+digits;
+ if(!numberFormats.has(key)){
+  numberFormats.set(key,new Intl.NumberFormat(locale,{minimumFractionDigits:digits,maximumFractionDigits:digits}));
+ }
+ return numberFormats.get(key).format(value);
+}
+
+export function formatDate(value,code){
+ const match=String(value||'').match(/^(\d{4})-(\d{2})-(\d{2})/);
+ if(!match)return '—';
+ const date=new Date(Date.UTC(+match[1],+match[2]-1,+match[3]));
+ if(!Number.isFinite(date.getTime()))return '—';
+ const {locale}=languageInfo(code);
+ if(!dateFormats.has(locale)){
+  dateFormats.set(locale,new Intl.DateTimeFormat(locale,{day:'2-digit',month:'2-digit',year:'numeric',timeZone:'UTC'}));
+ }
+ return dateFormats.get(locale).format(date);
+}
 export const outputLanguage=(choice,appLanguage)=>languageCodes.includes(choice)?choice:languageInfo(appLanguage).code;
