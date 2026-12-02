@@ -4,9 +4,9 @@ Tickertwister is a local desktop app. It has no hosted user-account service, ema
 
 ## Local data
 
-Password-protected profile dossiers and AI archives are encrypted. Optional API-key persistence uses macOS Keychain; the key is not part of exported source or the financial prompt. Session-only use is also possible. There is no server password reset. Keep secure backups and remember your password.
+Password-protected profile dossiers and AI archives are encrypted. Each AI provider has a separate API key per local profile. You can keep a key in memory for the session or save it in macOS Keychain with the profile’s protection. API keys are excluded from the financial prompt and dossier exports. There is no server password reset. Keep secure backups and remember your password.
 
-An encrypted .ttdossier transfer can include saved analyses, financial assumptions, quick notes, investment theses and selected AI records. The export has its own password and excludes the OpenAI key.
+An encrypted .ttdossier transfer can include saved analyses, financial assumptions, quick notes, investment theses and selected AI records. The export has its own password and excludes all API keys.
 
 Guest/legacy storage, exported analyses, printed PDFs and earlier backups may be unencrypted. Protect those separately. Encryption does not protect an unlocked session against someone using your Mac or malware. Removing a company from the study list does not automatically remove archived paid AI responses; review your archive separately.
 
@@ -14,9 +14,12 @@ Guest/legacy storage, exported analyses, printed PDFs and earlier backups may be
 
 - **Yahoo Finance / yfinance:** requested ticker data and related market/currency information. The provider can observe requests and your network address. Notes are not sent.
 - **Government bond yields:** US and foreign reference series used for valuation are retrieved from the relevant public market-data and government sources. These lookups use a currency or series identifier.
-- **Company websites:** logo retrieval can contact a company’s website. External links open separately and have their own privacy policies.
-- **OpenAI API:** only on explicit user request and consent. The input preview shows the financial payload. Personal notes and complete dossier files are excluded. The key authenticates the API request; it is not inserted into the model prompt. Responses use `store:false`; OpenAI’s applicable API data policy still governs processing/retention.
+- **Company emblems and external links.** From build 34 onward, company emblems are generated on the Mac from ticker letters. Displaying an emblem sends no request to a company website. When you choose to open an external site, its operator receives the visit.
+- **Optional AI interpretation.** The app sends requests directly to the provider selected in AI settings, using your own API key. The available services are OpenAI, Google Gemini and Anthropic Claude. Before each request the preview identifies the provider and model and shows the outgoing input. An interpretation uses the selected companies’ financial figures, criteria, weights and scores. Private notes, dossier files and personal valuation assumptions are excluded.
+- **Optional AI translation.** A translation request sends the seven sections of the selected saved answer and the target language to the provider you choose. This may be a different provider from the one that generated the original. The preview shows the text to be transmitted. Confirm the recipient, content and possible charges for each request.
 
-AI output and its financial-input snapshot are saved locally. Changing app language does not translate or delete a paid response. Translation through the API is another explicit paid request. Model availability, charges and external terms can change.
+The API key is used for authentication and is excluded from prompt text. Processing and retention depend on the chosen service and the terms of your API account. OpenAI Responses requests set `store` to `false`. This setting is specific to that API.
+
+The Mac locally archives the financial-input snapshot and answer with its provider, model and language. Older records without a provider are read as OpenAI records. A translation is stored separately alongside the original. Changing the interface language or provider sends no request.
 
 For privacy-sensitive bug reports, reproduce with synthetic fixtures rather than attaching your dossier. No author credential is bundled with the app.

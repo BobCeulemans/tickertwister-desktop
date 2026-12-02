@@ -30,12 +30,23 @@ python3 scripts/appstore.py \
   --app "dist/Tickertwister Desktop.app" \
   --python "/path/to/build-venv/bin/python" \
   --profile "/path/to/Tickertwister.provisionprofile" \
+  --build-number 32 \
   --identity "Apple Distribution: YOUR NAME (TEAMID)" \
   --installer "3rd Party Mac Developer Installer: YOUR NAME (TEAMID)" \
   --output "dist/Tickertwister-Desktop-App-Store.pkg"
 ```
 
-The script verifies nested signatures and the package signature. Upload the package with Transporter and resolve any validation messages in App Store Connect. [Apple’s distribution packaging guide](https://developer.apple.com/documentation/xcode/packaging-mac-software-for-distribution) · [App Store provisioning](https://developer.apple.com/help/account/provisioning-profiles/create-an-app-store-provisioning-profile/) · [Upload builds](https://developer.apple.com/help/app-store-connect/manage-builds/upload-builds/)
+Choose the next Store build number for the same marketing version. The script applies it to the app and its helper and declares the seven interface languages. It signs the app in a private temporary directory, then expands the signed installer. It checks the installed app and helper signatures and rejects quarantine, Finder information and resource forks in the payload before writing the final package to your output directory. The downloaded provisioning profile is read as signed bytes and the original stays in place. Upload the resulting package and check its processing status in App Store Connect. [Apple’s distribution packaging guide](https://developer.apple.com/documentation/xcode/packaging-mac-software-for-distribution) · [App Store provisioning](https://developer.apple.com/help/account/provisioning-profiles/create-an-app-store-provisioning-profile/) · [Upload builds](https://developer.apple.com/help/app-store-connect/manage-builds/upload-builds/)
+
+## Desktop 1.1.1
+
+The planned first release covers 173 storefronts. France can follow after the encryption dossier has been updated for the final package. Mainland China is outside this initial selection. Keep the Yahoo market-data permission and the privacy declarations open until the publisher can substantiate the answers.
+
+For TestFlight, check both financial analysis and translation with each optional AI provider. Confirm the recipient on the preview and the provider and model on the saved response. Check provider terms for the intended storefronts, age rating and API plan. Google specifies paid services for API clients offered in the EEA, Switzerland and the UK. [Gemini API terms](https://ai.google.dev/gemini-api/terms)
+
+## GitHub build 36 and App Review preparation
+
+v1.1.1 build 36 targets direct distribution on GitHub. Company emblems use locally generated ticker letters. Rights to display market data and the associated Yahoo privacy questions are separate outstanding matters. Before submitting a future Store build, reconcile App Privacy with the optional OpenAI, Gemini and Claude data flows, verify the store-signed build via TestFlight, and check the intended storefronts. The planned initial launch covers 173 countries and regions, with mainland China and France excluded. France may follow after completion of the applicable encryption documentation.
 
 ## Prepare the review submission
 

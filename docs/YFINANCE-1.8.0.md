@@ -38,6 +38,6 @@ npm run check:locales
 npm run check:release
 ```
 
-CI is deterministic and never calls Yahoo or OpenAI. Live snapshots are local validation evidence, not bundled fixtures or user data. A four-company sample cannot establish compatibility for every Yahoo ticker. Missing or revised upstream data must remain distinguishable from zero; future provider changes can legitimately alter availability or scores. No investment recommendation is implied by these test scores.
+CI is deterministic and does not make live requests to Yahoo or any AI provider. Live snapshots are local validation evidence, not bundled fixtures or user data. A four-company sample cannot establish compatibility for every Yahoo ticker. Missing or revised upstream data must remain distinguishable from zero; future provider changes can legitimately alter availability or scores. No investment recommendation is implied by these test scores.
 
 Upstream: [release 1.8.0](https://github.com/ranaroussi/yfinance/releases/tag/1.8.0), [versioned source](https://github.com/ranaroussi/yfinance/tree/1.8.0).

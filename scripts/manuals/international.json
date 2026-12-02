@@ -36,11 +36,11 @@
           ],
           [
             "DCF et trésorerie du propriétaire",
-            "Pour une entreprise industrielle, partez du résultat net, ajoutez les amortissements et l’effet de trésorerie du fonds de roulement, puis retranchez l’investissement de maintien estimé. Pour un prestataire de paiements, excluez le fonds de roulement et déduisez tous les investissements. Pour une banque ou un assureur, le résultat net approche le flux aux actionnaires. La moyenne sur trois ans remplace le dernier exercice si l’écart dépasse 30 %."
+            "Pour une entreprise industrielle, partez du résultat net, ajoutez les amortissements et l’effet de trésorerie du fonds de roulement, puis retranchez l’investissement de maintien estimé. Les banques commencent à 65 % du dernier résultat net. Les réseaux de paiement classés Credit Services utilisent 100 % des Owner Earnings ordinaires, avec investissements de maintien et variation du fonds de roulement. Hors banques, sans correction du fonds de roulement, un écart supérieur à 30 % déclenche la moyenne triennale si elle est disponible."
           ],
           [
             "Croissance et valeur terminale",
-            "Les sociétés financières utilisent en priorité la croissance annualisée du chiffre d’affaires. Pour les autres entreprises, le modèle combine les croissances disponibles des ventes, du résultat net et des Owner Earnings. La fourchette applique un plancher de −20 % et des plafonds de 10 % et 12 %. La croissance perpétuelle initiale est de 2 %."
+            "Les sociétés financières utilisent en priorité la croissance annualisée du chiffre d’affaires. Pour les autres entreprises, le modèle combine les croissances disponibles des ventes, du résultat net et des Owner Earnings. Hors banques, assureurs et holdings financiers, les plafonds sont de 10 % et 12 %, avec un plancher de −20 %. La croissance perpétuelle initiale est de 2 %. Les réseaux de paiement suivent la règle de croissance des entreprises opérationnelles."
           ],
           [
             "Lire les tableaux",
@@ -76,15 +76,15 @@
         [
           [
             "Analyse IA",
-            "Une analyse IA nécessite votre clé et un compte API payant. Luna est le profil initial économique ; Sol et Astra sont proposés pour des analyses plus approfondies et plus coûteuses. Choisissez l’effort, la limite de jetons et la langue de sortie. La limite initiale de 8192 couvre le raisonnement et la réponse ; le texte demandé reste d’environ 350 à 500 mots en sept parties."
+            "Dans les réglages IA, choisissez OpenAI, Google Gemini ou Anthropic Claude et utilisez la clé du fournisseur choisi. OpenAI est la valeur initiale. La demande génère un rapport en sept parties dans la langue choisie."
           ],
           [
             "Consentement et clé",
-            "Vérifiez l’avertissement et les données exactes, puis acceptez la transmission et les coûts pour lancer la demande. Aucun appel payant, nouvel essai ou changement de modèle n’est automatique. Les données comprennent les ratios, critères, poids et notes de qualité, sans vos notes personnelles ni vos hypothèses de valorisation. Avec un compte local, la clé peut être conservée chiffrée dans le trousseau macOS ; sinon elle reste en mémoire pour la session. Clé API OpenAI uniquement. A−/A+ redimensionnent tout le texte, y compris les analyses archivées."
+            "Vérifiez le destinataire et les données de l’aperçu, puis acceptez l’envoi et les frais. La clé de chaque fournisseur peut être conservée séparément dans le trousseau macOS pour votre profil. Les notes privées et la thèse restent sur le Mac."
           ],
           [
             "Conserver et imprimer",
-            "Les réponses IA et leur entrée financière sont archivées automatiquement. Changer de langue ne les efface pas et ne les traduit pas gratuitement. Une traduction API explicite conserve l’original. Dans les analyses enregistrées, cochez les textes à joindre au rapport. Sans sélection, aucune annexe IA n’est imprimée. Le rapport d’entreprise et le rapport du dossier sont distincts et incluent leurs informations, graphiques ou notes pertinentes."
+            "L’archive associe le texte au fournisseur et au modèle. Une traduction est une demande distincte et conserve l’original. Sélectionnez les analyses à inclure dans les annexes du rapport."
           ],
           [
             "Limites et aide",
@@ -131,11 +131,11 @@
           ],
           [
             "DCF und Eigentümererträge",
-            "Bei Industrieunternehmen werden zum Nettogewinn die Abschreibungen und der Zahlungsstrom aus dem Betriebskapital addiert, geschätzte Erhaltungsinvestitionen abgezogen. Zahlungsdienstleister verwenden die gesamten Investitionen und lassen das Betriebskapital außen vor. Bei Banken und Versicherern dient der Nettogewinn als Näherung für den Zahlungsstrom an Aktionäre. Weicht das letzte Geschäftsjahr um mehr als 30 % vom Dreijahresmittel ab, wird der Mittelwert zum Startwert."
+            "Bei Industrieunternehmen werden zum Nettogewinn die Abschreibungen und der Zahlungsstrom aus dem Betriebskapital addiert, geschätzte Erhaltungsinvestitionen abgezogen. Banken starten mit 65 % des jüngsten Nettogewinns. Zahlungsnetzwerke unter Credit Services nutzen 100 % der regulären Owner Earnings einschließlich Erhaltungsinvestitionen und Zahlungswirkung des Betriebskapitals. Bei Nichtbanken ohne Betriebskapitalkorrektur gilt bei mehr als 30 % Abweichung der verfügbare Dreijahresdurchschnitt."
           ],
           [
             "Wachstum und Restwert",
-            "Für Finanzunternehmen verwendet das Modell vorrangig das historische Umsatzwachstum. Bei anderen Unternehmen fließen Umsatz-, Gewinn- und Owner-Earnings-Wachstum ein. Die Bandbreite hat eine Untergrenze von −20 % und Obergrenzen von 10 % und 12 %. Das anfängliche ewige Wachstum beträgt 2 %."
+            "Für Finanzunternehmen verwendet das Modell vorrangig das historische Umsatzwachstum. Bei anderen Unternehmen fließen Umsatz-, Gewinn- und Owner-Earnings-Wachstum ein. Außerhalb der Banken, Versicherer und Finanzholdings betragen die Obergrenzen 10 % und 12 % bei einer Untergrenze von −20 %. Das anfängliche ewige Wachstum beträgt 2 %. Bei Zahlungsnetzwerken gilt die Wachstumsregel für operative Unternehmen."
           ],
           [
             "Tabellen lesen",
@@ -171,15 +171,15 @@
         [
           [
             "KI-Analyse",
-            "KI benötigt Ihren Schlüssel und ein kostenpflichtiges API-Konto. Luna ist das günstige Ausgangsprofil; Sol und Astra bieten vertiefte Analyseprofile zu höheren Kosten. Wählen Sie Denkaufwand, Tokenlimit und Ausgabesprache. Das anfängliche Limit von 8192 umfasst Denken und Antwort; der angeforderte Bericht bleibt etwa 350 bis 500 Wörter lang und hat sieben Abschnitte."
+            "Wählen Sie in den KI-Einstellungen OpenAI, Google Gemini oder Anthropic Claude und nutzen Sie den passenden API-Schlüssel. OpenAI ist voreingestellt. Der angeforderte Bericht umfasst sieben Abschnitte in der gewählten Sprache."
           ],
           [
             "Einwilligung und Schlüssel",
-            "Prüfen Sie Hinweise und genaue Eingabedaten, stimmen Sie Übertragung und Kosten zu und starten Sie die Anfrage. Es gibt keine automatischen kostenpflichtigen Aufrufe, Wiederholungen oder Modellwechsel. Übertragen werden Kennzahlen, Kriterien, Gewichte und Qualitätswerte, nicht Ihre Notizen oder Bewertungsannahmen. Mit lokalem Konto kann der Schlüssel verschlüsselt im macOS-Schlüsselbund gespeichert werden; sonst bleibt er nur für die Sitzung im Speicher. Nur OpenAI-API-Schlüssel. A−/A+ ändern den gesamten Text, auch bei archivierten Analysen."
+            "Prüfen Sie Empfänger und Daten in der Vorschau. Bestätigen Sie dann Übertragung und Kosten. Jeder Anbieter hat einen eigenen Schlüssel, der im macOS-Schlüsselbund für das Profil gespeichert werden kann. Private Notizen und die Anlagethese bleiben auf dem Mac."
           ],
           [
             "Aufbewahren und drucken",
-            "KI-Antworten und Finanzdaten der Anfrage werden automatisch archiviert. Ein Sprachwechsel löscht sie nicht und übersetzt sie nicht kostenlos. Eine ausdrücklich angeforderte API-Übersetzung erhält das Original. Wählen Sie im Archiv die Texte für den Druck aus. Ohne Auswahl werden keine KI-Anhänge gedruckt. Unternehmensbericht und Dossierbericht sind getrennt und enthalten die jeweiligen Daten, Diagramme und Notizen."
+            "Im Archiv stehen Anbieter und Modell beim Ergebnis. Eine Übersetzung wird separat angefordert und das Original bleibt erhalten. Wählen Sie die Analysen für den Berichtsanhang aus."
           ],
           [
             "Grenzen und Hilfe",
@@ -226,11 +226,11 @@
           ],
           [
             "DCF y ganancias del propietario",
-            "En una empresa industrial se suman al beneficio neto la amortización y el efecto de caja del circulante y se resta la inversión estimada de mantenimiento. Para un procesador de pagos se excluye el circulante y se restan todas las inversiones de capital. En bancos y aseguradoras el beneficio neto aproxima el flujo para el accionista. Si el último ejercicio se desvía más del 30 % de la media trienal, se usa esa media."
+            "En una empresa industrial se suman al beneficio neto la amortización y el efecto de caja del circulante y se resta la inversión estimada de mantenimiento. Los bancos parten del 65 % del último beneficio neto. Las redes de pagos clasificadas como Credit Services usan el 100 % de los Owner Earnings ordinarios, con la inversión de mantenimiento y el efecto de caja del circulante. Fuera del modelo bancario, si no hay ajuste del circulante y la desviación supera el 30 %, se usa la media trienal disponible."
           ],
           [
             "Crecimiento y valor terminal",
-            "En las empresas financieras se parte del crecimiento anual compuesto de los ingresos cuando está disponible. Para las demás, el modelo combina el crecimiento de ingresos, beneficio neto y Owner Earnings. El intervalo tiene un mínimo del −20 % y máximos del 10 % y del 12 %. El crecimiento perpetuo inicial es del 2 %."
+            "En las empresas financieras se parte del crecimiento anual compuesto de los ingresos cuando está disponible. Para las demás, el modelo combina el crecimiento de ingresos, beneficio neto y Owner Earnings. Fuera de los bancos, las aseguradoras y las sociedades financieras de cartera, los máximos son del 10 % y del 12 %, con un mínimo del −20 %. El crecimiento perpetuo inicial es del 2 %. Las redes de pagos aplican la regla de crecimiento de las empresas operativas."
           ],
           [
             "Leer las tablas",
@@ -266,15 +266,15 @@
         [
           [
             "Análisis de IA",
-            "La IA requiere su clave y una cuenta API de pago. Luna es el perfil económico inicial; Sol y Astra ofrecen perfiles más profundos con mayor coste. Elija esfuerzo, límite de tokens e idioma de salida. El límite inicial de 8192 incluye razonamiento y respuesta; se solicita un texto de unas 350 a 500 palabras en siete apartados."
+            "En los ajustes de IA elija OpenAI, Google Gemini o Anthropic Claude y use la clave del proveedor elegido. OpenAI es la opción inicial. El informe solicitado tiene siete apartados en el idioma seleccionado."
           ],
           [
             "Consentimiento y clave",
-            "Revise el aviso y los datos exactos, acepte la transmisión y los costes e inicie la solicitud. No hay llamadas de pago, reintentos ni cambios de modelo automáticos. Se envían ratios, criterios, pesos y puntuaciones, sin sus notas ni hipótesis de valoración. Con una cuenta local puede guardar la clave cifrada en el llavero de macOS; si no, permanece en memoria solo durante la sesión. Solo clave API de OpenAI. A−/A+ cambian todo el texto, también en análisis archivados."
+            "Compruebe el destinatario y los datos de la vista previa y confirme el envío y los costes. Cada proveedor usa una clave separada que se puede guardar en el llavero de macOS para su perfil. Las notas privadas y la tesis se quedan en el Mac."
           ],
           [
             "Conservar e imprimir",
-            "Las respuestas de IA y sus datos financieros se archivan automáticamente. Cambiar el idioma no las borra ni las traduce gratuitamente. Una traducción API solicitada expresamente conserva el original. Seleccione los textos que desee adjuntar al imprimir. Sin casillas seleccionadas no se imprimen anexos de IA. El informe de empresa y el del expediente son distintos e incluyen los datos, gráficos o notas correspondientes."
+            "El archivo identifica al proveedor y el modelo junto al resultado. Una traducción se solicita por separado y conserva el original. Seleccione qué análisis incluir en los anexos del informe."
           ],
           [
             "Límites y ayuda",
@@ -321,11 +321,11 @@
           ],
           [
             "DCF e utili del proprietario",
-            "Per un’impresa industriale, all’utile netto si sommano gli ammortamenti e l’effetto di cassa del circolante, sottraendo gli investimenti di mantenimento stimati. Per i gestori dei pagamenti si esclude il circolante e si sottraggono tutti gli investimenti. Per banche e assicurazioni l’utile netto approssima il flusso destinato agli azionisti. Se l’ultimo esercizio si discosta di oltre il 30% dalla media triennale, si parte dalla media."
+            "Per un’impresa industriale, all’utile netto si sommano gli ammortamenti e l’effetto di cassa del circolante, sottraendo gli investimenti di mantenimento stimati. Le banche partono dal 65% dell’ultimo utile netto. Le reti di pagamento classificate come Credit Services usano il 100% degli Owner Earnings ordinari, con investimenti di mantenimento ed effetto di cassa del circolante. Fuori dal modello bancario, senza rettifica del circolante, uno scarto superiore al 30% fa adottare la media triennale disponibile."
           ],
           [
             "Crescita e valore terminale",
-            "Per le società finanziarie si parte dalla crescita annua composta dei ricavi, se disponibile. Per le altre imprese si combinano le crescite di ricavi, utile netto e Owner Earnings. L’intervallo ha un minimo di −20% e massimi del 10% e 12%. La crescita perpetua iniziale è del 2%."
+            "Per le società finanziarie si parte dalla crescita annua composta dei ricavi, se disponibile. Per le altre imprese si combinano le crescite di ricavi, utile netto e Owner Earnings. Fuori da banche, assicurazioni e holding finanziarie valgono un minimo del −20% e massimi del 10% e del 12%. La crescita perpetua iniziale è del 2%. Per le reti di pagamento vale la regola di crescita delle imprese operative."
           ],
           [
             "Leggere le tabelle",
@@ -361,15 +361,15 @@
         [
           [
             "Analisi IA",
-            "L’IA richiede la tua chiave e un account API a pagamento. Luna è il profilo iniziale economico; Sol e Astra offrono profili più approfonditi a costo maggiore. Scegli impegno di ragionamento, limite di token e lingua di uscita. Il limite iniziale di 8192 comprende ragionamento e risposta; il testo richiesto resta di circa 350-500 parole in sette sezioni."
+            "Nelle impostazioni IA scegli OpenAI, Google Gemini o Anthropic Claude e usa la chiave del fornitore scelto. OpenAI è la scelta iniziale. Il rapporto richiesto ha sette sezioni nella lingua scelta."
           ],
           [
             "Consenso e chiave",
-            "Leggi le avvertenze e i dati esatti, accetta trasmissione e costi, poi avvia la richiesta. Non ci sono chiamate a pagamento, nuovi tentativi o cambi di modello automatici. Vengono inviati indici, criteri, pesi e punteggi, senza note personali o ipotesi di valutazione. Con un account locale puoi conservare la chiave cifrata nel portachiavi macOS; altrimenti resta in memoria solo durante la sessione. Solo chiave API OpenAI. A−/A+ modificano l’intero testo, anche nelle analisi archiviate."
+            "Controlla destinatario e dati nell’anteprima, poi conferma invio e costi. Ogni fornitore ha una chiave separata, che puoi salvare nel portachiavi macOS per il tuo profilo. Le note personali e la tesi restano sul Mac."
           ],
           [
             "Conservare e stampare",
-            "Risposte IA e dati finanziari usati sono archiviati automaticamente. Cambiare lingua non li elimina né li traduce gratuitamente. Una traduzione API esplicita conserva l’originale. Seleziona nell’archivio i testi da allegare alla stampa. Senza selezione non vengono stampati allegati IA. Il rapporto d’impresa e quello del dossier sono distinti e includono dati, grafici o note pertinenti."
+            "L’archivio indica il fornitore e il modello usati per il risultato. Una traduzione è una richiesta distinta e conserva l’originale. Seleziona le analisi da includere nelle appendici del rapporto."
           ],
           [
             "Limiti e assistenza",
@@ -416,11 +416,11 @@
           ],
           [
             "DCF e lucros do proprietário",
-            "Numa empresa industrial somam-se ao lucro líquido as depreciações e o efeito de caixa do fundo de maneio e deduz-se o investimento de manutenção estimado. Nos processadores de pagamentos exclui-se o fundo de maneio e deduz-se o investimento total. Para bancos e seguradoras, o lucro líquido aproxima o fluxo para os acionistas. Se o último exercício se afastar mais de 30% da média de três anos, a avaliação parte dessa média."
+            "Numa empresa industrial somam-se ao lucro líquido as depreciações e o efeito de caixa do fundo de maneio e deduz-se o investimento de manutenção estimado. Os bancos partem de 65% do lucro líquido mais recente. As redes de pagamentos em Credit Services usam 100% dos Owner Earnings normais, com investimento de manutenção e efeito de caixa do fundo de maneio. Fora do modelo bancário, sem ajuste do fundo de maneio, usa-se a média trienal disponível se o desvio ultrapassar 30%."
           ],
           [
             "Crescimento e valor terminal",
-            "Nas empresas financeiras parte-se do crescimento anual composto das receitas, quando disponível. Nas outras empresas combinam-se os crescimentos das receitas, do lucro líquido e dos Owner Earnings. O intervalo tem um mínimo de −20% e limites superiores de 10% e 12%. O crescimento perpétuo inicial é de 2%."
+            "Nas empresas financeiras parte-se do crescimento anual composto das receitas, quando disponível. Nas outras empresas combinam-se os crescimentos das receitas, do lucro líquido e dos Owner Earnings. Fora dos bancos, seguradoras e holdings financeiras, vigoram o mínimo de −20% e máximos de 10% e 12%. O crescimento perpétuo inicial é de 2%. As redes de pagamentos seguem a regra de crescimento das empresas operacionais."
           ],
           [
             "Ler as tabelas",
@@ -456,15 +456,15 @@
         [
           [
             "Análise de IA",
-            "A IA exige a sua chave e uma conta API paga. Luna é o perfil inicial económico; Sol e Astra oferecem perfis mais aprofundados com maior custo. Escolha esforço de raciocínio, limite de tokens e idioma de saída. O limite inicial de 8192 inclui raciocínio e resposta; o texto pedido mantém cerca de 350 a 500 palavras em sete secções."
+            "Nas definições de IA, escolha OpenAI, Google Gemini ou Anthropic Claude e use a chave do fornecedor selecionado. A opção inicial é OpenAI. O relatório pedido tem sete secções no idioma escolhido."
           ],
           [
             "Consentimento e chave",
-            "Leia o aviso e os dados exatos, aceite a transmissão e os custos e inicie o pedido. Não existem chamadas pagas, repetições ou mudanças de modelo automáticas. São enviados rácios, critérios, pesos e pontuações, sem notas pessoais nem pressupostos de avaliação. Com uma conta local pode guardar a chave cifrada no Porta-chaves do macOS; caso contrário, fica apenas na memória durante a sessão. Apenas chave API OpenAI. A−/A+ alteram todo o texto, incluindo análises arquivadas."
+            "Confira o destinatário e os dados da pré-visualização, depois confirme o envio e os custos. Cada fornecedor tem uma chave separada que pode ser guardada no porta-chaves do macOS para o seu perfil. As notas privadas e a tese ficam no Mac."
           ],
           [
             "Conservar e imprimir",
-            "As respostas IA e os dados financeiros usados são arquivados automaticamente. Mudar o idioma não os apaga nem os traduz gratuitamente. Uma tradução API explícita conserva o original. Selecione no arquivo os textos a anexar à impressão. Sem seleção não são impressos anexos IA. O relatório da empresa e o do dossiê são distintos e incluem os dados, gráficos ou notas pertinentes."
+            "O arquivo identifica o fornecedor e o modelo usados no resultado. Uma tradução é um pedido separado que preserva o original. Selecione as análises a incluir nos anexos do relatório."
           ],
           [
             "Limites e ajuda",

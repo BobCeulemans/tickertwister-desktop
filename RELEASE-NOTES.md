@@ -1,3 +1,32 @@
+# Tickertwister Desktop v1.1.1 · Build 36
+
+2 December 2026 · Apple Silicon · macOS 14 or later.
+
+- Collapse **My companies** in the sidebar to see more of the open report’s navigation. Expand the list to return to a saved company.
+- In **Sources and assumptions**, the DCF now shows how historical growth feeds the strict and moderate scenarios for banks, insurers and financial holdings. It displays the rate used in the active calculation, including a personal growth assumption. For example, 20.58% historical growth at Berkshire Hathaway gives 6% and 8%, while 8.04% at KBC gives 5% and 6%.
+- Dollar valuations use the current official Treasury download. The app checks whether a newer observation is due in New York before consulting FRED. The dividend table reuses a complete daily series already retrieved for the company.
+- The release includes the seven updated user guides, Dutch and English technical references, and corresponding source archive.
+
+## Earlier changes included in v1.1.1
+
+An asterisk explains the choice of starting Owner Earnings after a working-capital outflow greater than 25% of the latest positive net income. Tickertwister first uses the mean working-capital effect from the last three fiscal rows with available observations. If that mean also falls below the negative threshold, and the resulting Owner Earnings are below 60% of the latest positive direct free cash flow, the app uses the three-year mean of operating cash flow less absolute capital expenditure. This second check requires three consecutive fiscal years with both figures. Otherwise the forecast keeps the working-capital mean. Historical figures stay visible. A personal starting amount is available.
+
+On 2 December 2026, Visa’s working-capital mean was USD −16.821bn and its equivalent starting estimate was USD 6.683bn. The latest direct free cash flow was USD 22.057bn. Its three-year average of USD 20.7757bn supplied the starting amount. At a discount rate of 8.4423%, the strict 10% growth model gave USD 345.11 per share and the moderate 12% growth model gave USD 367.39. Both used 2% perpetual growth. The USD 424.97 market price exceeded the strict model value by 23.14% and the moderate value by 15.67%. Both flags read Overvalued (red). The flag sits immediately left of the ticker, which is aligned to the far right. The moderate upper threshold was USD 422.50. Mastercard’s price of USD 661.42 also exceeded 115% of both its strict value (USD 449.51) and its moderate value (USD 526.20). The flag compares market price with model value after changes to DCF or Gordon inputs. With a positive price and a zero or negative model value it shows red without a premium percentage. Missing model value or comparable price gives no verdict.
+
+The score explanation appears in section 08 alongside its criteria. A successful lookup clears the ticker field for the next company. AI analysis now appears under Workspace. Expand My companies to see the company picker and View analysis together. In Preferences the AI provider and its key controls are aligned. The seven guides and both technical references describe this edition.
+
+## Local test build 34
+
+In Analysis, refresh the open ticker. In the dossier, refresh the selected companies beside the transfer actions. My companies in the sidebar opens the saved list. The four key figures lead to the green Value and price panel. Expand its sources to trace the calculation. Company emblems use locally generated ticker letters.
+
+Credit Services uses 100% of ordinary Owner Earnings and caps automatic growth at 10% or 12%. The discount starts at the higher of the applicable WACC and the model minimum, using the reported or personally entered beta. American Express also has lending exposure. Banks use 65% of latest annual net income, 5%/6% growth caps and cost of equity. Insurers and financial holdings retain their full existing earnings base and 6%/8% caps. The automatic beta floor of 1.0 applies to banks, insurers and financial holdings.
+
+Optional interpretation and translation support OpenAI, Google Gemini and Anthropic Claude. Review the recipient, model and payload and confirm any API charges. The Mac keeps provider keys separate. The archive identifies who produced each response and retains the original when you request a translation. The seven illustrated guides and the Dutch and English technical references cover these changes.
+
+## Local test build 33
+
+This test edition updates the DCF share count for multiple share classes, uses country-specific equity risk premiums with currency-specific ten-year yields, and distinguishes banks from insurers and financial holdings. It includes the prepared efficiency changes for benchmark retrieval, dividend requests, report display and printing. The seven guides and both technical references describe the revised assumptions.
+
 # Tickertwister Desktop v1.1.0 - Financial Research Studio
 
 27 November 2026 · build 31 · Apple Silicon · macOS 14 or newer.

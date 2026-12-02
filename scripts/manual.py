@@ -2,6 +2,7 @@
 """Rebuild the seven illustrated PDF guides using ReportLab and local app assets."""
 from pathlib import Path
 import sys, json, argparse, subprocess, plistlib
+from xml.sax.saxutils import escape
 from reportlab.pdfgen import canvas
 from reportlab.lib.colors import HexColor, Color
 from reportlab.lib.styles import ParagraphStyle
@@ -19,7 +20,7 @@ if not args.lang and not args.output:
         subprocess.run([sys.executable,__file__,'--lang',language],check=True)
     raise SystemExit(0)
 LANG=args.lang or 'nl'
-TOTAL_PAGES=11 if LANG in ('nl','en') else 7
+TOTAL_PAGES=22 if LANG in ('nl','en') else 18
 app_info=plistlib.loads((ROOT/'Info.plist').read_bytes())
 VERSION=app_info['CFBundleShortVersionString']
 BUILD=app_info['CFBundleVersion']
@@ -78,6 +79,15 @@ def row(left,right):
     a.drawOn(c,M,y-ha);b.drawOn(c,M+156,y-hb);y-=h+12;c.setStrokeColor(LINE);c.line(M,y+4,W-M,y+4);y-=9
 
 
+def valuation_inputs_page():
+    guide = json.loads((ROOT/'scripts/manuals/valuation.json').read_text())[LANG]
+    for chapter in (guide, guide['sector']):
+        start(chapter['title'], 'CAPM · DCF')
+        for label, text in chapter['sections']:
+            heading(label)
+            para(text)
+
+
 if LANG in ('nl','en'):
     content=ROOT/'scripts'/'manuals'/f'{LANG}.py'
     exec(compile(content.read_text(),str(content),'exec'))
@@ -93,6 +103,8 @@ else:
         start(title,f'{index:02d} / '+kicker)
         for label,text in sections:
             heading(label);para(text)
+        if index == 2:
+            valuation_inputs_page()
 
 workspace=json.loads((ROOT/'scripts/manuals/mac-workspace.json').read_text())[LANG]
 start(workspace['title'],workspace['kicker'])
@@ -100,9 +112,9 @@ for label,text in workspace['sections']:
     heading(label);para(text)
 width=(CW-14)/2;height=width*900/1240
 if y-height-42<76:raise ValueError('Mac workspace screenshots overflow')
-for index,image in enumerate(['mac-focus-light.png','mac-library-dark.png']):
+for index,image in enumerate([f'{LANG}-analysis.png',f'{LANG}-dossier.png']):
     x=M+index*(width+14)
-    c.drawImage(str(ROOT/'docs/images'/image),x,y-height,width,height,mask='auto')
+    c.drawImage(str(ROOT/'docs/images/workspace'/image),x,y-height,width,height,mask='auto')
     c.setFillColor(MUTED);c.setFont('Body',8);c.drawString(x,y-height-13,workspace['captions'][index])
 y-=height+29
 para(workspace['note'],small)
@@ -110,4 +122,38 @@ transfer=workspace['transfer']
 start(transfer['title'],f'Tickertwister Desktop · v{VERSION}')
 for label,text in transfer['sections']:
     heading(label);para(text)
+reference = json.loads((ROOT/'scripts/manuals/model-reference.json').read_text())[LANG]
+for chapter in reference['chapters']:
+    start(chapter['title'], reference['label'])
+    for title, text in chapter['sections']:
+        heading(title)
+        para(escape(text))
+rule_script = ROOT/'scripts/manuals/score-reference.mjs'
+scoring = json.loads(subprocess.check_output(['node', str(rule_script), LANG], text=True))
+if len(scoring) != 39:
+    raise ValueError(f'Expected 39 score rules, found {len(scoring)}')
+rule_heading = ParagraphStyle('rule_heading', parent=bold, fontSize=10.6, leading=14)
+rule_body = ParagraphStyle('rule_body', parent=body, fontSize=9.4, leading=13)
+for first in range(0, len(scoring), 10):
+    last = min(first+10, len(scoring))
+    start(f"{reference['criteria']} · {first+1}–{last}", reference['label'])
+    for index, rule in enumerate(scoring[first:last], first+1):
+        para(f"{index}. {escape(rule['label'])}", rule_heading, gap=3)
+        para(escape(rule['formula']), rule_body, gap=10)
+flag = json.loads((ROOT/'scripts/manuals/valuation-flag.json').read_text())[LANG]
+start(flag['title'], reference['label'])
+para(flag['intro'])
+picture = ImageReader(str(ROOT/'docs/images/workspace'/f'{LANG}-valuation.png'))
+pix_w, pix_h = picture.getSize()
+scale = min(CW / pix_w, 242 / pix_h)
+width, height = pix_w * scale, pix_h * scale
+c.drawImage(picture, M + (CW-width)/2, y-height, width, height, mask='auto')
+y -= height + 12
+heading(flag['subtitle'])
+for label, text in flag['legend']:
+    para(f'<b>{escape(label)}</b> · {escape(text)}', gap=6)
+heading(flag['case_title'])
+para(escape(flag['case']))
+if page != TOTAL_PAGES:
+    raise ValueError(f'Expected {TOTAL_PAGES} pages, wrote {page}')
 c.save();print(OUT)

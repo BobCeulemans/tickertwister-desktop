@@ -1,0 +1,632 @@
+{
+  "nl": {
+    "label": "Rekenreferentie",
+    "criteria": "Kwaliteitscriteria",
+    "chapters": [
+      {
+        "title": "Van jaarrekening naar prognose",
+        "sections": [
+          [
+            "Kies de kasstroombasis",
+            "Gewone bedrijven en Credit Services gebruiken nettowinst + afschrijvingen − onderhoudsinvesteringen + het kaseffect van werkkapitaal met zijn teken. Onderhoudsinvesteringen zijn de laagste van de absolute capex en niet-negatieve afschrijvingen. Overige financiële diensten trekken alle capex af en laten werkkapitaal weg. Banken en verzekeraars baseren zich doorgaans op nettowinst. Holdings die onder de ruimere financiële formule vielen, behouden die basis. De sectorpagina geeft de startpercentages, rente en groeiplafonds."
+          ],
+          [
+            "Ontbrekende cijfers en boekjaren",
+            "Vergelijk jaarregels op afsluitdatum. Ontbrekende aanpassingen kunnen als gemarkeerde nulaanname meetellen in de berekening. De broncel blijft leeg. Zonder nettowinst ontbreekt die jaarwaarde. Negatieve afschrijvingen maken een formule die ze gebruikt onbruikbaar. Voor de driejaarstoets op Owner Earnings zijn drie complete jaren met 330–400 dagen tussen hun einddatums nodig. Het gemiddelde geldt als de recentste waarde meer dan 30% van de absolute gemiddelde waarde afwijkt. Een bank start op 65% van de recentste bekende jaarwinst."
+          ],
+          [
+            "De werkkapitaaltoets",
+            "Bij positieve nettowinst activeert een laatste kaseffect strikt beneden −25% van die winst de tussenberekening: laatste Owner Earnings − laatste kaseffect werkkapitaal + gemiddeld kaseffect. Gebruik de bekende waarden uit de drie recentste jaarregels inclusief het laatste jaar. Dit gaat vóór de 30%-toets en geldt alleen als de sectorformule werkkapitaal bevat."
+          ],
+          [
+            "Toets aan de directe kasstroom",
+            "Directe FCF per jaar = operationele kasstroom − absolute totale capex van hetzelfde boekjaar. Alleen als het gemiddelde kaseffect ook beneden −25% van de laatste jaarwinst blijft, de laatste FCF positief is, de tussenuitkomst strikt lager is dan 60% daarvan én drie volledige opeenvolgende jaarparen beschikbaar zijn, wordt de gemiddelde directe FCF de startwaarde. Bij gelijkheid, ontbrekende paren of niet-positieve laatste FCF geldt de tussenuitkomst. Een lage operationele kasstroom kan het werkkapitaalbeslag bevestigen."
+          ]
+        ]
+      },
+      {
+        "title": "Kapitaal, valuta en aantal aandelen",
+        "sections": [
+          [
+            "Kosten van het eigen vermogen",
+            "Re = Rf + bèta × landenpremie. Rf is de tienjaarsrente in de kasstroomvaluta, hoogstens zeven dagen oud op de analysedatum en nooit toekomstig. Een Amerikaanse rente vervangt de Bund niet. De ERP volgt het vestigingsland. Eerst geldt een geldige opgeslagen premie, dan de offline tabel en ten slotte de vermelde 5%. Voor banken, verzekeraars en holdings heeft de automatische bèta een vloer van 1,0. Persoonlijke invoer heeft voorrang. Zonder bèta ontbreekt automatisch Re."
+          ],
+          [
+            "Schuld, rente en belasting",
+            "WACC = E/(E+D) × Re + D/(E+D) × Rd × (1−T). E is de vergelijkbare beurswaarde, D de brutoschuld inclusief gerapporteerde leases. Gebruik twaalf maanden of een boekjaar eindigend op de balansdatum. Rd = absolute rentelast / schuld, begrensd tussen Rf en Rf + 10 procentpunten. Ontbreekt rente, dan geldt Rf + 1,5 punt. T = belasting / positieve winst vóór belasting, tussen 0 en 35%. Anders geldt de landenreferentie of bij onbekend land 25%. Zonder schuld is WACC gelijk aan Re."
+          ],
+          [
+            "Welke discontovoet?",
+            "Banken, verzekeraars en financiële holdings gebruiken direct Re in de kasstroomvaluta of de persoonlijke eigenvermogensvoet. Credit Services en overige financiële diensten gebruiken een positieve WACC van hoogstens 100%, ten minste de hoogste van 6% en de geldige tienjaarsrente. Bij onbruikbare WACC of een gewoon niet-financieel bedrijf is dat minimum de beginwaarde. Wisselkoersen kunnen de kapitaalgewichten uitlijnen. Ze converteren geen rentevoet."
+          ],
+          [
+            "Nettoschuld, koers en aandelen",
+            "Nettoschuld = schuld − cash op dezelfde volledige balans. Negatieve nettoschuld verhoogt de eigenvermogenswaarde. Na de aandelentoets uit het hoofdstuk over waarderingsaannames zijn gewone uitstaande aandelen of uitgegeven aandelen min ingekochte eigen aandelen mogelijke bronnen. Een vreemde beurskoers vergt een passende, maximaal zeven dagen oude positieve wisselkoers en een gecontroleerde aandeel- of ADR-verhouding. De DCF blijft in verslagvaluta."
+          ]
+        ]
+      },
+      {
+        "title": "Van tien kasstromen naar één aandeel",
+        "sections": [
+          [
+            "Historische groei",
+            "CAGR = (eind/begin)^(1/verstreken jaren) − 1. Beide eindpunten moeten positief zijn; tijd is het werkelijke aantal dagen gedeeld door 365,25. Financiële bedrijven buiten Credit Services gebruiken eerst omzet, daarna nettowinst en vervolgens Owner Earnings. Credit Services en gewone ondernemingen middelen de bruikbare groeicijfers over gelijke einddatums. Ligt de groei van Owner Earnings meer dan tien procentpunten buiten beide andere beschikbare signalen, dan geldt de nettowinstgroei."
+          ],
+          [
+            "Tien jaar DCF",
+            "De positieve startwinst wordt in miljoenen ingevoerd. Voor jaar t is de kasstroom startwinst × (1+g)^t. Deel iedere kasstroom door (1+r)^t. De restwaarde in jaar tien is de kasstroom van dat jaar × (1+h)/(r−h). Deel deze door (1+r)^10 en tel de tien contante kasstromen erbij op. Bij directe eigenvermogenswaardering deel je de som door het aantal aandelen. In de andere modellen trek je eerst één keer de nettoschuld af. Ontbrekende nettoschuld of aandelen vragen geldige invoer."
+          ],
+          [
+            "Grenzen en Gordon",
+            "De app vereist 0 < r ≤ 100%, −100% < h ≤ 10% en r > h. De eeuwigdurende groei h start op 2%. Handmatige DCF-groei g ligt boven −100% en maximaal op 200%. Automatische groei volgt de sectorgrenzen en heeft een vloer van −20%. Beide methoden vereisen een positief geheel aantal aandelen. Gordon gebruikt het positieve jaardividend per aandeel in verslagvaluta: D0 × (1+h)/(r−h). De uitkomst is direct de waarde per aandeel."
+          ],
+          [
+            "Vergelijken met de koers",
+            "Bij een passende koers is het opwaarts potentieel waarde / koers − 1. De veiligheidsmarge is 1 − koers / waarde bij een positieve modelwaarde. Het restwaardegewicht is de contante restwaarde gedeeld door de totale contante kasstromen. Ontbrekende of ongeldige noodzakelijke invoer wordt bij de berekening gemeld. De vlag direct links van de ticker vergelijkt de positieve koers P met modelwaarde M. Rood geldt bij P > 1,15 × M en groen bij P < 0,85 × M. De tussenliggende band inclusief beide grenzen is oranje. Bij positieve koers en M ≤ 0 is de vlag rood zonder percentage. Ontbreekt de waarde of een vergelijkbare koers, dan ontbreekt een oordeel."
+          ]
+        ]
+      },
+      {
+        "title": "Scenario’s, eigen invoer en score",
+        "sections": [
+          [
+            "Bear, Base en Bull",
+            "Ten opzichte van Base begint Bear/Bull met −15%/+15% startwinst en −5/+5 procentpunten groei. Buiten directe eigenvermogenswaardering stijgt/daalt de rente met 2 punten, tot minimaal de modelvloer. Bij directe eigenvermogenswaardering blijft de toepasselijke eigenvermogensvoet gelden. De aparte uitkomsten Strikt en Gematigd gebruiken de sectorplafonds."
+          ],
+          [
+            "Gevoeligheid en omgekeerde groei",
+            "De gevoeligheidstabel verschuift de groei met −4, −2, 0, +2 en +4 punten en de rente met −2 tot +2 punten in stappen van één binnen de grenzen. Directe eigenvermogensmodellen gebruiken één rentevoet. Voor een positieve doelkoers zoekt de omgekeerde berekening groei tussen −99% en +200%. Bij een onbereikbare doelkoers of ongeldige basis ontbreekt die uitkomst."
+          ],
+          [
+            "Persoonlijke invoer en oudere dossiers",
+            "Wijzig startwinst, groei, eindgroei of andere beschikbare aannames om je visie te testen. Bij openen van een oudere versie worden herkende automatische waarden volgens de nieuwe methode berekend. Afwijkende persoonlijke invoer en apart gewijzigde scenario’s blijven bewaard. Herstel beginwaarden rekent opnieuw met het huidige dossier. Voor nieuwe brongegevens gebruik je de actualiseerknop."
+          ],
+          [
+            "De 39 criteria lezen",
+            "Onder 08 zie je de beoordeling achter de kwaliteitsscore. Score = gewogen behaalde punten / gewogen beschikbaar maximum × 100. Ontbrekende criteria vallen uit de noemer. Een persoonlijk gewicht schaalt punten en maximum. Met een toegestane persoonlijke correctie krijgt dat criterium zijn volle gewicht. De oorspronkelijke beoordeling blijft zichtbaar. Deze score toetst de onderzoekscriteria. De waarde per aandeel volgt uit de waarderingsaannames van de vorige pagina’s."
+          ]
+        ]
+      }
+    ]
+  },
+  "en": {
+    "label": "Calculation reference",
+    "criteria": "Quality criteria",
+    "chapters": [
+      {
+        "title": "From the accounts to a forecast",
+        "sections": [
+          [
+            "Choose the cash-flow basis",
+            "Ordinary businesses and Credit Services use net income + depreciation and amortisation − maintenance investment + the signed working-capital cash effect. Maintenance investment is the lower of absolute capex and non-negative depreciation. Other financial services use total capex and omit working capital. Banks and insurers generally start from net income. Financial holdings previously using the broader financial formula retain that basis. The sector page gives the starting percentages, rates and caps."
+          ],
+          [
+            "Missing figures and fiscal dates",
+            "Read each annual row by its closing date. Missing adjustments may be treated as zero in the estimate and are identified. The source cell stays empty. Missing net income prevents that year’s estimate. Negative depreciation invalidates a formula that uses depreciation. The three-year Owner Earnings test needs three complete annual rows 330–400 days apart: use their mean only if the latest differs by more than 30% of its absolute mean. Banks use 65% of latest available annual net income."
+          ],
+          [
+            "The working-capital test",
+            "With positive latest net income, an actual cash effect strictly below −25% of that income triggers a candidate: latest Owner Earnings − latest working-capital effect + mean reported effect. Use available observations from the last three fiscal rows, including the latest. This trigger takes precedence over the 30% test. It applies only when the sector’s earnings formula includes working capital."
+          ],
+          [
+            "The direct cash-flow test",
+            "Direct FCF for a year = operating cash flow − absolute total capex from that same fiscal date. Use the three-year mean FCF only if the working-capital mean also lies below −25% of latest net income, latest direct FCF is positive, the candidate is strictly below 60% of that FCF and all three latest consecutive annual pairs exist. At equality, with missing pairs or a nonpositive latest FCF, retain the candidate. A low operating cash flow can support the negative working-capital assumption."
+          ]
+        ]
+      },
+      {
+        "title": "Capital, currency and share count",
+        "sections": [
+          [
+            "Cost of equity",
+            "Re = Rf + beta × country ERP. Rf is a ten-year yield in the cash-flow currency. An observation must be no more than seven days old at the analysis date and must not be in the future. US yields cannot stand in for the German Bund. The ERP follows the company’s domicile. A valid saved premium takes priority, then the offline table, then the disclosed 5% fallback. Banks and insurers/holdings have an automatic beta floor of 1.0; a personal beta takes precedence. Missing beta leaves Re unavailable."
+          ],
+          [
+            "Debt, interest and tax",
+            "WACC = E/(E+D) × Re + D/(E+D) × Rd × (1−T). E is comparable market capitalisation and D is gross debt including reported leases. Match the trailing twelve months or a full year ending on the balance date. Rd = absolute interest / debt, bounded by Rf and Rf + 10 percentage points. Missing interest gives Rf + 1.5 points. T = tax / positive pretax income, limited to 0–35%; otherwise use a country reference, or 25% if unknown. Debt-free companies use Re."
+          ],
+          [
+            "Discount selection",
+            "Banks, insurers and financial holdings use cash-flow-currency Re directly or the personal equity rate. Credit Services and other financial services start with WACC when positive and at most 100%, subject to a minimum of the higher of 6% and the eligible ten-year yield. Without a usable WACC, or for ordinary nonfinancial firms, this minimum is the default. FX can align capital weights but cannot convert an interest rate."
+          ],
+          [
+            "Debt, price and shares",
+            "Net debt is gross debt less cash from the same complete balance sheet. Negative net debt adds cash to equity. The share-class test on the earlier valuation page precedes the fallback to ordinary outstanding shares or issued shares less reported treasury shares. For a foreign quotation, a recent positive matched FX rate and verified share/ADR ratio are required for price comparisons. DCF amounts remain in statement currency."
+          ]
+        ]
+      },
+      {
+        "title": "From ten years of cash flows to one share",
+        "sections": [
+          [
+            "Historical growth",
+            "CAGR = (last/first)^(1/elapsed years) − 1. Both endpoints must be positive, and elapsed time is the actual day difference divided by 365.25. For most financial businesses, try revenue then net income then Owner Earnings. Credit Services and operating companies average the available signals with matching endpoints. If all three exist and earnings growth is more than 10 percentage points outside both other signals, use net income growth."
+          ],
+          [
+            "Ten-year DCF",
+            "Starting Owner Earnings are entered in millions and must be positive. For year t, flow = starting amount × (1+g)^t. Discount each flow by (1+r)^t. Terminal value at year ten = flow in year ten × (1+h)/(r−h). Discount it by (1+r)^10 and add the ten discounted flows. For a direct equity model, divide that sum by the shares; elsewhere subtract net debt once, then divide. A missing net debt or share count requires a valid input."
+          ],
+          [
+            "Limits and Gordon",
+            "Model rates must satisfy 0 < r ≤ 100%, −100% < h ≤ 10%, and r > h. Default h is 2%. For DCF, manual growth g must be above −100% and at most 200%; automatic rates use sector caps and a −20% floor. Both methods require a positive whole share count. Gordon uses a positive annual dividend per share in statement currency: D0 × (1+h)/(r−h). This gives equity per share directly."
+          ],
+          [
+            "Price comparison",
+            "With comparable inputs, upside = value / price − 1, and margin of safety = 1 − price / value. The latter requires a positive model value. Terminal weight = discounted terminal value / total discounted flows. Blank, nonfinite or out-of-range required inputs are identified before the app shows a calculated result. The flag immediately left of the ticker compares a positive market price P with model value M. It is red at P > 1.15 × M, green at P < 0.85 × M and orange between these boundaries, including equality. A positive price and nonpositive model value give red without a percentage. Missing value or comparable price gives no verdict."
+          ]
+        ]
+      },
+      {
+        "title": "Scenarios, personal inputs and scoring",
+        "sections": [
+          [
+            "Bear, Base and Bull",
+            "Around Base, the initial Bear/Bull assumptions move starting earnings by −15%/+15% and growth by −5/+5 percentage points. Outside direct equity models, the discount rate moves +2/−2 points, respecting the minimum. Equity models retain their applicable equity rate. These scenarios are distinct from the strict and moderate growth caps."
+          ],
+          [
+            "Sensitivity and reverse growth",
+            "Sensitivity tests growth offsets of −4, −2, 0, +2 and +4 points and rate offsets from −2 to +2 points in one-point steps, subject to valid limits. Direct equity models use one equity rate. For a positive target price the reverse calculation searches for a growth rate between −99% and +200%. An unreachable target or invalid base assumptions leave it blank."
+          ],
+          [
+            "Personal assumptions and old dossiers",
+            "Edit starting earnings, growth, terminal rate or other available inputs to test your view. On reopening an earlier model, recognised automatic defaults are recalculated using the new method. Distinct personal inputs and individually edited scenarios are retained. Restore defaults recalculates the settings for the current snapshot; it does not refresh Yahoo. Refresh separately to obtain new source figures."
+          ],
+          [
+            "Reading the 39 rules",
+            "Section 08 shows the checklist behind the quality score. Score = earned weighted points / available weighted maximum × 100. Unavailable rules do not enter the denominator. A personal weight scales both points and maximum; an eligible personal override awards the selected criterion its full weight. Original evidence remains visible. This percentage expresses performance against screening rules; value per share comes from the valuation inputs on the preceding pages."
+          ]
+        ]
+      }
+    ]
+  },
+  "fr": {
+    "label": "Référence de calcul",
+    "criteria": "Critères de qualité",
+    "chapters": [
+      {
+        "title": "Des comptes aux prévisions",
+        "sections": [
+          [
+            "Choisir la base de calcul",
+            "Les entreprises opérationnelles et les Credit Services utilisent le bénéfice net + les amortissements − les investissements de maintien + l’effet de trésorerie signé du fonds de roulement. Les investissements de maintien sont le minimum entre les investissements en valeur absolue et les amortissements non négatifs. Les autres services financiers déduisent tous les investissements et excluent le fonds de roulement. Banques et assureurs partent généralement du bénéfice net. Les holdings qui relevaient de la formule financière générale en conservent la base. La page sectorielle donne les pourcentages, taux et plafonds."
+          ],
+          [
+            "Données manquantes et clôtures",
+            "Chaque ligne correspond à une date de clôture. Un ajustement manquant peut être estimé à zéro et signalé comme tel. La cellule source reste vide. Sans bénéfice net, l’estimation annuelle manque. Un amortissement négatif invalide une formule qui l’utilise. Le test des Owner Earnings sur trois ans exige trois exercices complets dont les clôtures sont espacées de 330 à 400 jours. La moyenne est retenue si le dernier montant s’en écarte de plus de 30 % de sa valeur absolue. Les banques utilisent 65 % du dernier bénéfice net annuel disponible."
+          ],
+          [
+            "Test du fonds de roulement",
+            "Si le dernier bénéfice net est positif et que l’effet de trésorerie constaté est strictement inférieur à −25 % de ce bénéfice, calculer un montant provisoire : derniers Owner Earnings − dernier effet du fonds de roulement + effet moyen publié. Prendre les valeurs disponibles parmi les trois derniers exercices, y compris le dernier. Ce test prime sur celui de 30 % et ne concerne que les formules sectorielles intégrant le fonds de roulement."
+          ],
+          [
+            "Contrôle par le flux direct",
+            "FCF direct annuel = flux de trésorerie d’exploitation − valeur absolue des investissements totaux du même exercice. Retenir la moyenne triennale du FCF uniquement si l’effet moyen du fonds de roulement reste inférieur à −25 % du dernier bénéfice net, si le dernier FCF direct est positif, si le montant provisoire est strictement inférieur à 60 % de ce FCF et si les trois derniers exercices consécutifs fournissent les deux données. En cas d’égalité, de paire manquante ou de dernier FCF nul ou négatif, conserver le montant provisoire. Un faible flux d’exploitation peut confirmer l’absorption de trésorerie."
+          ]
+        ]
+      },
+      {
+        "title": "Capital, devises et nombre d’actions",
+        "sections": [
+          [
+            "Coût des fonds propres",
+            "Re = Rf + bêta × prime de risque du pays (ERP). Rf est un taux à dix ans dans la devise des flux. L’observation peut dater de sept jours au plus à la date d’analyse et ne peut pas être future. Un taux américain ne remplace pas le Bund. L’ERP dépend du domicile de la société. Priorité à une prime enregistrée valide, puis à la table hors ligne, enfin au taux de repli indiqué de 5 %. Plancher automatique du bêta à 1,0 pour banques, assureurs et holdings financières. Un bêta personnel prévaut. Sans bêta, Re manque."
+          ],
+          [
+            "Dette, intérêts et impôt",
+            "WACC = E/(E+D) × Re + D/(E+D) × Rd × (1−T). E est la capitalisation comparable et D la dette brute, engagements locatifs déclarés compris. Utiliser les douze mois ou l’exercice entier se terminant à la date du bilan. Rd = intérêts en valeur absolue / dette, borné entre Rf et Rf + 10 points. Faute d’intérêts disponibles, Rd = Rf + 1,5 point. T = impôt / bénéfice avant impôt positif, borné entre 0 et 35 %. Sinon, référence du pays ou 25 % si inconnue. Sans dette, le WACC vaut Re."
+          ],
+          [
+            "Choix du taux",
+            "Banques, assureurs et holdings financières emploient directement Re dans la devise des flux ou le taux personnel des fonds propres. Credit Services et autres services financiers partent du WACC s’il est positif et au plus égal à 100 %, avec pour plancher le plus élevé de 6 % et du taux à dix ans admissible. Sans WACC utilisable, ou pour une entreprise non financière ordinaire, ce plancher est la valeur initiale. Le change peut aligner les pondérations du capital, pas convertir un taux d’intérêt."
+          ],
+          [
+            "Dette, cours et actions",
+            "Dette nette = dette brute − trésorerie figurant dans le même bilan complet. Une dette nette négative augmente la valeur des fonds propres. Le test des catégories d’actions décrit plus haut précède le recours aux actions ordinaires en circulation ou aux actions émises moins les actions propres déclarées. Une cotation en devise étrangère exige, pour comparer le cours, un taux de change positif, récent et pertinent ainsi qu’un rapport actions/ADR vérifié. Le DCF reste dans la devise des comptes."
+          ]
+        ]
+      },
+      {
+        "title": "De dix années de flux à une action",
+        "sections": [
+          [
+            "Croissance historique",
+            "CAGR = (fin/début)^(1/années écoulées) − 1. Les deux valeurs doivent être positives. La durée correspond au nombre réel de jours divisé par 365,25. Pour la plupart des sociétés financières, utiliser le chiffre d’affaires, puis le bénéfice net, puis les Owner Earnings. Credit Services et entreprises opérationnelles prennent la moyenne des signaux disponibles aux mêmes dates. Si les trois existent et si la croissance des Owner Earnings dépasse les deux autres ou leur est inférieure de plus de 10 points, retenir la croissance du bénéfice net."
+          ],
+          [
+            "DCF à dix ans",
+            "Les Owner Earnings initiaux sont positifs et saisis en millions. Pour l’année t, flux = montant initial × (1+g)^t. Diviser chaque flux par (1+r)^t. Valeur terminale à dix ans = flux de la dixième année × (1+h)/(r−h). La diviser par (1+r)^10 et ajouter les dix flux actualisés. Dans un modèle direct des fonds propres, diviser cette somme par le nombre d’actions. Ailleurs, déduire d’abord la dette nette une fois. Toute donnée requise manquante sur la dette nette ou les actions exige une saisie valide."
+          ],
+          [
+            "Limites et Gordon",
+            "Il faut 0 < r ≤ 100 %, −100 % < h ≤ 10 % et r > h. Par défaut, h vaut 2 %. Pour le DCF, la croissance personnelle g est supérieure à −100 % et au plus égale à 200 %. La croissance automatique suit les plafonds sectoriels et un plancher de −20 %. Les deux méthodes exigent un nombre entier positif d’actions. Gordon utilise un dividende annuel positif par action dans la devise des comptes : D0 × (1+h)/(r−h). Le résultat donne directement la valeur par action."
+          ],
+          [
+            "Comparaison avec le cours",
+            "À données comparables, potentiel = valeur / cours − 1. Marge de sécurité = 1 − cours / valeur, pour une valeur positive. Poids terminal = valeur terminale actualisée / total des flux actualisés. Les entrées requises vides, non finies ou hors limites sont signalées avant l’affichage du résultat. Le drapeau immédiatement à gauche du symbole dans le cadre vert situe le cours positif comparable P par rapport à la valeur de référence fixe du modèle M. Pour M positif, il est rouge (surévalué) si P > 1,15 × M, vert (sous-évalué) si P < 0,85 × M et orange (à sa juste valeur) entre ces seuils, bornes incluses. Si M est fini et M ≤ 0, le drapeau est rouge, sans pourcentage. Sans valeur du modèle ou sans cours positif comparable, aucun avis n’est affiché."
+          ]
+        ]
+      },
+      {
+        "title": "Scénarios, hypothèses et score",
+        "sections": [
+          [
+            "Bear, Base et Bull",
+            "Par rapport à Base, les scénarios initiaux Bear/Bull ajustent les bénéfices de départ de −15 %/+15 % et la croissance de −5/+5 points. Hors modèles directs des fonds propres, le taux d’actualisation varie de +2/−2 points, sous réserve du plancher. Les modèles directs gardent leur taux de fonds propres. Les plafonds de croissance strict et modéré sont traités séparément."
+          ],
+          [
+            "Sensibilité et croissance implicite",
+            "Le tableau teste des écarts de croissance de −4, −2, 0, +2 et +4 points et des écarts de taux de −2 à +2 points par pas d’un point dans les limites admises. Les modèles directs des fonds propres conservent un seul taux. Pour un cours cible positif, le calcul inverse cherche une croissance entre −99 % et +200 %. Il reste vide si la cible est inaccessible ou les hypothèses invalides."
+          ],
+          [
+            "Hypothèses personnelles et anciens dossiers",
+            "Modifiez bénéfices initiaux, croissance, taux perpétuel ou autres données disponibles pour tester votre hypothèse. À l’ouverture d’un ancien modèle, les valeurs automatiques reconnues sont recalculées selon la nouvelle méthode. Les saisies personnelles distinctes et les scénarios modifiés individuellement sont conservés. Rétablir les valeurs par défaut recalcule les réglages sur les données enregistrées. Actualisez séparément pour obtenir de nouvelles données Yahoo."
+          ],
+          [
+            "Lire les 39 règles",
+            "La rubrique 08 détaille le score de qualité. Score = points pondérés obtenus / maximum pondéré disponible × 100. Les règles indisponibles sortent du dénominateur. Un poids personnel ajuste à la fois les points et leur maximum. Une correction personnelle autorisée attribue au critère son poids intégral. Les observations initiales restent visibles. Ce pourcentage mesure les critères de sélection. La valeur par action découle des hypothèses des pages précédentes."
+          ]
+        ]
+      }
+    ]
+  },
+  "de": {
+    "label": "Rechenreferenz",
+    "criteria": "Qualitätskriterien",
+    "chapters": [
+      {
+        "title": "Vom Jahresabschluss zur Prognose",
+        "sections": [
+          [
+            "Grundlage des Cashflows",
+            "Operative Unternehmen und Credit Services verwenden Nettogewinn + Abschreibungen − Erhaltungsinvestitionen + den zahlungswirksamen Effekt des Betriebskapitals mit seinem Vorzeichen. Erhaltungsinvestitionen entsprechen dem kleineren Wert aus absoluten Investitionsausgaben und nichtnegativen Abschreibungen. Andere Finanzdienstleister ziehen alle Investitionen ab und lassen das Betriebskapital außen vor. Banken und Versicherer gehen meist vom Nettogewinn aus. Finanzholdings, die bislang die allgemeine Finanzformel verwendeten, behalten diese Grundlage. Startanteile, Sätze und Obergrenzen stehen auf der Branchenseite."
+          ],
+          [
+            "Fehlende Angaben und Stichtage",
+            "Jede Jahreszeile gehört zu ihrem Abschlussstichtag. Fehlende Anpassungen können als gekennzeichnete Nullannahme in die Schätzung eingehen. Das Quellenfeld bleibt leer. Fehlt der Nettogewinn, entfällt die Jahresschätzung. Negative Abschreibungen machen eine Formel ungültig, die sie verwendet. Der Dreijahrestest der Owner Earnings erfordert drei vollständige Jahreswerte mit 330–400 Tagen Abstand. Ihr Mittel gilt nur, wenn der jüngste Wert um mehr als 30 % des absoluten Mittels abweicht. Banken verwenden 65 % des jüngsten verfügbaren Jahresüberschusses."
+          ],
+          [
+            "Prüfung des Betriebskapitals",
+            "Ist der jüngste Nettogewinn positiv und der tatsächliche Zahlungsmittelbeitrag kleiner als −25 % dieses Gewinns, ergibt sich ein vorläufiger Wert: letzte Owner Earnings − letzter Betriebskapitaleffekt + mittlerer gemeldeter Effekt. Berücksichtigt werden die verfügbaren Werte der letzten drei Jahreszeilen einschließlich der jüngsten. Diese Prüfung hat Vorrang vor dem 30-%-Test. Sie gilt nur für Branchenformeln mit Betriebskapital."
+          ],
+          [
+            "Abgleich mit dem direkten Cashflow",
+            "Direkter FCF je Jahr = operativer Cashflow − Betrag aller Investitionsausgaben zum selben Stichtag. Das dreijährige FCF-Mittel gilt nur, wenn der mittlere Betriebskapitaleffekt ebenfalls unter −25 % des jüngsten Nettogewinns liegt, der letzte direkte FCF positiv ist, der vorläufige Wert unter 60 % dieses FCF liegt und für die letzten drei aufeinanderfolgenden Geschäftsjahre beide Angaben vorliegen. Bei Gleichheit, fehlenden Wertepaaren oder nichtpositivem letztem FCF gilt der vorläufige Wert. Ein niedriger operativer Cashflow kann den Mittelabfluss im Betriebskapital bestätigen."
+          ]
+        ]
+      },
+      {
+        "title": "Kapital, Währung und Aktienzahl",
+        "sections": [
+          [
+            "Eigenkapitalkosten",
+            "Re = Rf + Beta × Länder-ERP. Rf ist die Zehnjahresrendite in der Cashflow-Währung. Am Analysetag darf der Wert höchstens sieben Tage alt sein und nicht in der Zukunft liegen. Eine US-Rendite ersetzt keine Bundesanleihe. Die ERP folgt dem Unternehmenssitz. Zuerst gilt eine gültige gespeicherte Prämie, danach die Offline-Tabelle, zuletzt die ausgewiesene Annahme von 5 %. Für Banken, Versicherer und Finanzholdings beträgt das automatische Mindest-Beta 1,0. Ein persönliches Beta hat Vorrang. Ohne Beta fehlt das automatische Re."
+          ],
+          [
+            "Schulden, Zins und Steuern",
+            "WACC = E/(E+D) × Re + D/(E+D) × Rd × (1−T). E ist die vergleichbare Marktkapitalisierung, D die Bruttoverschuldung einschließlich gemeldeter Leasingverbindlichkeiten. Maßgeblich sind zwölf Monate oder ein volles Geschäftsjahr bis zum Bilanzstichtag. Rd = absoluter Zinsaufwand / Schulden, begrenzt auf Rf bis Rf + 10 Prozentpunkte. Ohne Zinsangabe gilt Rf + 1,5 Punkte. T = Steuern / positiven Vorsteuergewinn, begrenzt auf 0–35 %. Sonst gilt der Länderwert, bei unbekanntem Land 25 %. Ohne Schulden gilt Re."
+          ],
+          [
+            "Wahl des Diskontsatzes",
+            "Banken, Versicherer und Finanzholdings verwenden direkt Re in der Cashflow-Währung oder den persönlichen Eigenkapitalkostensatz. Credit Services und andere Finanzdienstleister starten mit einem positiven WACC von höchstens 100 %. Als Untergrenze gilt der höhere Wert aus 6 % und der zulässigen Zehnjahresrendite. Ohne nutzbaren WACC und bei gewöhnlichen nichtfinanziellen Unternehmen bildet diese Untergrenze den Standard. Wechselkurse können Kapitalgewichte angleichen, aber keinen Zinssatz umrechnen."
+          ],
+          [
+            "Schulden, Kurs und Aktien",
+            "Nettoschulden entsprechen Bruttoschulden abzüglich liquider Mittel aus derselben vollständigen Bilanz. Negative Nettoschulden erhöhen den Eigenkapitalwert. Nach der beschriebenen Aktienklassenprüfung dienen ausstehende Stammaktien oder ausgegebene Aktien abzüglich gemeldeter eigener Aktien als Ersatzquelle. Für Kursvergleiche bei Fremdwährungsnotierung sind ein passender aktueller positiver Wechselkurs und ein bestätigtes Aktien-/ADR-Verhältnis nötig. Die DCF-Beträge bleiben in Berichtswährung."
+          ]
+        ]
+      },
+      {
+        "title": "Zehn Jahre Cashflows je Aktie",
+        "sections": [
+          [
+            "Historisches Wachstum",
+            "CAGR = (Endwert/Anfangswert)^(1/verstrichene Jahre) − 1. Beide Werte müssen positiv sein. Der tatsächliche Abstand in Tagen wird durch 365,25 geteilt. Bei den meisten Finanzunternehmen prüft das Modell zuerst das Umsatzwachstum, danach Nettogewinn und Owner Earnings. Credit Services und operative Unternehmen mitteln die verfügbaren Wachstumsraten mit gleichen Stichtagen. Sind alle drei vorhanden und liegt das Wachstum der Owner Earnings mehr als 10 Prozentpunkte oberhalb oder unterhalb beider anderer Werte, gilt das Nettogewinnwachstum."
+          ],
+          [
+            "Zehnjähriger DCF",
+            "Die positiven anfänglichen Owner Earnings werden in Millionen eingegeben. Im Jahr t gilt Cashflow = Anfangswert × (1+g)^t. Jeden Cashflow durch (1+r)^t teilen. Der Endwert im zehnten Jahr beträgt Cashflow des zehnten Jahres × (1+h)/(r−h). Diesen Wert durch (1+r)^10 teilen und die zehn abgezinsten Cashflows addieren. Beim direkten Eigenkapitalmodell die Summe durch die Aktienzahl teilen, sonst vorher einmal die Nettoschulden abziehen. Fehlende Nettoschulden oder Aktienzahlen erfordern gültige Eingaben."
+          ],
+          [
+            "Grenzwerte und Gordon",
+            "Es gilt 0 < r ≤ 100 %, −100 % < h ≤ 10 % und r > h. Standard für h ist 2 %. Manuelles DCF-Wachstum g liegt über −100 % und höchstens bei 200 %. Automatisch gelten die Branchenobergrenzen und die Untergrenze −20 %. Beide Methoden erfordern eine positive ganzzahlige Aktienzahl. Gordon verwendet die positive Jahresdividende je Aktie in Berichtswährung: D0 × (1+h)/(r−h). Das ergibt direkt den Eigenkapitalwert je Aktie."
+          ],
+          [
+            "Kursvergleich",
+            "Bei vergleichbaren Angaben gilt Kurspotenzial = Wert / Kurs − 1. Sicherheitsmarge = 1 − Kurs / Wert und erfordert einen positiven Modellwert. Endwertanteil = abgezinster Endwert / gesamte abgezinste Cashflows. Fehlende, nicht endliche oder unzulässige Pflichtangaben werden vor der Ergebnisanzeige gemeldet. Die Flagge direkt links vom Ticker im grünen Rahmen misst den vergleichbaren positiven Kurs P am festen Modellwert M. Bei positivem M gilt: rot (überbewertet) für P > 1,15 × M, grün (unterbewertet) für P < 0,85 × M, sonst orange (fair bewertet), einschließlich beider Grenzen. Bei endlichem M ≤ 0 ist die Flagge rot, ohne Prozentangabe. Fehlt der Modellwert oder ein vergleichbarer positiver Kurs, entfällt die Einstufung."
+          ]
+        ]
+      },
+      {
+        "title": "Szenarien, eigene Eingaben und Punktzahl",
+        "sections": [
+          [
+            "Bear, Base und Bull",
+            "Ausgehend von Base ändern Bear/Bull den Ausgangsgewinn um −15 %/+15 % und das Wachstum um −5/+5 Prozentpunkte. Außerhalb direkter Eigenkapitalmodelle ändert sich der Diskontsatz um +2/−2 Punkte bis zur Untergrenze. Eigenkapitalmodelle behalten ihren Eigenkapitalkostensatz. Strenge und moderate Wachstumsobergrenzen werden gesondert berechnet."
+          ],
+          [
+            "Sensitivität und implizites Wachstum",
+            "Die Tabelle variiert das Wachstum um −4, −2, 0, +2 und +4 Punkte und den Diskontsatz im zulässigen Bereich um −2 bis +2 Punkte in Einerschritten. Direkte Eigenkapitalmodelle verwenden einen Satz. Für einen positiven Zielkurs sucht die Rückrechnung ein Wachstum zwischen −99 % und +200 %. Bei unerreichbarem Ziel oder ungültigen Annahmen bleibt das Feld leer."
+          ],
+          [
+            "Eigene Annahmen und ältere Dossiers",
+            "Ändern Sie Ausgangsgewinn, Wachstum, ewiges Wachstum oder weitere verfügbare Eingaben. Beim Öffnen eines früheren Modells werden erkannte automatische Vorgaben neu berechnet. Abweichende persönliche Eingaben und einzeln bearbeitete Szenarien bleiben erhalten. Zurücksetzen berechnet die Vorgaben anhand des gespeicherten Datenstands. Neue Yahoo-Zahlen erhalten Sie über die Aktualisierung."
+          ],
+          [
+            "Die 39 Regeln lesen",
+            "Abschnitt 08 zeigt die Kriterien der Qualitätspunktzahl. Punktzahl = erreichte gewichtete Punkte / verfügbares gewichtetes Maximum × 100. Nicht bewertbare Regeln entfallen im Nenner. Eine persönliche Gewichtung skaliert Punkte und Maximum. Eine zulässige persönliche Korrektur vergibt dem Kriterium sein volles Gewicht. Der ursprüngliche Nachweis bleibt sichtbar. Der Prozentwert bewertet die Auswahlkriterien. Der Wert je Aktie folgt aus den zuvor beschriebenen Bewertungsannahmen."
+          ]
+        ]
+      }
+    ]
+  },
+  "es": {
+    "label": "Referencia de cálculo",
+    "criteria": "Criterios de calidad",
+    "chapters": [
+      {
+        "title": "De las cuentas a la proyección",
+        "sections": [
+          [
+            "Base del flujo de caja",
+            "Las empresas operativas y las de Credit Services usan beneficio neto + amortizaciones − inversión de mantenimiento + efecto del circulante en caja con su signo. La inversión de mantenimiento es el menor importe entre el capex absoluto y la amortización no negativa. Otros servicios financieros deducen todo el capex y omiten el circulante. Bancos y aseguradoras suelen partir del beneficio neto. Las sociedades de cartera que antes aplicaban la fórmula financiera general conservan esa base. La página sectorial indica porcentajes iniciales, tasas y límites."
+          ],
+          [
+            "Cifras ausentes y fechas",
+            "Cada fila anual se identifica por su fecha de cierre. Los ajustes ausentes pueden computarse como cero en la estimación y se identifican. La celda original queda vacía. Sin beneficio neto no hay estimación anual. Una amortización negativa invalida la fórmula que la utilice. La prueba trienal de los Owner Earnings exige tres ejercicios completos con cierres separados entre 330 y 400 días. Se utiliza su media solo si el último importe difiere en más del 30 % del valor absoluto de la media. Los bancos usan el 65 % del último beneficio neto anual disponible."
+          ],
+          [
+            "Prueba del circulante",
+            "Si el último beneficio neto es positivo y el efecto efectivo en caja es estrictamente inferior al −25 % de ese beneficio, se calcula un importe provisional: últimos Owner Earnings − último efecto del circulante + efecto medio publicado. Se usan las observaciones disponibles de las tres últimas filas anuales, incluida la última. Esta prueba prevalece sobre la del 30 %. Solo se aplica a fórmulas sectoriales que incluyen el circulante."
+          ],
+          [
+            "Contraste con el flujo directo",
+            "FCF directo anual = flujo de caja operativo − valor absoluto de la inversión total del mismo ejercicio. Se usa el FCF medio trienal solo si el efecto medio del circulante sigue por debajo del −25 % del último beneficio neto, el último FCF directo es positivo, el importe provisional queda estrictamente por debajo del 60 % de ese FCF y existen los tres últimos pares anuales consecutivos. Ante igualdad, pares incompletos o último FCF nulo o negativo, se conserva el importe provisional. Un flujo operativo reducido puede corroborar la absorción de efectivo por el circulante."
+          ]
+        ]
+      },
+      {
+        "title": "Capital, moneda y acciones",
+        "sections": [
+          [
+            "Coste de los fondos propios",
+            "Re = Rf + beta × prima de riesgo del país (ERP). Rf es el rendimiento a diez años en la moneda de los flujos. El dato debe tener como máximo siete días en la fecha del análisis y no ser posterior. Un rendimiento de EE. UU. no sustituye al Bund. La ERP depende del domicilio social. Tiene prioridad una prima guardada válida, luego la tabla local y, por último, el 5 % indicado. Para bancos, aseguradoras y sociedades financieras de cartera la beta automática mínima es 1,0. La beta personal prevalece. Sin beta falta Re."
+          ],
+          [
+            "Deuda, intereses e impuestos",
+            "WACC = E/(E+D) × Re + D/(E+D) × Rd × (1−T). E es la capitalización comparable y D la deuda bruta, incluidos los arrendamientos declarados. Se usan doce meses o un ejercicio completo que termine en la fecha del balance. Rd = intereses en valor absoluto / deuda, acotado entre Rf y Rf + 10 puntos porcentuales. Sin intereses disponibles se aplica Rf + 1,5 puntos. T = impuesto / beneficio antes de impuestos positivo, entre 0 y 35 %. En otro caso se usa la referencia nacional o un 25 % si se desconoce. Sin deuda se usa Re."
+          ],
+          [
+            "Elección de la tasa",
+            "Bancos, aseguradoras y sociedades financieras de cartera usan Re directamente en la moneda de los flujos o la tasa personal de los fondos propios. Credit Services y otros servicios financieros parten de un WACC positivo de hasta el 100 %, con un mínimo igual al mayor entre el 6 % y el rendimiento admisible a diez años. Sin WACC válido, o para empresas no financieras ordinarias, ese mínimo es la tasa inicial. El cambio puede homogeneizar los pesos del capital, pero no convertir un tipo de interés."
+          ],
+          [
+            "Deuda, cotización y acciones",
+            "La deuda neta es la deuda bruta menos el efectivo del mismo balance completo. Una deuda neta negativa aumenta el valor de los fondos propios. Tras la prueba de clases de acciones se recurre a las acciones ordinarias en circulación o a las emitidas menos la autocartera declarada. Una cotización extranjera requiere para la comparación un cambio reciente, positivo y correspondiente y una relación acción/ADR verificada. El DCF se expresa en la moneda de las cuentas."
+          ]
+        ]
+      },
+      {
+        "title": "De diez años de flujos a una acción",
+        "sections": [
+          [
+            "Crecimiento histórico",
+            "CAGR = (final/inicial)^(1/años transcurridos) − 1. Ambos extremos deben ser positivos. El tiempo es la diferencia real en días dividida por 365,25. Para la mayoría de las empresas financieras se prueban primero los ingresos, luego el beneficio neto y después los Owner Earnings. Credit Services y empresas operativas promedian las tasas disponibles con las mismas fechas inicial y final. Si existen las tres y el crecimiento de los Owner Earnings supera o queda por debajo de las otras dos en más de 10 puntos, se usa el crecimiento del beneficio neto."
+          ],
+          [
+            "DCF a diez años",
+            "Los Owner Earnings iniciales se introducen en millones y deben ser positivos. Para el año t, flujo = importe inicial × (1+g)^t. Se divide cada flujo por (1+r)^t. El valor terminal en el décimo año es el flujo del décimo año × (1+h)/(r−h). Se divide por (1+r)^10 y se suman los diez flujos descontados. En los modelos directos de fondos propios se divide esa suma por las acciones. En los demás se deduce primero la deuda neta una vez. Si faltan la deuda neta exigida o las acciones, hace falta un dato válido."
+          ],
+          [
+            "Límites y Gordon",
+            "Se exige 0 < r ≤ 100 %, −100 % < h ≤ 10 % y r > h. El valor inicial de h es 2 %. En el DCF, el crecimiento manual g debe ser superior a −100 % y no superar el 200 %. Las tasas automáticas respetan los máximos sectoriales y el suelo de −20 %. Ambos métodos requieren un número entero positivo de acciones. Gordon usa un dividendo anual positivo por acción en la moneda de las cuentas: D0 × (1+h)/(r−h). El resultado es directamente el valor por acción."
+          ],
+          [
+            "Comparación con el precio",
+            "Con datos comparables, potencial = valor / precio − 1. Margen de seguridad = 1 − precio / valor, para un valor positivo. Peso terminal = valor terminal descontado / flujos descontados totales. Antes de mostrar el resultado, la app identifica las entradas obligatorias vacías, no finitas o fuera de rango. La bandera justo a la izquierda del símbolo en el recuadro verde compara la cotización positiva y comparable P con la referencia fija M, el valor del modelo. Si M es positivo, la bandera es roja (sobrevalorada) si P > 1,15 × M, verde (infravalorada) si P < 0,85 × M y naranja (valoración razonable) entre esos límites, ambos incluidos. Si M es finito y M ≤ 0, es roja, sin porcentaje. Sin valor del modelo o sin cotización positiva comparable, no se emite un juicio."
+          ]
+        ]
+      },
+      {
+        "title": "Escenarios, supuestos y puntuación",
+        "sections": [
+          [
+            "Bear, Base y Bull",
+            "Respecto a Base, los escenarios iniciales Bear/Bull varían los beneficios de partida en −15 %/+15 % y el crecimiento en −5/+5 puntos porcentuales. Fuera de los modelos directos de fondos propios, el descuento varía +2/−2 puntos respetando el mínimo. Los modelos directos mantienen su coste de fondos propios. Los límites de crecimiento estricto y moderado se aplican por separado."
+          ],
+          [
+            "Sensibilidad y crecimiento implícito",
+            "La tabla prueba cambios de crecimiento de −4, −2, 0, +2 y +4 puntos y de descuento de −2 a +2 en pasos de un punto dentro de los límites. Los modelos directos de fondos propios usan una sola tasa. Para un precio objetivo positivo se busca un crecimiento entre −99 % y +200 %. Si el objetivo es inalcanzable o los supuestos no son válidos, el campo queda vacío."
+          ],
+          [
+            "Supuestos propios y expedientes antiguos",
+            "Modifique los beneficios iniciales, el crecimiento, la tasa perpetua u otras entradas disponibles para probar sus supuestos. Al abrir un modelo anterior se recalculan con el nuevo método los valores automáticos reconocidos. Se conservan las entradas personales distintas y los escenarios modificados por separado. Restablecer los valores iniciales recalcula los supuestos con los datos guardados. Actualice aparte para obtener cifras nuevas de Yahoo."
+          ],
+          [
+            "Cómo leer las 39 reglas",
+            "La sección 08 muestra los criterios de calidad. Puntuación = puntos ponderados obtenidos / máximo ponderado disponible × 100. Las reglas no evaluables se excluyen del denominador. Un peso personal modifica los puntos y su máximo. Una corrección personal admisible asigna al criterio todo su peso. La evidencia original permanece visible. El porcentaje evalúa las reglas de selección. El valor por acción procede de los supuestos de valoración de las páginas anteriores."
+          ]
+        ]
+      }
+    ]
+  },
+  "it": {
+    "label": "Riferimento di calcolo",
+    "criteria": "Criteri di qualità",
+    "chapters": [
+      {
+        "title": "Dal bilancio alla proiezione",
+        "sections": [
+          [
+            "Scegliere la base dei flussi",
+            "Imprese operative e Credit Services usano utile netto + ammortamenti − investimenti di mantenimento + effetto di cassa del circolante con il suo segno. Gli investimenti di mantenimento sono il minore tra capex assoluto e ammortamenti non negativi. Gli altri servizi finanziari deducono l’intero capex ed escludono il circolante. Banche e assicuratori partono di norma dall’utile netto. Le holding che usavano la formula finanziaria generale ne conservano la base. La pagina sui settori riporta percentuali iniziali, tassi e limiti."
+          ],
+          [
+            "Dati mancanti e date di chiusura",
+            "Ogni riga è associata alla chiusura dell’esercizio. Gli aggiustamenti mancanti possono essere stimati pari a zero e sono segnalati. La cella di origine rimane vuota. Senza utile netto manca la stima annuale. Un ammortamento negativo invalida la formula che lo utilizza. Il test triennale degli Owner Earnings richiede tre esercizi completi con chiusure distanti 330–400 giorni. Si usa la media solo se l’ultimo dato se ne discosta di oltre il 30% del valore assoluto della media. Le banche usano il 65% dell’ultimo utile netto annuale disponibile."
+          ],
+          [
+            "Verifica del circolante",
+            "Con ultimo utile netto positivo, un effetto di cassa effettivo strettamente inferiore al −25% di quell’utile genera un importo provvisorio: ultimi Owner Earnings − ultimo effetto del circolante + effetto medio riportato. Si considerano i valori disponibili nelle tre righe annuali più recenti, ultima inclusa. Questa verifica ha priorità sul test del 30% e si applica solo alle formule settoriali che includono il circolante."
+          ],
+          [
+            "Verifica sul flusso diretto",
+            "FCF diretto annuale = flusso di cassa operativo − valore assoluto degli investimenti totali dello stesso esercizio. Si usa la media triennale del FCF solo se l’effetto medio del circolante resta sotto il −25% dell’ultimo utile netto, l’ultimo FCF diretto è positivo, il valore provvisorio è strettamente inferiore al 60% di quel FCF e sono presenti le ultime tre coppie annuali consecutive. In caso di uguaglianza, coppie mancanti o ultimo FCF nullo o negativo resta il valore provvisorio. Un basso flusso operativo può confermare l’assorbimento di cassa."
+          ]
+        ]
+      },
+      {
+        "title": "Capitale, valuta e numero di azioni",
+        "sections": [
+          [
+            "Costo del capitale proprio",
+            "Re = Rf + beta × premio per il rischio del paese (ERP). Rf è un rendimento decennale nella valuta dei flussi. Il dato non può essere futuro né risalire a oltre sette giorni prima dell’analisi. Un tasso USA non sostituisce il Bund. L’ERP segue il domicilio societario. Si preferisce un premio salvato valido, poi la tabella offline, infine il 5% indicato. Per banche, assicurazioni e holding finanziarie il beta automatico minimo è 1,0. Il beta personale prevale. Senza beta Re non è disponibile."
+          ],
+          [
+            "Debito, interessi e imposte",
+            "WACC = E/(E+D) × Re + D/(E+D) × Rd × (1−T). E è la capitalizzazione confrontabile e D il debito lordo, inclusi i leasing dichiarati. Si usano dodici mesi o un intero esercizio con scadenza alla data di bilancio. Rd = interessi passivi in valore assoluto / debito, tra Rf e Rf + 10 punti percentuali. Senza il dato sugli interessi vale Rf + 1,5 punti. T = imposte / utile ante imposte positivo, limitato a 0–35%. Altrimenti vale il riferimento nazionale o il 25% se ignoto. Senza debito si usa Re."
+          ],
+          [
+            "Scelta del tasso",
+            "Banche, assicuratori e holding finanziarie usano direttamente Re nella valuta dei flussi o il tasso personale del capitale proprio. Credit Services e altri servizi finanziari partono dal WACC se positivo e non superiore al 100%, con un minimo pari al maggiore fra 6% e rendimento decennale idoneo. In assenza di un WACC valido, o per le normali imprese non finanziarie, tale minimo è il valore iniziale. Il cambio può allineare i pesi del capitale, ma non convertire un tasso d’interesse."
+          ],
+          [
+            "Debito, prezzo e azioni",
+            "Debito netto = debito lordo − disponibilità liquide dello stesso stato patrimoniale completo. Un debito netto negativo accresce il valore del capitale proprio. Dopo il test sulle classi di azioni descritto in precedenza, le alternative sono le azioni ordinarie in circolazione o le azioni emesse meno quelle proprie dichiarate. Per confrontare una quotazione estera servono un cambio pertinente, positivo e recente e un rapporto azione/ADR verificato. Il DCF resta nella valuta di bilancio."
+          ]
+        ]
+      },
+      {
+        "title": "Da dieci flussi al valore per azione",
+        "sections": [
+          [
+            "Crescita storica",
+            "CAGR = (finale/iniziale)^(1/anni trascorsi) − 1. Entrambi gli estremi devono essere positivi. Gli anni sono la differenza effettiva in giorni divisa per 365,25. Per la maggior parte degli operatori finanziari si considerano prima i ricavi, poi l’utile netto e infine gli Owner Earnings. Credit Services e imprese operative mediano i tassi disponibili sugli stessi estremi temporali. Se esistono tutti e tre e la crescita degli Owner Earnings supera o è inferiore a entrambi gli altri segnali di oltre 10 punti, vale la crescita dell’utile netto."
+          ],
+          [
+            "DCF decennale",
+            "Gli Owner Earnings iniziali si inseriscono in milioni e devono essere positivi. Nell’anno t il flusso è importo iniziale × (1+g)^t. Dividere ogni flusso per (1+r)^t. Il valore terminale al decimo anno è il flusso del decimo anno × (1+h)/(r−h). Dividerlo per (1+r)^10 e sommare i dieci flussi attualizzati. Nei modelli diretti del capitale proprio si divide tale somma per le azioni. Negli altri modelli si deduce prima, una sola volta, il debito netto. Debito netto richiesto o numero di azioni mancanti richiedono un dato valido."
+          ],
+          [
+            "Limiti e Gordon",
+            "Valgono 0 < r ≤ 100%, −100% < h ≤ 10% e r > h. Il valore iniziale di h è 2%. Per il DCF la crescita manuale g deve superare −100% e non può superare 200%. I tassi automatici rispettano i massimi settoriali e il minimo di −20%. Entrambi i metodi richiedono un numero intero positivo di azioni. Gordon usa un dividendo annuo positivo per azione nella valuta di bilancio: D0 × (1+h)/(r−h). Si ottiene direttamente il valore per azione."
+          ],
+          [
+            "Confronto con il prezzo",
+            "Con dati confrontabili, potenziale di rialzo = valore / prezzo − 1. Margine di sicurezza = 1 − prezzo / valore, per un valore positivo. Peso terminale = valore terminale attualizzato / flussi attualizzati totali. Le voci obbligatorie vuote, non finite o fuori limite sono segnalate prima del risultato. La bandierina subito a sinistra del simbolo nel riquadro verde confronta la quotazione positiva e comparabile P con il riferimento fisso M, il valore del modello. Per M positivo è rossa (sopravvalutata) se P > 1,15 × M, verde (sottovalutata) se P < 0,85 × M e arancione (valutazione equa) tra le due soglie, estremi inclusi. Se M è finito e M ≤ 0, è rossa, senza percentuale. Se manca il valore del modello o una quotazione positiva comparabile, non viene espresso un giudizio."
+          ]
+        ]
+      },
+      {
+        "title": "Scenari, ipotesi e punteggio",
+        "sections": [
+          [
+            "Bear, Base e Bull",
+            "Rispetto a Base, gli scenari iniziali Bear/Bull variano gli utili di partenza di −15%/+15% e la crescita di −5/+5 punti percentuali. Fuori dai modelli diretti del capitale proprio, il tasso di attualizzazione varia di +2/−2 punti nel rispetto del minimo. I modelli diretti conservano il loro tasso del capitale proprio. I massimi di crescita rigoroso e moderato si applicano separatamente."
+          ],
+          [
+            "Sensibilità e crescita implicita",
+            "La tabella varia la crescita di −4, −2, 0, +2 e +4 punti e il tasso da −2 a +2 punti a passi di un punto entro i limiti validi. I modelli diretti del capitale proprio usano un unico tasso. Per un prezzo obiettivo positivo si cerca a ritroso una crescita tra −99% e +200%. Se l’obiettivo è irraggiungibile o le ipotesi non sono valide, il campo resta vuoto."
+          ],
+          [
+            "Ipotesi personali e vecchi dossier",
+            "Modifica gli utili iniziali, la crescita, il tasso perpetuo o gli altri dati disponibili per verificare la tua ipotesi. Alla riapertura di un modello precedente i valori automatici riconosciuti vengono ricalcolati con il nuovo metodo. Restano le voci personali distinte e gli scenari modificati singolarmente. Il ripristino ricalcola i valori sul dossier corrente. Per ottenere nuovi dati Yahoo usa l’aggiornamento separato."
+          ],
+          [
+            "Leggere le 39 regole",
+            "La sezione 08 mostra i criteri del punteggio di qualità. Punteggio = punti ponderati ottenuti / massimo ponderato disponibile × 100. Le regole non valutabili escono dal denominatore. Un peso personale modifica i punti e il massimo. Una correzione personale ammessa attribuisce al criterio tutto il suo peso. I riscontri originari restano visibili. La percentuale esprime il risultato dei criteri di selezione. Il valore per azione deriva dalle ipotesi illustrate nelle pagine precedenti."
+          ]
+        ]
+      }
+    ]
+  },
+  "pt": {
+    "label": "Referência de cálculo",
+    "criteria": "Critérios de qualidade",
+    "chapters": [
+      {
+        "title": "Das contas à projeção",
+        "sections": [
+          [
+            "Escolher a base dos fluxos",
+            "As empresas operacionais e as de Credit Services usam o resultado líquido + depreciações e amortizações − investimento de manutenção + efeito do fundo de maneio na tesouraria, com o respetivo sinal. O investimento de manutenção é o menor entre o valor absoluto do investimento de capital (CapEx) e as depreciações não negativas. Os outros serviços financeiros usam o CapEx total e excluem o fundo de maneio. Bancos e seguradoras partem geralmente do resultado líquido. As holdings financeiras que já aplicavam a fórmula financeira mais ampla conservam essa base. Consulte as percentagens iniciais, taxas e limites na página dos setores."
+          ],
+          [
+            "Dados em falta e datas de fecho",
+            "Cada linha anual corresponde à data de fecho do exercício. A estimativa pode assumir zero para ajustamentos em falta, devidamente assinalados. A célula de origem fica vazia. Sem resultado líquido, não há estimativa para o ano. Uma depreciação negativa invalida as fórmulas que a utilizam. O teste trienal dos Owner Earnings exige três linhas anuais completas, com intervalos de 330–400 dias. Aplica a média apenas quando a diferença absoluta entre o último valor e a média excede 30% do valor absoluto da média. Para bancos, usa-se 65% do último resultado líquido anual disponível."
+          ],
+          [
+            "Teste do fundo de maneio",
+            "Com resultado líquido mais recente positivo, se o efeito efetivo na tesouraria for estritamente inferior a −25% desse resultado, calcula-se um valor candidato: últimos Owner Earnings − último efeito do fundo de maneio + efeito médio reportado. A média usa as observações disponíveis nas três últimas linhas anuais, incluindo a mais recente. Este teste tem prioridade sobre o dos 30% e só se aplica às fórmulas setoriais que incluem o fundo de maneio."
+          ],
+          [
+            "Teste do fluxo de caixa direto",
+            "O FCF direto de cada ano é o fluxo de caixa operacional menos o valor absoluto do CapEx total desse exercício. Usa-se a média trienal do FCF só quando o efeito médio do fundo de maneio também é inferior a −25% do último resultado líquido, o último FCF direto é positivo, o candidato fica estritamente abaixo de 60% desse FCF e existem os três últimos pares anuais consecutivos. Em caso de igualdade, pares em falta ou último FCF nulo ou negativo, conserva-se o candidato. Um fluxo de caixa operacional baixo pode sustentar o pressuposto de um efeito negativo do fundo de maneio."
+          ]
+        ]
+      },
+      {
+        "title": "Capital, moeda e número de ações",
+        "sections": [
+          [
+            "Custo dos capitais próprios",
+            "Re = Rf + beta × ERP do país. Rf é a taxa a dez anos na moeda dos fluxos. À data da análise, a observação pode ter até sete dias e nunca ser posterior. Uma taxa dos EUA não substitui a do Bund alemão. O prémio de risco (ERP) segue o domicílio da empresa. Tem prioridade o prémio válido guardado, depois a tabela local e, por fim, o valor supletivo indicado de 5%. O beta automático tem um mínimo de 1,0 para bancos, seguradoras e holdings financeiras. Um beta pessoal prevalece. Sem beta, Re fica indisponível."
+          ],
+          [
+            "Dívida, juros e imposto",
+            "WACC = E/(E+D) × Re + D/(E+D) × Rd × (1−T). E é a capitalização bolsista comparável. D é a dívida bruta, incluindo locações reportadas. Use os doze meses ou um exercício completo terminado na data do balanço. Rd = valor absoluto dos juros / dívida, entre Rf e Rf + 10 pontos percentuais. Sem juros disponíveis, usa-se Rf + 1,5 pontos. T = imposto / resultado antes de impostos positivo, limitado a 0–35%. Nos restantes casos, aplica-se a referência do país ou 25% quando desconhecida. Empresas sem dívida usam Re."
+          ],
+          [
+            "Escolha da taxa de desconto",
+            "Bancos, seguradoras e holdings financeiras aplicam diretamente Re na moeda dos fluxos ou a taxa pessoal dos capitais próprios. Credit Services e os outros serviços financeiros partem do WACC quando é positivo e não excede 100%, com um mínimo igual ao maior entre 6% e a taxa a dez anos elegível. Sem WACC utilizável, ou para empresas operacionais não financeiras, esse mínimo é a taxa predefinida. O câmbio pode compatibilizar os pesos do capital, mas não converte uma taxa de juro."
+          ],
+          [
+            "Dívida, cotação e ações",
+            "A dívida líquida é a dívida bruta menos a caixa no mesmo balanço completo. Uma dívida líquida negativa acrescenta caixa ao valor dos capitais próprios. O teste das classes de ações na página de avaliação anterior precede o recurso às ações ordinárias em circulação ou às ações emitidas menos as ações próprias reportadas. Para comparar uma cotação estrangeira, requerem-se uma taxa de câmbio positiva e recente para o par de moedas e um rácio ação/ADR verificado. Os valores do DCF permanecem na moeda das demonstrações financeiras."
+          ]
+        ]
+      },
+      {
+        "title": "De dez anos de fluxos ao valor por ação",
+        "sections": [
+          [
+            "Crescimento histórico",
+            "CAGR = (valor final/valor inicial)^(1/anos decorridos) − 1. Ambos os valores têm de ser positivos. Os anos correspondem aos dias efetivos divididos por 365,25. Na maioria das empresas financeiras, testa-se primeiro a receita, depois o resultado líquido e por fim os Owner Earnings. Credit Services e empresas operacionais usam a média dos indicadores disponíveis com as mesmas datas extremas. Se estiverem presentes os três e o crescimento dos Owner Earnings estiver mais de 10 pontos percentuais para além de ambos os outros indicadores, usa-se o crescimento do resultado líquido."
+          ],
+          [
+            "DCF a dez anos",
+            "Os Owner Earnings iniciais são introduzidos em milhões e têm de ser positivos. No ano t, o fluxo é o montante inicial × (1+g)^t. Cada fluxo é descontado dividindo por (1+r)^t. O valor terminal no décimo ano é o fluxo do décimo ano × (1+h)/(r−h). Divide-se esse valor por (1+r)^10 e somam-se os dez fluxos descontados. No modelo direto dos capitais próprios, divide-se a soma pelo número de ações. Nos outros casos, deduz-se uma vez a dívida líquida antes da divisão. Dívida líquida ou número de ações em falta exigem um valor válido."
+          ],
+          [
+            "Limites e Gordon",
+            "As taxas devem satisfazer 0 < r ≤ 100%, −100% < h ≤ 10% e r > h. Por predefinição, h é 2%. No DCF, o crescimento manual g deve ser superior a −100% e, no máximo, 200%. As taxas automáticas respeitam limites setoriais e um mínimo de −20%. Ambos os métodos exigem um número inteiro positivo de ações. Gordon usa um dividendo anual positivo por ação na moeda das demonstrações financeiras: D0 × (1+h)/(r−h). Obtém-se diretamente o valor dos capitais próprios por ação."
+          ],
+          [
+            "Comparação com a cotação",
+            "Com dados comparáveis, o potencial de valorização = valor / cotação − 1 e a margem de segurança = 1 − cotação / valor. A margem exige um valor do modelo positivo. Peso terminal = valor terminal descontado / soma dos fluxos descontados, incluindo o terminal. Antes de calcular o resultado, a aplicação assinala campos obrigatórios vazios, não finitos ou fora dos limites. A bandeira imediatamente à esquerda do símbolo no quadro verde compara a cotação positiva e comparável P com a referência fixa M, o valor do modelo. Quando M é positivo, a bandeira é vermelha (sobreavaliada) se P > 1,15 × M, verde (subavaliada) se P < 0,85 × M e laranja (avaliação justa) entre os dois limites, ambos incluídos. Se M for finito e M ≤ 0, é vermelha, sem percentagem. Sem valor do modelo ou sem cotação positiva comparável, não é emitido qualquer juízo."
+          ]
+        ]
+      },
+      {
+        "title": "Cenários, pressupostos pessoais e pontuação",
+        "sections": [
+          [
+            "Bear, Base e Bull",
+            "Em relação ao cenário Base, os cenários Bear/Bull iniciais alteram os ganhos iniciais em −15%/+15% e o crescimento em −5/+5 pontos percentuais. Fora dos modelos diretos dos capitais próprios, a taxa de desconto varia +2/−2 pontos, respeitando o mínimo. Os modelos dos capitais próprios mantêm a respetiva taxa. Estes cenários são distintos dos limites de crescimento estrito e moderado."
+          ],
+          [
+            "Sensibilidade e crescimento implícito",
+            "A análise de sensibilidade testa o crescimento com variações de −4, −2, 0, +2 e +4 pontos e a taxa de desconto com variações de −2 a +2 pontos, de um em um, dentro dos limites válidos. Os modelos diretos dos capitais próprios usam uma só taxa. Para uma cotação-alvo positiva, o cálculo inverso procura um crescimento entre −99% e +200%. Se o alvo for inalcançável ou os pressupostos de base inválidos, o campo fica vazio."
+          ],
+          [
+            "Pressupostos pessoais e dossiês anteriores",
+            "Para testar os seus pressupostos, altere os ganhos iniciais, o crescimento, a taxa de crescimento terminal ou outros campos disponíveis. Ao reabrir um modelo anterior, os valores automáticos predefinidos reconhecidos são recalculados pelo novo método. Os valores pessoais distintos e os cenários ajustados individualmente são conservados. Repor as predefinições recalcula os parâmetros com os dados guardados. Para obter novos dados da Yahoo, atualize-os em separado."
+          ],
+          [
+            "Ler os 39 critérios",
+            "A secção 08 apresenta os critérios da pontuação de qualidade. Pontuação = pontos ponderados obtidos / máximo ponderado disponível × 100. Critérios indisponíveis são excluídos do denominador. Um peso pessoal ajusta os pontos e o máximo. Uma substituição pessoal admissível atribui o peso total ao critério escolhido. Os dados originais continuam visíveis. A percentagem mede o desempenho face aos critérios de seleção. O valor por ação resulta dos dados de avaliação das páginas anteriores."
+          ]
+        ]
+      }
+    ]
+  }
+}

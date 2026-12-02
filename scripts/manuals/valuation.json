@@ -1,0 +1,352 @@
+{
+  "nl": {
+    "title": "Controleer de waardering",
+    "sections": [
+      [
+        "Wat betekent het sterretje bij de aandelen?",
+        "Bij meerdere aandelenklassen, zoals BRK-A of GOOGL, kan Yahoo alleen de gekozen klasse tellen. De app deelt de totale beurswaarde door de koers van die klasse. Wijkt de uitkomst meer dan 15% af van het gerapporteerde aantal, dan gebruikt de DCF de afgeronde uitkomst. Het sterretje (*) markeert deze schatting. Bij precies 15% blijft het gerapporteerde aantal gelden. De vergelijking vereist positieve, geldige cijfers."
+      ],
+      [
+        "CAPM voor alle aandelen",
+        "Vereist rendement = risicovrije rente + bèta × aandelenrisicopremie (ERP). De tienjaarsrente volgt de waarderingsvaluta. Voor EUR geldt de Duitse Bund, voor USD de Amerikaanse Treasury en voor GBP, CHF, SEK, NOK en DKK de lokale tienjaarsstaatsrente. Zo komt bij een Belgische waardering in euro’s het landenrisico één keer in de berekening."
+      ],
+      [
+        "Controleer het vestigingsland",
+        "In CAPM en DCF zie je het land en de totale ERP uit de meegeleverde tabel van prof. Aswath Damodaran (NYU Stern, 5 januari 2026). België heeft 5,01%, Duitsland 4,23% en de VS 4,46%. Voor een onbekend land geldt 5,00%. Bij banken, verzekeraars en financiële holdings is de modelbèta minstens 1,0. Je eigen ingevoerde bèta heeft voorrang, ook als die lager is. Ontbreekt de Yahoo-bèta, vul dan zelf een bèta in om de kostenvoet te berekenen."
+      ],
+      [
+        "Voorbeeld met dezelfde brongegevens",
+        "Bij een Belgische bank met een Bund van 3,25% en een Yahoo-bèta van 0,684 geeft het standaardmodel 3,25% + 1,0 × 5,01% = 8,26%. Vul je 0,684 als persoonlijke bèta in, dan wordt het 6,68%. Een lagere discontovoet verhoogt de contante waarde bij dezelfde positieve kasstromen."
+      ],
+      [
+        "Wanneer staat er een * bij het werkkapitaal?",
+        "Bij een uitstroom groter dan 25% van de laatste positieve nettowinst vervangt de prognose de laatste werkkapitaalmutatie door het gemiddelde van de beschikbare waarden in de drie laatste boekjaren. Een tweede vergelijking met de directe vrije kasstroom kan dan de startwaarde vervangen. De rekenreferentie achteraan geeft de precieze voorwaarden. Een sterretje verklaart de keuze. Je kunt de startwaarde overschrijven of herstellen. De jaarcijfers en hun groeipercentages blijven oorspronkelijk."
+      ]
+    ],
+    "sector": {
+      "title": "Drie sectoren, drie startwaarden",
+      "sections": [
+        [
+          "Banken",
+          "Een bedrijf met Bank in de gerapporteerde bedrijfstak, zoals KBC.BR, start op 65% van de recentste nettowinst. Het resterende deel modelleert kapitaalbuffers. De automatische groei heeft een vloer van −20% en plafonds van 5% (strikt) en 6% (gematigd). Verdisconteer met het vereiste rendement op eigen vermogen."
+        ],
+        [
+          "Betalingsnetwerken en kaartuitgevers",
+          "Bij Credit Services (Visa, Mastercard, American Express en PayPal) start de DCF op 100% van de gewone Owner Earnings. De berekening telt afschrijvingen en het kaseffect van werkkapitaal bij de nettowinst en trekt geschatte onderhoudsinvesteringen af. De groeiplafonds zijn 10% en 12%. De WACC gebruikt de oorspronkelijke Yahoo-bèta, ook onder 1,0, of je persoonlijke bèta. Trek de nettoschuld eenmaal af."
+        ],
+        [
+          "Kredietportefeuille en discontovoet",
+          "American Express verstrekt zelf ook krediet en kan andere kapitaalvereisten hebben dan een puur betalingsnetwerk. Voor Credit Services kiest het model de hogere van de beschikbare WACC en het renteminimum. Dat minimum is 6% of de hogere tienjaarsrente in de kasstroomvaluta."
+        ],
+        [
+          "Verzekeraars, financiële holdings en vermogensbeheerders",
+          "Hier gelden plafonds van 6% en 8% en dezelfde vloer van −20%. De startwaarde is 100% van de bestaande winstbasis. De disconteringsvoet is het vereiste rendement op eigen vermogen. De nettowinst kan ongerealiseerde beleggingswinsten of -verliezen bevatten (GAAP ASU 2016-01). De DCF telt overtollige cash en aandelenportefeuilles niet afzonderlijk mee. Vul zo nodig de operationele winst in als startwinst. Herstel beginwaarden zet de sectoraannames terug."
+        ],
+        [
+          "Visa als voorbeeld, 2 december 2026",
+          "De laatste uitstroom bedroeg 19,859 miljard USD bij een nettowinst van 23,504 miljard. De gemiddelde uitstroom was 16,821 miljard. Dat geeft een tussenwaarde van 6,683 miljard, lager dan 60% van de laatste directe FCF van 22,057 miljard. Het driejaarsgemiddelde van de directe FCF is 20,776 miljard. Met 10% groei krijg je 345,11 USD per aandeel en met 12% groei 367,39 USD."
+        ]
+      ]
+    }
+  },
+  "en": {
+    "title": "Check the valuation inputs",
+    "sections": [
+      [
+        "What does the asterisk beside shares mean?",
+        "For a company with multiple share classes, such as BRK-A or GOOGL, Yahoo may report only the selected class. The app divides total market capitalisation by that class’s current price. If the result differs from the reported share count by more than 15%, the DCF uses the result rounded to a whole share. An asterisk (*) marks this estimate. At exactly 15% the reported count still applies. The comparison requires valid, positive inputs."
+      ],
+      [
+        "CAPM for every stock",
+        "Cost of equity = risk-free rate + beta × equity risk premium (ERP). The ten-year benchmark follows the valuation currency. EUR uses the German Bund, USD the US Treasury, and GBP, CHF, SEK, NOK and DKK their respective local government bonds. For a Belgian company valued in euros, this counts country risk once."
+      ],
+      [
+        "Check the company’s home country",
+        "CAPM and DCF show the country and total ERP from the bundled table by Prof. Aswath Damodaran (NYU Stern, 5 January 2026). Belgium uses 5.01%, Germany 4.23% and the US 4.46%. An unknown country uses 5.00%. Banks, insurers and financial holdings have a model beta floor of 1.0. A personal beta takes precedence, even below the floor. When Yahoo supplies no beta, enter your own to calculate the cost of equity."
+      ],
+      [
+        "Worked example with fixed inputs",
+        "For a Belgian bank, a Bund yield of 3.25% and a reported beta of 0.684 give 3.25% + 1.0 × 5.01% = 8.26%. Entering 0.684 as a personal beta gives 6.68%. For the same positive cash flows, the lower discount rate raises their present value."
+      ],
+      [
+        "Why is there an * beside working capital?",
+        "When the outflow exceeds 25% of latest positive net income, the projection replaces that year’s working-capital effect with the mean of the available effects in the last three fiscal years. A second check against direct free cash flow may then replace the starting amount. See the calculation reference for the exact conditions. An asterisk explains the choice. You can edit or restore the starting amount. Annual figures and historical growth stay as reported."
+      ]
+    ],
+    "sector": {
+      "title": "Three sector starting points",
+      "sections": [
+        [
+          "Banks",
+          "An industry containing Bank, such as KBC.BR’s, starts at 65% of latest net income to allow for capital buffers. Automatic growth has a −20% floor and caps of 5% (strict) and 6% (moderate). The discount rate is the cost of equity."
+        ],
+        [
+          "Payment networks and card issuers",
+          "Credit Services (Visa, Mastercard, American Express and PayPal) starts at 100% of ordinary Owner Earnings. Add depreciation and the signed cash effect of working capital to net income, then deduct estimated maintenance investment. Growth caps are 10% and 12%. WACC uses the reported Yahoo beta, including below 1.0, or a personal beta. Deduct net debt once."
+        ],
+        [
+          "Credit exposure and the discount rate",
+          "American Express also lends to its customers and may face different capital requirements from a pure payment network. For Credit Services the model takes the greater of the available WACC and the model minimum, which is 6% or the higher ten-year yield in the cash-flow currency."
+        ],
+        [
+          "Insurers, financial holdings and asset managers",
+          "The caps are 6% and 8%, with the same −20% floor. Use 100% of the existing earnings base and discount at the cost of equity. Net income may include unrealised investment gains or losses under GAAP ASU 2016-01. The DCF does not add surplus cash or equity portfolios separately. Enter operating earnings as the starting amount when appropriate. Restore initial values reapplies the sector defaults."
+        ],
+        [
+          "Visa example, 2 December 2026",
+          "The latest outflow was USD 19.859bn on net income of USD 23.504bn. The mean outflow was USD 16.821bn. The resulting candidate of USD 6.683bn was below 60% of the latest direct FCF of USD 22.057bn. Three-year mean direct FCF was USD 20.776bn. Value per share was USD 345.11 at 10% growth and USD 367.39 at 12%."
+        ]
+      ]
+    }
+  },
+  "fr": {
+    "title": "Vérifier la valorisation",
+    "sections": [
+      [
+        "Que signifie l’astérisque près du nombre d’actions ?",
+        "Chez BRK-A ou GOOGL, Yahoo peut compter uniquement la catégorie d’actions sélectionnée. L’application divise la capitalisation totale par le cours de cette catégorie. Si l’écart avec le nombre déclaré dépasse 15 %, le DCF utilise le résultat arrondi à l’unité, signalé par un astérisque (*). À 15 % exactement, le nombre déclaré est conservé. La comparaison exige des données valides et positives."
+      ],
+      [
+        "Le CAPM pour toutes les actions",
+        "Coût des fonds propres = taux sans risque + bêta × prime de risque actions (ERP). Le taux à dix ans dépend de la devise de valorisation. L’euro utilise le Bund allemand, le dollar américain le Treasury, et les devises GBP, CHF, SEK, NOK et DKK leur emprunt d’État local. Pour une société belge valorisée en euros, le risque pays est ainsi compté une seule fois."
+      ],
+      [
+        "Vérifier le pays du siège",
+        "Le CAPM et le DCF indiquent le pays et la prime totale du tableau du professeur Aswath Damodaran (NYU Stern, 5 janvier 2026). La Belgique a une prime de 5,01 %, l’Allemagne de 4,23 % et les États-Unis de 4,46 %. Pour un pays inconnu, elle est de 5,00 %. Le bêta des banques, assureurs et holdings financiers a un plancher de 1,0. Le bêta saisi manuellement est prioritaire, même en dessous de ce seuil. Si Yahoo ne fournit aucun bêta, saisissez le vôtre pour calculer le coût des fonds propres."
+      ],
+      [
+        "Exemple à données constantes",
+        "Pour une banque belge, un Bund à 3,25 % et un bêta publié de 0,684 donnent 3,25 % + 1,0 × 5,01 % = 8,26 %. Saisir un bêta personnel de 0,684 donne 6,68 %. À flux positifs identiques, le taux inférieur augmente la valeur actuelle."
+      ],
+      [
+        "Que signifie * près du fonds de roulement ?",
+        "Si la sortie dépasse 25 % du dernier bénéfice net positif, la projection remplace la variation du fonds de roulement par la moyenne des valeurs disponibles des trois derniers exercices. Un second contrôle avec le flux de trésorerie disponible direct peut remplacer le montant initial. Les conditions figurent dans la référence de calcul en fin de guide. Un astérisque explique le choix. Vous pouvez ajuster ou rétablir le montant initial. Les chiffres annuels et leur croissance historique sont conservés."
+      ]
+    ],
+    "sector": {
+      "title": "Trois bases sectorielles",
+      "sections": [
+        [
+          "Banques",
+          "Lorsque l’activité contient Bank, comme pour KBC.BR, le flux initial représente 65 % du dernier résultat net pour tenir compte des fonds propres réglementaires. La croissance a un plancher de −20 % et des plafonds de 5 % (strict) et 6 % (modéré). Le taux est le coût des fonds propres."
+        ],
+        [
+          "Réseaux de paiement et émetteurs de cartes",
+          "Credit Services (Visa, Mastercard, American Express et PayPal) part de 100 % des Owner Earnings ordinaires. Au résultat net, ajoutez les amortissements et l’effet de trésorerie du fonds de roulement, puis déduisez les investissements de maintien estimés. Les plafonds de croissance sont de 10 % et 12 %. Le WACC utilise le bêta Yahoo, même inférieur à 1,0, ou le bêta personnel. Déduisez la dette nette une fois."
+        ],
+        [
+          "Crédits et taux d’actualisation",
+          "American Express accorde aussi des crédits et peut avoir des exigences de fonds propres différentes de celles des purs réseaux. Le modèle retient la valeur la plus élevée entre le WACC disponible et le minimum, lui-même égal au plus élevé de 6 % et du taux à dix ans dans la devise des flux."
+        ],
+        [
+          "Assureurs, holdings financiers et gestionnaires d’actifs",
+          "Les plafonds sont de 6 % et 8 % et le plancher de −20 %. Le modèle retient 100 % de la base de bénéfices existante et actualise au coût des fonds propres. Le résultat net peut inclure des plus-values ou moins-values latentes (GAAP ASU 2016-01). Le DCF n’ajoute pas séparément la trésorerie excédentaire ni les portefeuilles d’actions. Si nécessaire, saisissez le bénéfice d’exploitation comme montant initial. La réinitialisation rétablit les hypothèses du secteur."
+        ],
+        [
+          "Exemple de Visa au 2 décembre 2026",
+          "La dernière sortie atteignait 19,859 milliards USD pour un bénéfice net de 23,504 milliards. Avec une sortie moyenne de 16,821 milliards, le montant provisoire de 6,683 milliards était inférieur à 60 % du dernier FCF direct de 22,057 milliards. La moyenne du FCF direct était de 20,776 milliards USD. La valeur par action est de 345,11 USD avec 10 % de croissance et de 367,39 USD avec 12 %."
+        ]
+      ]
+    }
+  },
+  "de": {
+    "title": "Bewertungsannahmen prüfen",
+    "sections": [
+      [
+        "Was bedeutet der Stern bei der Aktienzahl?",
+        "Bei Aktien wie BRK-A oder GOOGL kann Yahoo nur die gewählte Aktiengattung zählen. Die App teilt die gesamte Marktkapitalisierung durch den Kurs dieser Gattung. Weicht das Ergebnis um mehr als 15 % von der gemeldeten Aktienzahl ab, nutzt das DCF-Modell den auf ganze Aktien gerundeten Wert. Ein Stern (*) kennzeichnet die Schätzung. Bei genau 15 % gilt die gemeldete Zahl. Für den Vergleich müssen die Eingaben gültig und positiv sein."
+      ],
+      [
+        "CAPM für alle Aktien",
+        "Eigenkapitalkosten = risikofreier Zins + Beta × Aktienrisikoprämie (ERP). Die Bewertungswährung bestimmt den zehnjährigen Referenzzins. Für EUR gilt die deutsche Bundesanleihe, für USD die US-Staatsanleihe und für GBP, CHF, SEK, NOK und DKK die jeweilige inländische Staatsanleihe. Bei einer belgischen Gesellschaft in Euro wird das Länderrisiko damit einmal erfasst."
+      ],
+      [
+        "Sitzland des Unternehmens prüfen",
+        "CAPM und DCF zeigen das Land und die gesamte ERP aus der mitgelieferten Tabelle von Prof. Aswath Damodaran (NYU Stern, 5. Januar 2026). Belgien hat 5,01 %, Deutschland 4,23 % und die USA 4,46 %. Für unbekannte Länder gelten 5,00 %. Das Modell-Beta für Banken, Versicherer und Finanzholdings beträgt mindestens 1,0. Ein selbst eingegebenes Beta hat auch unterhalb dieser Grenze Vorrang. Fehlt das Beta von Yahoo, geben Sie ein eigenes Beta ein, um die Eigenkapitalkosten zu berechnen."
+      ],
+      [
+        "Rechenbeispiel mit festen Ausgangswerten",
+        "Bei einer belgischen Bank mit 3,25 % Bund-Rendite und einem gemeldeten Beta von 0,684 ergibt sich 3,25 % + 1,0 × 5,01 % = 8,26 %. Ein persönliches Beta von 0,684 ergibt 6,68 %. Bei gleichen positiven Zahlungsströmen erhöht der niedrigere Diskontsatz ihren Barwert."
+      ],
+      [
+        "Was bedeutet * beim Betriebskapital?",
+        "Übersteigt der Mittelabfluss 25 % des letzten positiven Jahresüberschusses, ersetzt die Prognose den jüngsten Betriebskapitaleffekt durch den Mittelwert der verfügbaren Werte der letzten drei Geschäftsjahre. Eine zweite Prüfung mit dem direkten freien Cashflow kann den Startwert ersetzen. Die genauen Bedingungen stehen im Rechenteil am Ende. Ein Stern erläutert die Wahl. Der Startwert ist änderbar und rücksetzbar. Jahreszahlen und historische Wachstumsraten bleiben im Original erhalten."
+      ]
+    ],
+    "sector": {
+      "title": "Bewertung nach Branche",
+      "sections": [
+        [
+          "Banken",
+          "Enthält die Branche Bank, etwa bei KBC.BR, beträgt der Ausgangswert 65 % des jüngsten Nettogewinns. Dies bildet Kapitalpuffer ab. Das Wachstum hat eine Untergrenze von −20 % und Obergrenzen von 5 % (streng) und 6 % (moderat). Diskontiert wird mit den Eigenkapitalkosten."
+        ],
+        [
+          "Zahlungsnetzwerke und Kartenanbieter",
+          "Credit Services (Visa, Mastercard, American Express und PayPal) nutzt 100 % der regulären Owner Earnings. Zum Nettogewinn kommen Abschreibungen und der zahlungswirksame Effekt des Betriebskapitals mit seinem Vorzeichen. Geschätzte Erhaltungsinvestitionen werden abgezogen. Die Wachstumsgrenzen sind 10 % und 12 %. Die WACC nutzen das Yahoo-Beta auch unter 1,0 oder ein persönliches Beta. Die Nettoschulden werden einmal abgezogen."
+        ],
+        [
+          "Kreditvergabe und Diskontsatz",
+          "American Express vergibt auch Kredite und kann anderen Kapitalanforderungen unterliegen als ein reines Zahlungsnetzwerk. Der Diskontsatz ist der höhere Wert aus verfügbaren WACC und Modellminimum. Das Minimum ist der höhere Wert aus 6 % und dem Zehnjahreszins der Zahlungswährung."
+        ],
+        [
+          "Versicherer, Finanzholdings und Vermögensverwalter",
+          "Es gelten Obergrenzen von 6 % und 8 % sowie eine Untergrenze von −20 %. Der DCF verwendet 100 % der bisherigen Gewinnbasis und diskontiert mit den Eigenkapitalkosten. Der Nettogewinn kann unrealisierte Anlagegewinne oder -verluste enthalten (GAAP ASU 2016-01). Überschüssige Liquidität und Aktienportfolios werden im DCF nicht gesondert addiert. Geben Sie bei Bedarf den operativen Gewinn als Ausgangswert ein. Beim Zurücksetzen gelten wieder die Sektorvorgaben."
+        ],
+        [
+          "Beispiel Visa, 2. Dezember 2026",
+          "Der jüngste Abfluss betrug 19,859 Mrd. USD bei 23,504 Mrd. USD Nettogewinn. Der mittlere Abfluss von 16,821 Mrd. ergab einen vorläufigen Startwert von 6,683 Mrd. Dieser lag unter 60 % des letzten direkten FCF von 22,057 Mrd. Der dreijährige FCF-Mittelwert betrug 20,776 Mrd. USD. Der Wert je Aktie beträgt bei 10 % Wachstum 345,11 USD, bei 12 % 367,39 USD."
+        ]
+      ]
+    }
+  },
+  "es": {
+    "title": "Revise la valoración",
+    "sections": [
+      [
+        "¿Qué significa el asterisco junto al número de acciones?",
+        "En empresas con varias clases de acciones, como BRK-A o GOOGL, Yahoo puede contar solo la clase elegida. La app divide la capitalización total entre la cotización de esa clase. Si el resultado difiere en más del 15 % de la cifra declarada, el DCF usa el resultado redondeado a la unidad y lo marca con un asterisco (*). Con una diferencia exacta del 15 % se conserva la cifra declarada. Los datos deben ser válidos y positivos."
+      ],
+      [
+        "CAPM para todas las acciones",
+        "Coste de los fondos propios = tipo sin riesgo + beta × prima de riesgo de las acciones (ERP). La referencia a diez años depende de la moneda de valoración. Para EUR se usa el Bund alemán, para USD el Treasury estadounidense y para GBP, CHF, SEK, NOK y DKK el bono soberano local. Así, al valorar una empresa belga en euros se incorpora una sola vez el riesgo país."
+      ],
+      [
+        "Compruebe el país de la sede",
+        "El CAPM y el DCF muestran el país y la ERP total de la tabla incluida del profesor Aswath Damodaran (NYU Stern, 5 de enero de 2026). Bélgica tiene un 5,01 %, Alemania un 4,23 % y EE. UU. un 4,46 %. Si se desconoce el país, se usa el 5,00 %. Para bancos, aseguradoras y sociedades financieras de cartera, la beta mínima del modelo es 1,0. La beta personal tiene prioridad, incluso si es inferior. Si Yahoo no facilita una beta, introduzca la suya para calcular el coste de los fondos propios."
+      ],
+      [
+        "Ejemplo con los mismos datos",
+        "En un banco belga, un Bund del 3,25 % y una beta publicada de 0,684 dan 3,25 % + 1,0 × 5,01 % = 8,26 %. Introducir una beta personal de 0,684 da 6,68 %. Con los mismos flujos positivos, un tipo menor aumenta su valor actual."
+      ],
+      [
+        "¿Qué significa * junto al circulante?",
+        "Si la salida supera el 25 % del último beneficio neto positivo, la proyección sustituye el efecto del circulante por la media de los valores disponibles de los tres últimos ejercicios. Una comparación adicional con el flujo de caja libre directo puede cambiar el importe inicial. Las condiciones figuran en la referencia de cálculo al final de la guía. El asterisco explica la elección. Puede editar y restablecer el importe. Las cifras anuales y el crecimiento histórico conservan sus valores originales."
+      ]
+    ],
+    "sector": {
+      "title": "La valoración por sectores",
+      "sections": [
+        [
+          "Bancos",
+          "Si la actividad contiene Bank, como en KBC.BR, el punto de partida es el 65 % del último beneficio neto para reflejar los colchones de capital. El mínimo de crecimiento es −20 % y los máximos son 5 % (estricto) y 6 % (moderado). Se descuenta al coste de los fondos propios."
+        ],
+        [
+          "Redes de pagos y emisores de tarjetas",
+          "Credit Services (Visa, Mastercard, American Express y PayPal) usa el 100 % de los Owner Earnings ordinarios. Al beneficio neto se suman la amortización y el efecto de caja del circulante con su signo, y se resta la inversión estimada de mantenimiento. Los máximos de crecimiento son 10 % y 12 %. El WACC usa la beta original de Yahoo, incluso por debajo de 1,0, o la beta personal. La deuda neta se deduce una vez."
+        ],
+        [
+          "Cartera de crédito y descuento",
+          "American Express también concede crédito y sus requisitos de capital pueden diferir de los de una red de pagos pura. El tipo es el mayor entre el WACC disponible y el mínimo del modelo. Dicho mínimo es el mayor entre el 6 % y el tipo a diez años en la moneda de los flujos."
+        ],
+        [
+          "Aseguradoras, sociedades de cartera y gestoras de activos",
+          "Los máximos son del 6 % y del 8 %, con el mismo mínimo del −20 %. Se toma el 100 % de la base de beneficios anterior y se descuenta al coste de los fondos propios. El beneficio neto puede incluir ganancias o pérdidas de inversión no realizadas (GAAP ASU 2016-01). El DCF no suma por separado el efectivo excedentario ni las carteras de acciones. Si procede, introduzca el beneficio de explotación como importe inicial. Restablecer recupera los supuestos del sector."
+        ],
+        [
+          "Ejemplo de Visa, 2 de diciembre de 2026",
+          "La última salida fue de 19.859 millones USD, con un beneficio neto de 23.504 millones. La salida media de 16.821 millones dio un valor inicial provisional de 6.683 millones, inferior al 60 % del último FCF directo de 22.057 millones. La media del FCF fue de 20.776 millones USD. El valor por acción es de 345,11 USD al 10 % de crecimiento y de 367,39 USD al 12 %."
+        ]
+      ]
+    }
+  },
+  "it": {
+    "title": "Verifica la valutazione",
+    "sections": [
+      [
+        "Cosa indica l’asterisco accanto al numero di azioni?",
+        "Per titoli con più classi di azioni, come BRK-A o GOOGL, Yahoo può contare solo la classe scelta. L’app divide la capitalizzazione totale per il prezzo della classe. Se il risultato si discosta di oltre il 15% dal numero dichiarato, il DCF usa il risultato arrotondato all’unità e lo segnala con un asterisco (*). Se lo scarto è esattamente del 15%, resta il numero dichiarato. I dati devono essere validi e positivi."
+      ],
+      [
+        "CAPM per tutte le azioni",
+        "Costo del capitale proprio = tasso privo di rischio + beta × premio per il rischio azionario (ERP). La valuta di valutazione determina il tasso decennale. Per EUR vale il Bund tedesco, per USD il Treasury statunitense e per GBP, CHF, SEK, NOK e DKK il titolo di Stato locale. Per una società belga valutata in euro il rischio paese viene così conteggiato una sola volta."
+      ],
+      [
+        "Controlla il paese della sede",
+        "CAPM e DCF mostrano il paese e l’ERP totale della tabella inclusa del prof. Aswath Damodaran (NYU Stern, 5 gennaio 2026). Il Belgio ha il 5,01%, la Germania il 4,23% e gli Stati Uniti il 4,46%. Per un paese sconosciuto vale il 5,00%. Per banche, assicurazioni e holding finanziarie il beta del modello è almeno 1,0. Il beta inserito manualmente ha la precedenza anche al di sotto della soglia. Se Yahoo non fornisce un beta, inserisci il tuo per calcolare il costo del capitale proprio."
+      ],
+      [
+        "Esempio a dati invariati",
+        "Per una banca belga con Bund al 3,25% e beta pubblicato di 0,684, si ottiene 3,25% + 1,0 × 5,01% = 8,26%. Inserendo 0,684 come beta personale si ottiene 6,68%. A parità di flussi positivi, un tasso inferiore aumenta il valore attuale."
+      ],
+      [
+        "Che cosa indica * accanto al capitale circolante?",
+        "Se l’uscita supera il 25% dell’ultimo utile netto positivo, la proiezione sostituisce l’effetto del circolante con la media dei dati disponibili negli ultimi tre esercizi. Un secondo controllo sul flusso di cassa libero diretto può cambiare l’importo iniziale. Le condizioni sono descritte nel riferimento di calcolo in fondo alla guida. L’asterisco spiega la scelta. Puoi modificare e ripristinare il valore. Le cifre annuali e la crescita storica rimangono invariate."
+      ]
+    ],
+    "sector": {
+      "title": "Tre basi settoriali",
+      "sections": [
+        [
+          "Banche",
+          "Se l’attività contiene Bank, come per KBC.BR, il valore iniziale è il 65% dell’ultimo utile netto per tenere conto delle riserve di capitale. La crescita ha un minimo del −20% e massimi del 5% (rigoroso) e del 6% (moderato). Si sconta al costo del capitale proprio."
+        ],
+        [
+          "Reti di pagamento ed emittenti di carte",
+          "Credit Services (Visa, Mastercard, American Express e PayPal) parte dal 100% degli Owner Earnings ordinari. All’utile netto si sommano gli ammortamenti e l’effetto di cassa del circolante con il suo segno, poi si sottraggono gli investimenti di mantenimento stimati. I limiti di crescita sono 10% e 12%. Il WACC usa il beta Yahoo anche sotto 1,0, o il beta personale. Il debito netto si deduce una volta."
+        ],
+        [
+          "Portafoglio crediti e tasso di sconto",
+          "American Express concede anche credito e può avere requisiti patrimoniali diversi da una pura rete di pagamento. Il modello applica il maggiore fra il WACC disponibile e il minimo, che è a sua volta il maggiore tra il 6% e il tasso decennale nella valuta dei flussi."
+        ],
+        [
+          "Assicurazioni, holding finanziarie e gestori patrimoniali",
+          "I limiti superiori sono il 6% e l’8%, con lo stesso minimo del −20%. Si usa il 100% della base di utili precedente, attualizzato al costo del capitale proprio. L’utile netto può includere guadagni o perdite non realizzati sugli investimenti (GAAP ASU 2016-01). Il DCF non somma separatamente la liquidità in eccesso e i portafogli azionari. Se opportuno, inserisci l’utile operativo come importo iniziale. Il ripristino riapplica le ipotesi del settore."
+        ],
+        [
+          "Esempio Visa, 2 dicembre 2026",
+          "L’ultima uscita è stata di 19,859 miliardi USD, con un utile netto di 23,504 miliardi. L’uscita media di 16,821 miliardi dà un importo provvisorio di 6,683 miliardi, inferiore al 60% dell’ultimo FCF diretto di 22,057 miliardi. La media triennale del FCF è di 20,776 miliardi USD. Il valore per azione è di 345,11 USD con crescita del 10% e di 367,39 USD con crescita del 12%."
+        ]
+      ]
+    }
+  },
+  "pt": {
+    "title": "Reveja a avaliação",
+    "sections": [
+      [
+        "O que significa o asterisco junto ao número de ações?",
+        "Nas empresas com várias classes de ações, como BRK-A ou GOOGL, a Yahoo pode contar apenas a classe escolhida. A aplicação divide a capitalização bolsista total pela cotação dessa classe. Se o resultado diferir em mais de 15% do número declarado, o DCF usa o resultado arredondado à unidade, assinalado com um asterisco (*). Com uma diferença de exatamente 15%, mantém-se o número declarado. Os dados devem ser válidos e positivos."
+      ],
+      [
+        "CAPM para todas as ações",
+        "Custo dos capitais próprios = taxa sem risco + beta × prémio de risco das ações (ERP). A moeda da avaliação determina a taxa a dez anos. Para EUR usa-se o Bund alemão, para USD o Treasury dos EUA e para GBP, CHF, SEK, NOK e DKK a obrigação do Estado local. Ao avaliar uma empresa belga em euros, o risco do país entra uma única vez."
+      ],
+      [
+        "Confirme o país da sede",
+        "O CAPM e o DCF apresentam o país e o ERP total da tabela do prof. Aswath Damodaran incluída na aplicação (NYU Stern, 5 de janeiro de 2026). A Bélgica tem 5,01%, a Alemanha 4,23% e os EUA 4,46%. Se o país for desconhecido, aplica-se 5,00%. Nos bancos, seguradoras e holdings financeiras, o beta do modelo tem um mínimo de 1,0. Um beta introduzido pelo utilizador tem prioridade, mesmo abaixo desse mínimo. Se a Yahoo não disponibilizar um beta, introduza o seu para calcular o custo dos capitais próprios."
+      ],
+      [
+        "Exemplo com dados constantes",
+        "Num banco belga com o Bund a 3,25% e um beta publicado de 0,684, obtém-se 3,25% + 1,0 × 5,01% = 8,26%. Introduzir um beta pessoal de 0,684 dá 6,68%. Para os mesmos fluxos positivos, uma taxa inferior aumenta o seu valor atual."
+      ],
+      [
+        "O que significa * junto do fundo de maneio?",
+        "Se a saída exceder 25% do último lucro líquido positivo, a projeção substitui o efeito do fundo de maneio pela média dos valores disponíveis nos três últimos exercícios. Uma segunda verificação do fluxo de caixa livre direto pode alterar o valor inicial. As condições constam da referência de cálculo no final do guia. O asterisco explica a escolha. Pode editar e repor o valor inicial. Os valores anuais e o crescimento histórico são preservados."
+      ]
+    ],
+    "sector": {
+      "title": "Três bases setoriais",
+      "sections": [
+        [
+          "Bancos",
+          "Se a atividade incluir Bank, como na KBC.BR, o valor inicial é 65% do lucro líquido mais recente para refletir as reservas de capital. O crescimento tem um mínimo de −20% e máximos de 5% (estrito) e 6% (moderado). A taxa de desconto é o custo dos capitais próprios."
+        ],
+        [
+          "Redes de pagamentos e emitentes de cartões",
+          "Credit Services (Visa, Mastercard, American Express e PayPal) parte de 100% dos Owner Earnings normais. Ao lucro líquido somam-se as depreciações e o efeito de caixa do fundo de maneio com o respetivo sinal. Deduz-se o investimento de manutenção estimado. Os limites de crescimento são 10% e 12%. O WACC usa o beta da Yahoo mesmo abaixo de 1,0, ou o beta pessoal. A dívida líquida deduz-se uma vez."
+        ],
+        [
+          "Carteira de crédito e desconto",
+          "A American Express também concede crédito e pode ter requisitos de capital diferentes dos de uma rede de pagamentos pura. Aplica-se a maior taxa entre o WACC disponível e o mínimo do modelo, por sua vez o maior entre 6% e a taxa a dez anos na moeda dos fluxos."
+        ],
+        [
+          "Seguradoras, holdings financeiras e gestoras de ativos",
+          "Os limites superiores são 6% e 8%, com o mesmo mínimo de −20%. O modelo usa 100% da base de lucros anterior e desconta ao custo dos capitais próprios. O lucro líquido pode incluir ganhos ou perdas de investimento não realizados (GAAP ASU 2016-01). O DCF não soma separadamente a liquidez excedentária nem as carteiras de ações. Se adequado, introduza o lucro operacional como valor inicial. A reposição recupera os pressupostos do setor."
+        ],
+        [
+          "Exemplo da Visa em 2 de dezembro de 2026",
+          "A última saída foi de 19,859 mil milhões USD e o lucro líquido de 23,504 mil milhões. A saída média de 16,821 mil milhões dá um montante provisório de 6,683 mil milhões, inferior a 60% do FCF direto mais recente de 22,057 mil milhões. O FCF direto médio foi de 20,776 mil milhões USD. O valor por ação é 345,11 USD com crescimento de 10% e 367,39 USD com 12%."
+        ]
+      ]
+    }
+  }
+}

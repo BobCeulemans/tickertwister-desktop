@@ -1,5 +1,33 @@
 # Changelog
 
+## 1.1.1 · Build 36 · 2 December 2026
+
+- Show historical growth, both sector scenarios and the active DCF assumption together for banks, insurers and financial holdings.
+- Add a collapsible My companies list to the sidebar.
+- Restore the official U.S. Treasury feed, account for the New York observation day and reuse complete daily dividend records when available.
+- Refresh seven user guides and both technical references for this release.
+
+## 1.1.1 · Local test build 35
+
+- For DCF formulas with a working-capital component, an outflow above 25% of positive net income triggers a check of up to three available years including the latest. Use the available mean. If that still crosses the threshold, compare the resulting starting amount with 60% of positive latest direct free cash flow. Only a strictly lower amount and three complete consecutive annual OCF/capex pairs select the three-year mean of direct free cash flow. Show the decision beside the original figures and allow a personal starting value.
+- Clear the ticker field after successful lookup, put AI analysis in Workspace and keep the company picker and View analysis within the expanded My companies section. Align provider and key controls in Preferences.
+- Show a labelled valuation flag immediately left of the right-aligned ticker in the green panel. Compare a positive, comparable market price with the active DCF or Gordon model value. Above 115% of model value the share is overvalued, below 85% it is undervalued, and both boundaries fall inside the fairly valued range.
+- Expand all seven illustrated guides with the complete valuation workflow, boundary cases and the formulas for all 39 quality criteria. Update the Dutch and English technical references with the direct FCF cross-check and a dated Visa example.
+
+## 1.1.1 · Local test build 34
+
+- Credit Services uses ordinary Owner Earnings at 100%, 10%/12% growth caps, and a WACC based on the original Yahoo beta or a personal beta. American Express retains a lending-risk note. Bank and insurer/holding assumptions are documented separately.
+- Offer OpenAI, Google Gemini and Anthropic Claude for optional AI interpretation and translation. Preview the recipient, model and payload, keep separate provider keys, and identify the provider and model in archived answers.
+- Generate company emblems from ticker letters locally. Place the single-company refresh in Analysis and the selection refresh with the dossier transfer actions. The green valuation panel and full-width formulas show the steps from source figures to value per share.
+- Update the seven illustrated guides with examples in their respective languages and revise the Dutch and English technical references.
+
+## 1.1.1 · Local test build 33
+
+- Use price-equivalent shares when market capitalization divided by price differs from the reported share count by more than 15%. Show the adjustment in the valuation.
+- Load the supplied January 2026 country equity risk premiums offline. Use the ten-year benchmark for the valuation currency and show the country and premium in CAPM and DCF.
+- Apply separate starting earnings, growth caps and beta assumptions to banks and to insurers/financial holdings. Manual inputs remain available.
+- Include the prepared build 33 performance improvements for Treasury/FRED, dividend requests, report rendering and dossier handling. Update all seven guides and both technical references.
+
 ## 1.1.0 · 27 November 2026 (build 31)
 
 - Redesigned workspace, regional and sector-aware valuation models, and portable encrypted research dossiers from the v1.1.0 previews.
