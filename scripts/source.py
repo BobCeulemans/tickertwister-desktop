@@ -11,7 +11,7 @@ ROOT_FILES = {
     'LICENSE', 'LICENSE-Apache-2.0.txt', 'LICENSE-React.txt', 'NOTICE',
     'README.md', 'README.nl.md', 'CHANGELOG.md', 'CONTRIBUTING.md', 'SECURITY.md',
     'TRANSLATING.md', 'IMAGE-PROVENANCE.md', 'RELEASE-NOTES.md',
-    'RELEASE-CHECKLIST.md', 'Handleiding.html', 'Handleiding.pdf',
+    'RELEASE-CHECKLIST.md', 'Handleiding.html', 'User-Guide-NL.pdf',
     'User-Guide-EN.pdf', 'User-Guide-FR.pdf', 'User-Guide-DE.pdf',
     'User-Guide-ES.pdf', 'User-Guide-IT.pdf', 'User-Guide-PT.pdf',
     '.gitignore', '.gitattributes',

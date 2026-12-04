@@ -4,13 +4,13 @@
  :root[data-theme="mac"] {color-scheme:light;--green:#246451;--leaf:#357c65;--gold:#a17e40;--ink:#242b28;--muted:#68736d;--paper:#fbfcfb;--line:#e1e6e2;--mac-sidebar:#f0f2f0;--mac-surface:#fff;--surface:var(--mac-surface);--mac-soft:#f5f7f5;--mac-selected:#e1eee7;--mac-selected-text:#184d3a;--mac-hover:#e8ece9;--mac-toolbar:rgba(251,252,251,.94);--mac-shadow:0 10px 40px #142b1b0d;--mac-side-width:202px;--header-height:64px;}
  :root[data-theme="mac"][data-accent="modern"] {--green:#275d85;--leaf:#3675a0;}
  :root[data-theme="mac"][data-accent="library"] {--green:#756044;--leaf:#8d7655;}
- :root[data-theme="mac"][data-accent="futuristic"] {--green:#6752a2;--leaf:#7d66be;}
- :root[data-theme="mac"][data-appearance="dark"] {color-scheme:dark;--green:#90cdb4;--leaf:#8ac0ac;--gold:#d3b779;--ink:#f0eeec;--muted:#b7b3ae;--paper:#191817;--line:#423f3c;--mac-sidebar:#21201f;--mac-surface:#272624;--mac-soft:#2d2b29;--mac-selected:color-mix(in srgb,var(--green) 19%,var(--mac-surface));--mac-selected-text:color-mix(in srgb,var(--green) 48%,white);--mac-hover:#393634;--mac-toolbar:rgba(25,24,23,.95);--mac-shadow:none;}
- :root[data-theme="mac"][data-appearance="dark"][data-accent="modern"] {--green:#9cc7e7;--leaf:#91b6db;}
- :root[data-theme="mac"][data-appearance="dark"][data-accent="library"] {--green:#ddc8a3;--leaf:#c5ad88;}
- :root[data-theme="mac"][data-appearance="dark"][data-accent="futuristic"] {--green:#c3b3ef;--leaf:#b7a7e0;}
+ :root[data-theme="mac"][data-accent="futuristic"] {--green:#7145c9;--leaf:#8a5cf4;}
+ :root[data-theme="mac"][data-appearance="dark"] {color-scheme:dark;--green:#82ceb6;--leaf:#5ab69a;--gold:#d3b779;--ink:#dadada;--muted:#b3b3b3;--paper:#1c1c1c;--line:#393939;--mac-sidebar:#21201f;--mac-surface:#232323;--mac-soft:#2b2b2b;--mac-selected:color-mix(in srgb,var(--green) 19%,var(--mac-surface));--mac-selected-text:color-mix(in srgb,var(--green) 48%,white);--mac-hover:#333333;--mac-toolbar:rgba(28,28,28,.95);--mac-shadow:none;}
+ :root[data-theme="mac"][data-appearance="dark"][data-accent="modern"] {--green:#91baff;--leaf:#679dec;}
+ :root[data-theme="mac"][data-appearance="dark"][data-accent="library"] {--green:#dfb478;--leaf:#c49455;}
+ :root[data-theme="mac"][data-appearance="dark"][data-accent="futuristic"] {--green:#b291ff;--leaf:#8a5cf4;}
  html {scroll-padding-top:88px;}
- body {background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;font-size:14px;line-height:1.55;}
+ body {background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;font-size:14px;line-height:1.55;}
  body::before {display:none;}
  h1,h2,h3,h4,.brand,.watch-open strong,.value-panel>strong,.kpis strong {font-family:inherit;letter-spacing:-.035em;color:var(--ink);}
  h1{font-size:34px;line-height:1.15;font-weight:650;}h2{font-size:26px;line-height:1.25;font-weight:650;}h3{font-size:19px;font-weight:600;}
@@ -305,6 +305,7 @@
  .analysis-notes summary i {margin-left:4px;}
  .analysis-notes[open] {width:100%;}
  .analysis-notes[open] label {display:block;max-width:65em;margin-top:8px;}
+ .analysis-notes textarea {height:6.5rem;min-height:48px;max-height:4096px;overflow-y:auto;field-sizing:fixed;}
  .analysis-notes p {margin:4px 0 0;}
  .ratio-formulas dl>div {display:grid;grid-template-columns:minmax(10em,1fr) 2fr;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);}
  .ratio-formulas dd {margin:0;}
@@ -317,9 +318,7 @@
 }
 
 @media screen {
- .mac-sidebar .saved-companies-toggle {display:flex;align-items:center;gap:6px;width:100%;margin:0;min-height:28px;padding:5px 8px;border:0;border-radius:6px;background:transparent;text-align:left;}
- .saved-companies-toggle .mac-icon {width:11px;height:11px;flex-shrink:0;}
- .saved-companies-toggle[aria-expanded="true"] .mac-icon {transform:rotate(90deg);}
+ .mac-sidebar .saved-companies-toggle {display:flex;align-items:center;gap:6px;width:100%;margin:0;min-height:28px;padding:5px 11px;border:0;border-radius:6px;background:transparent;text-align:left;}
  .mac-sidebar .saved-companies-toggle:hover {background:var(--mac-hover);color:var(--ink);}
  .mac-sidebar .saved-companies[hidden] {display:none;}
  .mac-sidebar .saved-companies button {min-width:0;gap:7px;padding:6px;min-height:30px;}
@@ -355,7 +354,8 @@
  }
  @media(max-width:700px) {
   .mac-sidebar .saved-companies-toggle {justify-content:center;}
-  .mac-sidebar .saved-companies-toggle span {display:none;}
+  .mac-sidebar .saved-companies-toggle {padding:3px 1px;}
+  .mac-sidebar .saved-companies-toggle span {display:block;font:600 10px/1.2 system-ui;overflow-wrap:anywhere;}
   .mac-sidebar .saved-companies .saved-company-name {display:none;}
   .mac-sidebar .saved-companies button {justify-content:center;padding-inline:0;}
   .analysis-view .report-head .source-badge {display:inline-block;margin-bottom:8px;}
@@ -378,4 +378,18 @@
  .mac-preferences #preferences-title:focus,.mac-preferences :focus:not(:focus-visible) {outline:0;}
  .mac-preferences :is(button,input,select):focus-visible,.research-desk .watch-remove:focus-visible {outline:2px solid var(--green);outline-offset:2px;}
  .mac-preferences[data-pointer-focus] :is(button,input,select):focus {outline:0;}
+}
+
+@media screen {
+ .sidebar-resizer {position:absolute;inset:0 0 0 auto;width:7px;cursor:col-resize;touch-action:none;user-select:none;z-index:2;}
+ .sidebar-resizer:is(:hover,:focus-visible)::after {content:"";position:absolute;inset:0 1px 0 auto;width:2px;background:var(--green);}
+ :root[data-theme="mac"] :is(button,input,textarea,select) {font-family:inherit;}
+ :root[data-theme="mac"][data-appearance="dark"] :is(h1,h2,.mac-toolbar-title strong) {color:#fff;}
+ :root[data-theme="mac"] :is(.section-heading,.chart.card,.thesis-editor,.comparison,.valuation-sources,.analysis-view .card) > :is(h2,h3) {color:var(--green);}
+ :root[data-theme="mac"][data-appearance="dark"] :is(input,textarea):read-write:enabled,
+ :root[data-theme="mac"][data-appearance="dark"] .focus-ticker-field:has(input:enabled) {background:#292929;color:#f4f4f4;border-color:#555;}
+ :root[data-theme="mac"][data-appearance="dark"] :is(input,textarea):read-write:enabled::placeholder,
+ :root[data-theme="mac"][data-appearance="dark"] .focus-ticker-field .mac-icon {color:#b3b3b3;}
+ :root[data-theme="mac"][data-appearance="dark"][data-accent="futuristic"] button.primary {background:#8a5cf4;color:white;}
+ @media(max-width:700px){.sidebar-resizer{display:none;}}
 }

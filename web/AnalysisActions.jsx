@@ -1,10 +1,26 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-import {useRef,useState} from 'react';
+import {useLayoutEffect,useRef,useState} from 'react';
 import {MacIcon} from './MacShell.jsx';
 import {dossierConflictMessage} from './research.mjs';
-export default function AnalysisActions({t,notes,onNotes,onPin,onRefresh,errors}) {
+export default function AnalysisActions({t,notes,onNotes,active,noteHeight,onNoteResize,onPin,onRefresh,errors}) {
  const [saving,setSaving]=useState(false),[message,setMessage]=useState('');
  const inFlight=useRef(false);
+ const disclosure=useRef(null), editor=useRef(null);
+ const hasNote=Boolean(notes.trim());
+ useLayoutEffect(()=>{
+  if(active && hasNote)disclosure.current.open=true;
+ },[active,hasNote]);
+ useLayoutEffect(()=>{
+  const field=editor.current;
+  // Native textarea resizing sets an inline height. Typing and line wrapping do not.
+  const observer=new ResizeObserver(()=>{
+   if(!field.style.height.endsWith('px')||!field.getClientRects().length)return;
+   const height=Math.round(field.getBoundingClientRect().height);
+   if(height>=48 && height<=4096 && height!==noteHeight)onNoteResize(height);
+  });
+  observer.observe(field);
+  return ()=>observer.disconnect();
+ },[noteHeight,onNoteResize]);
  const [refreshing,setRefreshing]=useState(false),[refreshMessage,setRefreshMessage]=useState('');
  async function refresh(){
   setRefreshing(true);setRefreshMessage('');
@@ -25,8 +41,8 @@ export default function AnalysisActions({t,notes,onNotes,onPin,onRefresh,errors}
   <div className="pin-action"><button className="primary" data-action="desk-pin" onClick={pin} disabled={saving}><MacIcon name="save"/>{t(saving?'Saving…':'Save to research dossier')}</button>{message&&<span role="status">{t(message)}</span>}</div>
   <button data-action="refresh-analysis" aria-busy={refreshing} disabled={refreshing} onClick={refresh}>{t(refreshing?'Refreshing data…':'Refresh company data')}</button>
   {refreshMessage&&<span className="refresh-status" role="status">{refreshMessage==='Company data refreshed.'?t(refreshMessage):(errors[refreshMessage]||errors.DATA_UNAVAILABLE)}</span>}
-  <details className="analysis-notes"><summary>{window.__ttNoteSymbol ? <span aria-hidden="true" className="native-note-icon" style={{maskImage:'url('+window.__ttNoteSymbol+')'}}/> : <MacIcon name="note"/>}<span>{t('Quick notes')}</span>{notes&&<i aria-label={t('Contains notes')} title={t('Contains notes')}>•</i>}</summary>
-  <label><span>{t('Notes for this analysis')}</span><textarea rows={4} maxLength={12000} value={notes} onChange={e=>{onNotes(e.target.value);setMessage('');}}/></label>
+  <details className="analysis-notes" ref={disclosure}><summary>{window.__ttNoteSymbol ? <span aria-hidden="true" className="native-note-icon" style={{maskImage:'url('+window.__ttNoteSymbol+')'}}/> : <MacIcon name="note"/>}<span>{t('Quick notes')}</span>{hasNote&&<i aria-label={t('Contains notes')} title={t('Contains notes')}>•</i>}</summary>
+  <label><span>{t('Notes for this analysis')}</span><textarea ref={editor} style={noteHeight===undefined?undefined:{height:noteHeight}} rows={4} maxLength={12000} value={notes} onChange={e=>{onNotes(e.target.value);setMessage('');}}/></label>
   <p>{t('Save the analysis or add it to your dossier to keep these notes.')}</p>
   </details>
  </div>;

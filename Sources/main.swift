@@ -271,7 +271,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
     }
     @objc func showLocalizedHelp(_ item:NSMenuItem){
         let code=item.representedObject as? String ?? "en"
-        let resource=code=="nl" ? "Handleiding":"User-Guide-"+code.uppercased()
+        let resource="User-Guide-"+code.uppercased()
         if let url=Bundle.main.url(forResource:resource,withExtension:"pdf"){NSWorkspace.shared.open(url)}
     }
     func dispatch(_ name:String,_ object:Any?=nil){
@@ -486,11 +486,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
                 }
             }
         case "print":
-            guard let html=body["html"] as? String else {reply(id,false,["error":"PRINT_FAILED"]);return}
+            guard uiCanPrint, !uiBusy, let html=body["html"] as? String else {reply(id,false,["error":"PRINT_FAILED"]);return}
             preparePrint(html,id:id)
         case "open": chooseOpen(id:id)
         case "save":
             guard let content=body["content"] as? String,content.utf8.count<5_000_000,let name=body["filename"] as? String else{reply(id,false,["error":"INVALID_FILE"]);return}
+            if testing, CommandLine.arguments.contains("--save-analysis-output"), let output=testOutput {
+                do {
+                    try content.write(toFile:output+".analysis.tickertwister",atomically:true,encoding:.utf8)
+                    reply(id,true,["saved":true])
+                }catch{reply(id,false,["error":"SAVE_FAILED"])}
+                return
+            }
             let panel=NSSavePanel();panel.title="Bewaar Tickertwister-analyse"
             panel.nameFieldStringValue=String(name.filter{!"/\\:".contains($0)}.prefix(100))
             panel.canCreateDirectories=true
@@ -553,7 +560,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
     }
     func saveSmokePDF(_ output:String){
         printOutput=output
-        if CommandLine.arguments.contains("--dossier-test"){webView.evaluateJavaScript("document.querySelector('[data-action=\"desk-print\"]').click()") }else{dispatch("desktop-print")}
+        webView.callAsyncJavaScript("""
+        if (document.querySelector('.analysis-view')?.hidden) {
+            document.querySelector('[data-action="view-selected-analysis"]')?.click();
+            await new Promise(resolve => setTimeout(resolve,150));
+        }
+        window.dispatchEvent(new Event('desktop-print'));
+        """, arguments:[:], in:nil, in:.page){_ in}
     }
     func testStudio(_ output:String){
         let script="""
@@ -617,9 +630,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         const rec={id:crypto.randomUUID(),input:aiInput,language:'nl',createdAt:new Date().toISOString(),response:{status:'completed',model:'local-test-fixture',usage:{input_tokens:0,output_tokens:0},output:[{content:[{type:'output_text',text:JSON.stringify(sections)}]}]}};
         window.webkit.messageHandlers.desktop.postMessage({id:-402,action:'ai-archive-save',record:rec});await pause(300);
         window.dispatchEvent(new Event('ai-archive-refresh'));await pause(300);
-        const printBeforeSelection=document.querySelectorAll('#research-print .print-page').length;
+        const aiSelectedByDefault=[...document.querySelectorAll('.ai-print-choice input')].some(el=>el.checked);
+        document.querySelector('.ai-print-choice input:checked')?.click();await pause(100);
+        const printBeforeSelection=document.querySelectorAll('.ai-print-choice input:checked').length;
         document.querySelectorAll('.ai-print-choice input').forEach(el=>{if(!el.checked)el.click();});await pause(150);
-        const printAfterSelection=document.querySelectorAll('#research-print .print-page').length;
+        const printAfterSelection=document.querySelectorAll('.ai-print-choice input:checked').length;
         const checkboxes=[...document.querySelectorAll('.watchlist .compare-toggle input')];if(checkboxes[1]?.checked)checkboxes[1].click();await pause(150);
         const singleCompanyAI=!!document.querySelector('.ai-aic')&&!!document.querySelector('[data-action="ai-toggle"]');
         if(checkboxes[1]&&!checkboxes[1].checked)checkboxes[1].click();await pause(150);
@@ -627,7 +642,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         const lang=document.querySelector('[data-preference="language"]');const oldLang=lang.value;lang.value=oldLang==='nl'?'en':'nl';lang.dispatchEvent(new Event('change',{bubbles:true}));await pause(200);
         const aiSurvivesLanguage=!!document.querySelector('.ai-result');
         lang.value=oldLang;lang.dispatchEvent(new Event('change',{bubbles:true}));await pause(200);
-        const aiPrintPages=document.querySelectorAll('#research-print .print-page').length;
+        const selectedAppendices=document.querySelectorAll('.ai-print-choice input:checked').length;
         const bookChildren=document.querySelector('#comparison').querySelectorAll(':scope>details').length;
         const aiNoNotes=!document.querySelector('.ai-input').textContent.includes('Test thesis');
         const thesisTitle=document.querySelector('.thesis-editor>summary').textContent;
@@ -654,7 +669,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         document.querySelector('.interpretation-studio').scrollIntoView();await pause(700);
         const collectionFirst=!!(document.querySelector('.company-collection').compareDocumentPosition(document.querySelector('.thesis-editor'))&Node.DOCUMENT_POSITION_FOLLOWING);const settingsVisible=!!document.querySelector('.ai-settings')&&!document.querySelector('.ai-advanced');const disclaimerClosed=!document.querySelector('.ai-disclaimer').open;const separateView=document.querySelector('.analysis-view').hidden&&!document.querySelector('header .section-nav');const independentLanguage=languageSelect.value==='nl';const iconLoaded=!!document.querySelector('.mac-brand svg');
         if(window.__collectionTest){document.querySelector('.thesis-editor').open=true;document.querySelector('.thesis-editor').scrollIntoView();await pause(600);}
-        return {...analysisStats,activeAnalysisAvailable,collectionFirst,settingsVisible,disclaimerClosed,separateView,languageRequired,independentLanguage,iconLoaded,defaultModel,modelChangeResetsConsent,selectedModel,validModels,selectionTint,alignedColumns,aiOnly,aiOpened,toggleClosed,listView,analysisOutsideComparison:!document.querySelector('#comparison .interpretation-studio'),collapsedWeightHeight,weightOpensOnce,weightClosesOnce,printBeforeSelection,printAfterSelection,singleCompanyAI,aiPersisted,aiSurvivesLanguage,aiPrintPages,bookChildren,aiConsentRequired,aiNoNotes,thesisTitle,companyTitle,prominentScore,originalScore,cancelKeptCompany,undoRestoredCompany,nearSave:!!document.querySelector('[data-action="thesis-save"]'),comparisonFold:document.querySelector('#comparison').tagName,theme:document.documentElement.dataset.theme,candidateBadge:!!document.querySelector('.status-candidate'),toolbarFixed:document.querySelector('header .mac-tools')!==null,dossierPages:document.querySelectorAll('#research-print .print-page').length,headerTop:document.querySelector('header').getBoundingClientRect().top,headerPosition:getComputedStyle(document.querySelector('header')).position,period:chooser.value,loadedEntries,entries:document.querySelectorAll('.watchlist article').length,comparisonColumns:document.querySelector('.comparison table')?.querySelectorAll('thead th').length,saved:document.querySelector('.desk-actions [role="status"]').textContent};
+        return {...analysisStats,activeAnalysisAvailable,collectionFirst,settingsVisible,disclaimerClosed,separateView,languageRequired,independentLanguage,iconLoaded,defaultModel,modelChangeResetsConsent,selectedModel,validModels,selectionTint,alignedColumns,aiOnly,aiOpened,toggleClosed,listView,analysisOutsideComparison:!document.querySelector('#comparison .interpretation-studio'),collapsedWeightHeight,weightOpensOnce,weightClosesOnce,printBeforeSelection,printAfterSelection,singleCompanyAI,aiPersisted,aiSurvivesLanguage,aiSelectedByDefault,selectedAppendices,bookChildren,aiConsentRequired,aiNoNotes,thesisTitle,companyTitle,prominentScore,originalScore,cancelKeptCompany,undoRestoredCompany,nearSave:!!document.querySelector('[data-action="thesis-save"]'),comparisonFold:document.querySelector('#comparison').tagName,theme:document.documentElement.dataset.theme,candidateBadge:!!document.querySelector('.status-candidate'),toolbarFixed:document.querySelector('header .mac-tools')!==null,dossierPrintButton:!!document.querySelector('[data-action=desk-print]'),headerTop:document.querySelector('header').getBoundingClientRect().top,headerPosition:getComputedStyle(document.querySelector('header')).position,period:chooser.value,loadedEntries,entries:document.querySelectorAll('.watchlist article').length,comparisonColumns:document.querySelector('.comparison table')?.querySelectorAll('thead th').length,saved:document.querySelector('.desk-actions [role="status"]').textContent};
         """
         webView.callAsyncJavaScript(script,arguments:[:],in:nil,in:.page){result in
             if case .success(let object)=result,let data=try? JSONSerialization.data(withJSONObject:object){try? data.write(to:URL(fileURLWithPath:output+".studio.json"))}
@@ -744,7 +759,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         }
     }
     func checkSmoke(){
-        webView.evaluateJavaScript("JSON.stringify({title:document.title,charts:document.querySelectorAll('.work-fold .chart-grid .chart svg').length,criteria:document.querySelectorAll('.score-details .compact-disclosures:not(.additional-histories)>details').length,profile:!!document.querySelector('.company-profile p')?.textContent,sections:Array.from(document.querySelectorAll('main > section h2')).map(e=>e.textContent),printPages:document.querySelectorAll('#company-print .print-page').length,score:document.querySelector('.score-kpi strong')?.textContent,error:document.querySelector('.error')?.textContent,body:document.body.innerText.slice(0,500)})") {[weak self] result,error in
+        webView.evaluateJavaScript("JSON.stringify({title:document.title,charts:document.querySelectorAll('.work-fold .chart-grid .chart svg').length,criteria:document.querySelectorAll('.score-details .compact-disclosures:not(.additional-histories)>details').length,profile:!!document.querySelector('.company-profile p')?.textContent,sections:Array.from(document.querySelectorAll('main > section h2')).map(e=>e.textContent),printAvailable:!!document.querySelector('#report-appendices'),score:document.querySelector('.score-kpi strong')?.textContent,error:document.querySelector('.error')?.textContent,body:document.body.innerText.slice(0,500)})") {[weak self] result,error in
             guard let self=self else{return}
             let text=result as? String ?? "{}"
             let data=text.data(using:.utf8)!

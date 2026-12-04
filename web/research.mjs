@@ -30,7 +30,8 @@ export function parseDesk(input){
   if(seen.has(symbol))throw Error('INVALID_DESK');seen.add(symbol);
   const notes=e.notes;
   if(!notes||!['research','watch','pass','hard','candidate'].includes(notes.status)||!['reviewDate','thesis','risks','disconfirm','nextStep'].every(k=>typeof notes[k]==='string'&&notes[k].length<12001)||notes.reviewDate&&!/^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2})?$/.test(notes.reviewDate))throw Error('INVALID_DESK');
-  return {saved,notes:{...notes,status:notes.status==='pass'?'hard':notes.status}};
+  if(notes.reviewAcknowledged!==undefined&&typeof notes.reviewAcknowledged!=='string')throw Error('INVALID_DESK');
+  return {saved,notes:{...notes,...(notes.reviewAcknowledged&&notes.reviewAcknowledged!==notes.reviewDate?{reviewAcknowledged:''}:{}),status:notes.status==='pass'?'hard':notes.status}};
  });
  return {...emptyDesk(),entries};
 }

@@ -18,7 +18,7 @@ test('constant earnings and net cash reconcile enterprise, equity and share valu
   assert.equal(v.rows.length,10);
 });
 test('Lotus worked example exposes all five steps including terminal value at year ten', () => {
-  const v=calculateValuation({...report,currency:'EUR'}, {...inputs, ownerEarnings:'200', growth:'9', terminal:'2.5',
+  const v=calculateValuation({...report,currency:'EUR'}, {...inputs, constantGrowth:true, ownerEarnings:'200', growth:'9', terminal:'2.5',
     rate:'6', shares:'812838', netDebt:'115.4'});
   near(v.rows[0].flow,218e6); near(v.rows.at(-1).flow,473472734.92,1e-9);
   near(v.projectionPV,2339310846.24,1e-9);

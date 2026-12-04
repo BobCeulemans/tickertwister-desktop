@@ -35,3 +35,10 @@
 .valuation-ticker-rating {min-width:0;display:flex;align-items:center;justify-content:flex-end;gap:8px;text-align:right;}
 .valuation-ticker-rating>.valuation-flag {min-width:0;text-align:center;}
 .valuation-ticker-rating>strong {overflow-wrap:anywhere;min-width:min-content;}
+
+.valuation-lenses { display:flex; flex-wrap:wrap; gap:4px; margin-top:12px; }
+.valuation-lenses button { border:1px solid #ffffff70; border-radius:6px; padding:5px 10px; background:transparent; color:white; font:inherit; }
+.valuation-lenses button[aria-pressed=true] { background:#fff; color:#194734; font-weight:650; }
+.projection-controls { display:grid; gap:8px; align-items:start; margin:10px 0; }
+.projection-controls button { justify-self:start; }
+.projection-controls label:has(input[type=checkbox]) { display:flex; align-items:center; gap:6px; }

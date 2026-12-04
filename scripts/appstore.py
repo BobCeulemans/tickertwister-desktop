@@ -46,7 +46,8 @@ def verify_desktop_inputs(root, archive_path):
                                       "AppIcon.icns", "requirements-engine.txt", "package.json",
                                       "package-lock.json", "Handleiding.html", "README.md",
                                       "NOTICE", "LICENSE", "LICENSE-Apache-2.0.txt", "LICENSE-React.txt"}
-                or (len(path.parts) == 1 and path.suffix == ".pdf"))
+                or (len(path.parts) == 1 and path.suffix == ".pdf")
+                or (path.parts[:2] in {("docs", "technical-reference"), ("docs", "quick-guide")} and path.suffix == ".pdf"))
 
     current = {p.relative_to(root) for p in source_files(root) if used_by_desktop(p.relative_to(root))}
     with zipfile.ZipFile(archive_path) as archive:

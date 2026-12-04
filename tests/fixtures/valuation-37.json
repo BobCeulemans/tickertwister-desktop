@@ -1,0 +1,9 @@
+[
+  {"symbol":"NVDA","sector":"Technology","start":64.700,"growth":10,"rate":6,"netDebt":-52.515,"shares":24.186,"buyback":0,"lens":"buffett","perShare":119.74,"projectionPV":762.498,"terminalPV":2080.981},
+  {"symbol":"NVDA","sector":"Technology","start":64.700,"growth":10,"rate":6,"netDebt":-52.515,"shares":24.186,"buyback":1,"lens":"buffett","perShare":132.40},
+  {"symbol":"NVDA","sector":"Technology","start":64.700,"growth":10,"rate":14.97,"netDebt":-52.515,"shares":24.186,"buyback":1,"lens":"academic","perShare":38.01,"projectionPV":494.049,"terminalPV":284.840},
+  {"symbol":"AAPL","sector":"Technology","start":105,"growth":8,"rate":6,"netDebt":11.500,"shares":15.100,"buyback":2.5,"lens":"buffett","perShare":341.11},
+  {"symbol":"AAPL","sector":"Technology","start":105,"growth":8,"rate":9.2,"netDebt":11.500,"shares":15.100,"buyback":2.5,"lens":"academic","perShare":182.26},
+  {"symbol":"KBC.BR","sector":"Financial Services","industry":"Banks - Diversified","start":2.3192,"growth":5,"rate":8.26,"netDebt":0,"shares":0.39668,"buyback":0,"lens":"buffett","perShare":113.96,"projectionPV":19.303,"terminalPV":25.902},
+  {"symbol":"O","sector":"Real Estate","industry":"REIT - Retail","start":3.6,"growth":4,"rate":7.5,"netDebt":26.5,"shares":0.870,"buyback":0,"lens":"buffett","perShare":55.67}
+]

@@ -16,7 +16,11 @@ assert package['license'] == 'AGPL-3.0-only', 'Unexpected project license'
 assert 'GNU AFFERO GENERAL PUBLIC LICENSE' in (root / 'LICENSE').read_text()
 lock = json.loads((root / 'package-lock.json').read_text())
 assert lock['version'] == version and lock['packages']['']['version'] == version, 'Lockfile version mismatch'
-for name in ['Handleiding.pdf'] + [f'User-Guide-{lang}.pdf' for lang in ('EN','FR','DE','ES','IT','PT')]:
+languages = ('NL','EN','FR','DE','ES','IT','PT')
+manuals = [f'User-Guide-{lang}.pdf' for lang in languages]
+primers = [f'docs/quick-guide/Quick-Guide-{lang}.pdf' for lang in languages]
+references = [f'docs/technical-reference/Tickertwister-Desktop-v{version}-{lang}.pdf' for lang in ('NL', 'EN')]
+for name in manuals + primers + references:
     assert (root / name).read_bytes().startswith(b'%PDF-'), f'Missing/invalid guide: {name}'
 for name in ('README.md','README.nl.md','RELEASE-NOTES.md','NOTICE','Handleiding.html','TRANSLATING.md'):
     assert version in (root/name).read_text(), f'Missing version in {name}'
@@ -35,4 +39,4 @@ for path in files:
     if any(pattern.search(content) for pattern in patterns):
         issues.append(str(path.relative_to(root)))
 assert not issues, 'Review private paths or secret-like content in: ' + ', '.join(issues)
-print(f'PASS: v{version}; metadata, seven guides, license, allowlist and secret-pattern scan ({len(files)} files)')
+print(f'PASS: v{version}; metadata, seven guides, seven quick guides, two technical references, license, allowlist and secret-pattern scan ({len(files)} files)')

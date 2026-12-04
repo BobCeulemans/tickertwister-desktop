@@ -52,3 +52,15 @@ test('analysis, sections and dossier preserve positions in both directions and n
  assert.equal(visit(h,{view:'archive'},{}),h);
  h=forgetAnalysis(h,'LOTB.BR');assert.deepEqual(h.entries.map(item=>item.view),['overview','archive']);assert.equal(h.index,1);
 });
+test('opening company reminders from the archive keeps a separate history entry for each dossier',()=>{
+ const first={view:'research',ticker:'KBC.BR',anchor:'review-thesis'};
+ const second={...first,ticker:'AAPL'};
+ let h=visit(initialHistory(),{view:'archive'},{scroll:0,open:[]});
+ h=visit(h,first,{scroll:20,open:[]});
+ h=visit(h,second,{scroll:600,open:[2]});
+ h=move(h,-1,{scroll:280,open:[2]});
+ assert.equal(h.entries[h.index].ticker,'KBC.BR');
+ assert.deepEqual(h.entries[h.index].position,{scroll:600,open:[2]});
+ h=move(h,1,{scroll:620,open:[2]});
+ assert.equal(h.entries[h.index].ticker,'AAPL');
+});

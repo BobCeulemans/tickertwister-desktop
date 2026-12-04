@@ -42,12 +42,23 @@ export function EquityGrowthNote({band, growth, hasValuation, t, percent, number
 }
 
 export function SectorAssumptions({sector,t}) {
+ if(sector==='reit')return <p>{t('reitAffoBasis')} {t('Real estate uses a 4% strict cap and a 6% moderate cap.')}</p>;
  if(sector==='bank')return <p>{t('Banks start at 65% of the latest net income to allow for regulatory capital buffers (Basel III / CET1). The growth caps are 5% (strict) and 6% (moderate), with a −20% floor. The automatic beta floor is 1.0.')}</p>;
  if(sector==='credit')return <p>{t('Card issuers with their own loan portfolios, such as American Express, may face different capital requirements from payment networks such as Visa and Mastercard.')}</p>;
  if(sector==='insurance')return <>
   <p>{t('Insurers and financial holdings use earnings without an additional retention factor. The growth caps are 6% (strict) and 8% (moderate), with a −20% floor. The automatic beta floor is 1.0.')}</p>
   <p>{t('For insurers and holdings, accounting rules such as GAAP ASU 2016-01 can include unrealised investment gains or losses in net income. The DCF also excludes excess cash and equity portfolios. If needed, enter operating earnings as starting owner earnings.')}</p></>;
  return null;
+}
+
+export function ReitCapexNotes({years,t,amount}) {
+ return years.map(({end, reitCapex}) => {
+  if (!reitCapex) return null;
+  const description = reitCapex.field
+    ? t('reitCapexReportedSource').replace('{field}', reitCapex.field).replace('{amount}', amount(reitCapex.investment))
+    : t('reitCapexEstimate');
+  return <p key={end}>{dateLabel(end,t.language)} · {description} {t.term('Maintenance capex estimate')} · {amount(reitCapex.amount)}.</p>;
+ });
 }
 
 export function WorkingCapitalNote({adjustment,t,amount}) {

@@ -41,7 +41,9 @@ PY
 ditto "$BUILD_TMP/dist/YahooEngine" "$APP_TMP/Contents/Resources/Engine"
 node "$PROJECT_DIR/scripts/build.mjs" "$APP_TMP"
 cp "$PROJECT_DIR/Info.plist" "$APP_TMP/Contents/Info.plist"
-cp "$PROJECT_DIR/Handleiding.html" "$PROJECT_DIR/Handleiding.pdf" "$PROJECT_DIR"/User-Guide-{EN,FR,DE,ES,IT,PT}.pdf "$PROJECT_DIR/NOTICE" "$PROJECT_DIR/LICENSE-React.txt" "$PROJECT_DIR/LICENSE" "$PROJECT_DIR/LICENSE-Apache-2.0.txt" "$APP_TMP/Contents/Resources/"
+cp "$PROJECT_DIR/Handleiding.html" "$PROJECT_DIR"/User-Guide-{NL,EN,FR,DE,ES,IT,PT}.pdf "$PROJECT_DIR/NOTICE" "$PROJECT_DIR/LICENSE-React.txt" "$PROJECT_DIR/LICENSE" "$PROJECT_DIR/LICENSE-Apache-2.0.txt" "$APP_TMP/Contents/Resources/"
+VERSION=$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$PROJECT_DIR/Info.plist")
+cp "$PROJECT_DIR"/docs/quick-guide/Quick-Guide-{NL,EN,FR,DE,ES,IT,PT}.pdf "$PROJECT_DIR"/docs/technical-reference/Tickertwister-Desktop-v"$VERSION"-{NL,EN}.pdf "$APP_TMP/Contents/Resources/"
 if [ -d "$PROJECT_DIR/licenses" ]; then ditto "$PROJECT_DIR/licenses" "$APP_TMP/Contents/Resources/Licenses"; fi
 swiftc -swift-version 5 -O -target arm64-apple-macos14.0 -module-cache-path "$BUILD_TMP/module-cache" "$PROJECT_DIR"/Sources/*.swift -o "$APP_TMP/Contents/MacOS/Tickertwister" -framework AppKit -framework WebKit -framework PDFKit
 cp "$PROJECT_DIR/AppIcon.icns" "$APP_TMP/Contents/Resources/AppIcon.icns"

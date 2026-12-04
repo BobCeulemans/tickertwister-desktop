@@ -1,12 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright ©2026 Bob Ceulemans
 import {directEquityModel,previousSectorModel,sectorModel,isBuild33Method,usesDefaultWacc} from './valuationSector.mjs';
-import {countryPremium,valuationCountry,currentEarningsMethod,defaultValuation,equityDiscountInput,financialDiscountInput,minimumDiscountRate,valuationScenarios,valuationSources,previousEarningsDefaults,previousFinancialDiscount} from './valuation.mjs';
+import {countryPremium,valuationCountry,currentEarningsMethod,lensRate,defaultValuation,equityDiscountInput,financialDiscountInput,minimumDiscountRate,valuationScenarios,valuationSources,previousEarningsDefaults,previousFinancialDiscount,build37ReitDefaults} from './valuation.mjs';
 import {modelShares} from './valuationShares.mjs';
 import {canOverride,validOverrides,validWeights} from './weights.mjs';
 import {validBenchmark} from './riskFree.mjs';
-import ORIGINAL_METHODS from './original-methods.mjs';
+import ORIGINAL_METHODS, {scoreMethods} from './original-methods.mjs';
 import {qualityScore,finite} from './finance.mjs';
+import {validAppendices} from './aiArchiveData.mjs';
 export function makeSaved(report,options){return {format:'tickertwister-desktop',version:1,savedAt:new Date().toISOString(),report,options};}
 // Earlier snapshots contain FCF or a multiple-based model. Their cash flow, growth and
 // scenarios cannot be reused as owner earnings. Keep the original snapshot intact.
@@ -17,7 +18,9 @@ export function restoreValuation(report,options={}){
  const recoverMissing=current && old.waccBeta===undefined && old.ownerEarnings==='' &&
    inputs.ownerEarnings!=='' && valuationSources(report).assumedZero?.length>0;
  if(current)inputs=recoverMissing?{...old,waccBeta:'',ownerEarnings:inputs.ownerEarnings,growth:old.growth||inputs.growth}:old;
- else if(old)inputs={...inputs,rate:old.rate,terminal:old.terminal==='2'?inputs.terminal:old.terminal,dividend:old.dividend,
+ else if(old)inputs={...inputs,rate:old.rate,
+  ...(finite(Number(old.rate)) && old.rate!=='' && Number(old.rate)!==Number(inputs.rate)
+   ? (directEquityModel(report)?{personalEquityRate:true}:{personalDiscountRate:true}) : {}),terminal:old.terminal==='2'?inputs.terminal:old.terminal,dividend:old.dividend,
   netDebt:old.basis==='enterprise'?old.netDebt:inputs.netDebt};
  const migrateEarnings=current && old.earningsMethod!==currentEarningsMethod;
  const oldScenarios=options.valuationScenarios;
@@ -98,12 +101,52 @@ export function restoreValuation(report,options={}){
   }
   inputs=updated;
  }
+ const migrateLens=current && (!old.lens || migrateEarnings);
  const originalInputs=inputs;
- inputs=withDiscountPolicy(inputs,report);
+ if(!migrateLens)inputs=withDiscountPolicy(inputs,report);
  const originalScenarios=migratedScenarios||(current&&options.valuationScenarios?options.valuationScenarios:valuationScenarios(inputs,report));
  const recovered=recoverMissing?valuationScenarios(inputs,report):null;
- const scenarios=originalScenarios.map((s,i)=>withDiscountPolicy(recovered?{...s,ownerEarnings:s.ownerEarnings||recovered[i].ownerEarnings,growth:s.growth||recovered[i].growth}:s,report));
- return {inputs,scenarios,legacy:migrateEarnings||recoverMissing||!current||inputs!==originalInputs||scenarios.some((s,i)=>s!==originalScenarios[i])};
+ let scenarios=originalScenarios.map((s,i)=>{
+  const updated=recovered?{...s,ownerEarnings:s.ownerEarnings||recovered[i].ownerEarnings,growth:s.growth||recovered[i].growth}:s;
+  return migrateLens?updated:withDiscountPolicy(updated,report);
+ });
+ if(migrateLens){
+  const before=inputs;
+  const previousSector=previousSectorModel(report,'damodaran-sector-v6');
+  const previousRate=directEquityModel(report)?equityDiscountInput(report,before.waccBeta):
+   usesDefaultWacc(previousSector)?financialDiscountInput(report,before.waccBeta):String(minimumDiscountRate(report));
+  const authored=before.personalDiscountRate===true || (!directEquityModel(report) && Number(before.rate)!==Number(previousRate));
+  inputs={...before,lens:'buffett',midYear:false,constantGrowth:false,netBuybackRate:'0',personalDiscountRate:authored,
+   rate:authored||before.personalEquityRate?before.rate:lensRate(report,'buffett',before.waccBeta)};
+  const baseline=valuationScenarios(before,report);
+  const updated=defaultValuation(report);
+  const previousDebt=report.valuationData?.netDebt;
+  if(finite(previousDebt) && before.netDebt!=='' && Number(before.netDebt)===Number((previousDebt/1e6).toPrecision(12)))inputs.netDebt=updated.netDebt;
+  if(sectorModel(report)==='reit'){
+   const previous=previousEarningsDefaults(report,'damodaran-sector-v6');
+   for(const key of ['ownerEarnings','growth'])if(before[key]===previous[key])inputs[key]=updated[key];
+  }
+  const target=valuationScenarios(inputs,report);
+  scenarios=scenarios.map((row,i)=>{
+   const migrated={...row,lens:'buffett',midYear:false,constantGrowth:false,netBuybackRate:'0',personalDiscountRate:authored};
+   if(!directEquityModel(report) && row.rate!==baseline[i].rate && row.rate!=='')migrated.independentDiscountRate=true;
+   for(const key of ['rate','netDebt','growth','ownerEarnings']){
+    if(row[key]===baseline[i][key] && !(key==='rate'&&(row.independentEquityRate||row.independentDiscountRate)))migrated[key]=target[i][key];
+   }
+   return migrated;
+  });
+ }
+ if(current && !old.reitCapexFallback && sectorModel(report)==='reit'){
+  const updated={...inputs,reitCapexFallback:true};
+  if(!migrateLens){
+   const before=build37ReitDefaults(report), after=defaultValuation(report);
+   for(const key of ['ownerEarnings','growth'])if(inputs[key]===before[key])updated[key]=after[key];
+   scenarios=updateValuationScenarios(scenarios,inputs,updated,report);
+  }
+  inputs=updated;
+  scenarios=scenarios.map(s=>({...s,reitCapexFallback:true}));
+ }
+ return {inputs,scenarios,legacy:migrateLens||migrateEarnings||recoverMissing||!current||inputs!==originalInputs||scenarios.some((s,i)=>s!==originalScenarios[i])};
 }
 function withDiscountPolicy(inputs,report){
  if(directEquityModel(report)){
@@ -111,9 +154,8 @@ function withDiscountPolicy(inputs,report){
   const rate=equityDiscountInput(report,inputs.waccBeta);
   return inputs.rate===rate?inputs:{...inputs,rate};
  }
- // Keep an explicitly authored assumption visible even if the new enterprise model
- // rejects it. The valuation displays the minimum in that case.
- if(inputs.personalDiscountRate || inputs.independentDiscountRate)return inputs;
+ // Only automatic Buffett enterprise presets are subject to the 6% / bond floor.
+ if(inputs.lens==='academic'||inputs.personalDiscountRate || inputs.independentDiscountRate)return inputs;
  const minimum=minimumDiscountRate(report);
  if(inputs.rate===''||!Number.isFinite(Number(inputs.rate))||Number(inputs.rate)>=minimum)return inputs;
  return {...inputs,rate:String(minimum)};
@@ -150,9 +192,8 @@ export function updateValuationScenarios(scenarios,previousInputs,nextInputs,pre
 export function refreshedValuationOptions(saved,report){
  const {inputs,scenarios}=restoreValuation(saved.report,saved.options);
  const overrides=applyOverrides(defaultValuation(report),defaultValuation(saved.report),inputs);
- if(usesDefaultWacc(sectorModel(report)) && usesDefaultWacc(sectorModel(saved.report)) && !inputs.personalDiscountRate &&
-    inputs.rate===financialDiscountInput(saved.report,inputs.waccBeta)){
-  overrides.rate=financialDiscountInput(report,inputs.waccBeta);
+ if(!inputs.personalDiscountRate && !inputs.personalEquityRate){
+  overrides.rate=lensRate(report,overrides.lens,overrides.waccBeta);
  }
  if(!directEquityModel(report) && inputs.personalDiscountRate){
   overrides.personalDiscountRate=true;
@@ -163,7 +204,8 @@ export function refreshedValuationOptions(saved,report){
   overrides.rate=inputs.rate;
  }
  const next=withDiscountPolicy(overrides,report);
- return {method:saved.options.method,...(saved.options.scratchpad!==undefined?{scratchpad:saved.options.scratchpad}:{}),scoreWeights:saved.options.scoreWeights||{},scoreOverrides:(saved.options.scoreOverrides||[]).filter(key=>report.score?.criteria?.some(c=>c.key===key&&canOverride(c))),valuationInputs:next,
+ return {method:saved.options.method,...(saved.options.aiAppendices?{aiAppendices:saved.options.aiAppendices}:{}),...(saved.options.scratchpad!==undefined?{scratchpad:saved.options.scratchpad}:{}),
+  ...(saved.options.scratchpadHeight!==undefined?{scratchpadHeight:saved.options.scratchpadHeight}:{}),scoreWeights:saved.options.scoreWeights||{},scoreOverrides:(saved.options.scoreOverrides||[]).filter(key=>report.score?.criteria?.some(c=>c.key===key&&canOverride(c))),valuationInputs:next,
   valuationScenarios:updateValuationScenarios(scenarios,inputs,next,saved.report,report)};
 }
 export function parseSaved(input){
@@ -199,6 +241,9 @@ export function parseSaved(input){
  const numericText=value=>typeof value==='string'&&value.length<=32&&(value===''||Number.isFinite(Number(value)));
  const validValuation=v=>{
   if(!v)return false;
+  if(v.lens!==undefined && !['buffett','academic'].includes(v.lens))return false;
+  if(['midYear','constantGrowth','reitCapexFallback'].some(key=>v[key]!==undefined && typeof v[key]!=='boolean'))return false;
+  if(v.netBuybackRate!==undefined && !numericText(v.netBuybackRate))return false;
   if(v.personalDiscountRate!==undefined&&typeof v.personalDiscountRate!=='boolean')return false;
   if(v.independentDiscountRate!==undefined&&(v.independentDiscountRate!==true||v===s.options.valuationInputs))return false;
   if(v.personalEquityRate!==undefined&&typeof v.personalEquityRate!=='boolean')return false;
@@ -216,8 +261,13 @@ export function parseSaved(input){
      (a.flowBasis!=null&&!['TTM','FY=TTM'].includes(a.flowBasis))||['debt','tax','pretax','interest'].some(k=>a[k]!=null&&!finite(a[k])))throw Error('INVALID_SAVED');
  }
  if(r.waccTreasury!=null){const q=r.waccTreasury;if(!finite(q.yield)||q.yield<=-100||q.yield>=100||!/^\d{4}-\d{2}-\d{2}$/.test(q.date))throw Error('INVALID_SAVED');}
- if(r.valuationData!==undefined){const d=r.valuationData;if(!d||typeof d!=='object'||['netDebt','afterTaxInterest','leaseDebt','cash','grossDebt'].some(k=>d[k]!=null&&!Number.isFinite(d[k])))throw Error('INVALID_SAVED');}
+ if(r.valuationData!==undefined){const d=r.valuationData;if(!d||typeof d!=='object'||['netDebt','afterTaxInterest','leaseDebt','cash','grossDebt','totalCashForNetDebt','minorityInterest'].some(k=>d[k]!=null&&!Number.isFinite(d[k])))throw Error('INVALID_SAVED');}
+ const trend=r.valuationData?.shareHistory;
+ if(trend!=null && (!finite(trend.shareCagr)||trend.shareCagr<=-1||!finite(trend.netBuybackRate)||Math.abs(trend.netBuybackRate)>.03||
+  !Number.isInteger(trend.observations)||trend.observations<2||trend.observations>4||[trend.start,trend.end].some(v=>typeof v!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(v))))throw Error('INVALID_SAVED');
  if(r.treasury!==undefined&&r.treasury!==null){const q=r.treasury;if(!Number.isFinite(q.yield)||q.yield<=-100||q.yield>=100||typeof q.date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(q.date))throw Error('INVALID_SAVED');}
+ if(s.options.aiAppendices!==undefined&&!validAppendices(s.options.aiAppendices,r.symbol))throw Error('INVALID_SAVED');
+ if(s.options.scratchpadHeight!==undefined&&(!Number.isInteger(s.options.scratchpadHeight)||s.options.scratchpadHeight<48||s.options.scratchpadHeight>4096))throw Error('INVALID_SAVED');
  if(s.options.scratchpad!==undefined&&(typeof s.options.scratchpad!=='string'||s.options.scratchpad.length>12000))throw Error('INVALID_SAVED');
  if(s.options.scoreOverrides!==undefined&&!validOverrides(s.options.scoreOverrides))throw Error('INVALID_SAVED');
  if(s.options.scoreWeights!==undefined&&!validWeights(s.options.scoreWeights))throw Error('INVALID_SAVED');
@@ -225,11 +275,11 @@ export function parseSaved(input){
  let score=qualityScore(r.years);
  if(yahoo){
   const criteria=r.score?.criteria;
-  if(!Array.isArray(criteria)||criteria.length!==39||criteria.some((c,i)=>c.key!==ORIGINAL_METHODS[i]||typeof c.available!=='boolean'||!finite(c.weight)||c.weight<0||(c.available&&(!finite(c.points)||c.points<0||c.points>c.weight))||['label','heading','formula','threshold'].some(k=>typeof c[k]!=='string')))throw new Error('INVALID_SAVED');
+  if(!Array.isArray(criteria)||![ORIGINAL_METHODS.length,scoreMethods.length].includes(criteria.length)||criteria.some((c,i)=>c.key!==scoreMethods[i]||typeof c.available!=='boolean'||!finite(c.weight)||c.weight<0||(c.available&&(!finite(c.points)||c.points<0||c.points>c.weight))||['label','heading','formula','threshold'].some(k=>typeof c[k]!=='string')))throw new Error('INVALID_SAVED');
   if(!Array.isArray(r.originalHistories)||r.originalHistories.some(h=>typeof h.name!=='string'||typeof h.label!=='string'||typeof h.heading!=='string'||!Array.isArray(h.pairs)||h.pairs.some(p=>typeof p[0]!=='string'||(p[1]!==null&&!finite(p[1])))))throw new Error('INVALID_SAVED');
   if(r.years.some(y=>y.fcfe!==null&&!finite(y.fcfe)))throw new Error('INVALID_SAVED');
   const available=criteria.filter(c=>c.available),points=available.reduce((sum,c)=>sum+c.points,0),weight=available.reduce((sum,c)=>sum+c.weight,0);
-  score={criteria:criteria.map(c=>({...c,factor:c.available?(c.weight?c.points/c.weight:0):null})),value:weight?100*points/weight:null,points,weight,available:available.length,total:39,coverage:available.length/39};
+  score={criteria:criteria.map(c=>({...c,factor:c.available?(c.weight?c.points/c.weight:0):null})),value:weight?100*points/weight:null,points,weight,available:available.length,total:criteria.length,coverage:available.length/criteria.length};
  }
  return {...s,report:{...r,score,savedAt:s.savedAt,cached:false}};
 }

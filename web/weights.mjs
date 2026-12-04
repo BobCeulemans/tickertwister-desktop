@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright ©2026 Bob Ceulemans
-import METHODS from './original-methods.mjs';
+import {scoreMethods as METHODS} from './original-methods.mjs';
 
 export function validWeights(weights){
  return weights!==null&&typeof weights==='object'&&!Array.isArray(weights)&&

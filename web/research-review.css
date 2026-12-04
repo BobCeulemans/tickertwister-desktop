@@ -69,3 +69,9 @@
  .archive-delete {font-size:12px}
  .archive-delete-confirm {margin:8px 0}
 }
+
+.review-reminders{position:fixed;z-index:60;right:1.25rem;top:4.5rem;width:min(24rem,calc(100vw - 3rem));max-height:70vh;overflow:auto;background:var(--surface,var(--paper));color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:1rem;box-shadow:0 10px 40px #0004}
+.review-reminders h2{font-size:1.05rem;margin:0 0 .45rem}.review-reminders [role=status]>div{display:flex;align-items:center;justify-content:space-between;gap:.65rem;padding:.45rem 0}.review-reminders small{display:block;color:var(--muted)}
+.review-reminders .review-open{flex:1;min-width:0;text-align:left;overflow-wrap:anywhere}
+.review-reminders .review-open span{display:block;margin-top:.25em;text-decoration:underline}
+.archive-search,.appendix-choices label{display:flex;align-items:center;gap:.65rem;margin:.5rem 0}.archive-search input{flex:1;min-width:6rem;max-width:28rem}.appendix-choices{margin-block:1rem}.appendix-choices label{font-weight:500}.appendix-choices input{width:auto}

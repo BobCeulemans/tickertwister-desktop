@@ -73,7 +73,15 @@ const legacyRules={
 };
 
 const terms=(expression,t)=>expression.replace(/\{([^}]+)\}/g,(_,term)=>t.term(term));
+const historicalRules = {
+  "inventoryHistory": "Inventory / revenue held steady or fell between consecutive fiscal years.",
+  "retentionRatioHistory": "Retained share of positive net income = (net income − cash dividends) / net income. Target range: 0–100%.",
+  "buyBacksToCFOHistory": "Operating cash flow covered share repurchases. A period with no repurchases throughout is excluded.",
+  "dividendsToCFOHistory": "Operating cash flow covered cash dividends. A period with no dividends throughout is excluded.",
+  "dividendsPerShareHistory": "Dividends per share held steady or rose between consecutive completed calendar years."
+};
 export function criterionDescription(criterion,t){
+ if(historicalRules[criterion.key]) return t(historicalRules[criterion.key]);
  const rule=scoreRules[criterion.key];
  if(!rule){
   const legacy=legacyRules[criterion.key];

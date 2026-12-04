@@ -11,7 +11,7 @@ STAGE=$(mktemp -d /tmp/tickertwister-dmg.XXXXXX)
 mkdir "$STAGE/content" "$STAGE/content/Documentatie"
 ditto "$APP" "$STAGE/content/$APP_NAME"
 ln -s /Applications "$STAGE/content/Applications"
-cp "$ROOT/LICENSE" "$ROOT/NOTICE" "$ROOT/TRANSLATING.md" "$ROOT/RELEASE-NOTES.md" "$ROOT/Handleiding.html" "$ROOT/Handleiding.pdf" "$ROOT"/User-Guide-*.pdf "$STAGE/content/Documentatie/"
+cp "$ROOT/LICENSE" "$ROOT/NOTICE" "$ROOT/TRANSLATING.md" "$ROOT/RELEASE-NOTES.md" "$ROOT/Handleiding.html" "$ROOT"/User-Guide-{NL,EN,FR,DE,ES,IT,PT}.pdf "$ROOT"/docs/quick-guide/Quick-Guide-{NL,EN,FR,DE,ES,IT,PT}.pdf "$STAGE/content/Documentatie/"
 for lang in NL EN; do
   reference="$ROOT/docs/technical-reference/Tickertwister-Desktop-v$VERSION-$lang.pdf"
   if [ -f "$reference" ]; then

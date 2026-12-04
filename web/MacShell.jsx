@@ -1,3 +1,4 @@
+import SidebarResize from './SidebarResize.jsx';
 import AIProviderSettings from './AIProviderSettings.jsx';
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright ©2026 Bob Ceulemans
@@ -51,7 +52,7 @@ export default function MacShell({t,preferences,onPreference,onBack,onForward,ca
   </div><div className="mac-sidebar-scroll">
   {entries.length>0&&<><button type="button" className="mac-nav-label saved-companies-toggle" id="saved-companies-title"
     aria-label={t('My companies')} title={t('My companies')} aria-expanded={companiesExpanded}
-    aria-controls="saved-companies-list" onClick={toggleCompanies}><MacIcon name="forward"/><span>{t('My companies')}</span></button>
+    aria-controls="saved-companies-list" onClick={toggleCompanies}><span>{t('My companies')}</span></button>
    <nav className="mac-workspaces saved-companies" id="saved-companies-list" hidden={!companiesExpanded} aria-labelledby="saved-companies-title">{entries.map(({saved})=>{
     const {symbol,name}=saved.report;
     return <button type="button" key={symbol} title={symbol+' · '+name} aria-label={symbol+' · '+name}
@@ -62,6 +63,7 @@ export default function MacShell({t,preferences,onPreference,onBack,onForward,ca
   {openAnalyses.length>0&&<><div className="mac-nav-label">{t('Open analyses')}</div><nav className="mac-workspaces">{openAnalyses.map(saved=><div className="open-analysis-row" key={saved.report.symbol}><button aria-current={view==='analysis'&&report?.symbol===saved.report.symbol?'page':undefined} title={saved.report.symbol+' · '+saved.report.name} onClick={()=>onSwitch(saved)}><MacIcon name="chart"/><span>{saved.report.symbol}<small>{saved.report.name}</small></span></button><button className="close-analysis" title={t('Close analysis')} aria-label={t('Close analysis')+' '+saved.report.symbol} onClick={()=>onCloseAnalysis(saved.report.symbol)}>×</button></div>)}</nav></>}
   {report&&view==='analysis'&&<><div className="mac-nav-label">{t('In this analysis')}</div><nav className="mac-sections">{sections.map(([id,icon,label])=><a href={'#'+id} key={id}><MacIcon name={icon}/>{t(label)}</a>)}</nav></>}
   </div><div className="mac-sidebar-bottom"><button className="sidebar-profile profile-button" aria-label={window.__ttProfile?.name||t('Account')} title={window.__ttProfile?.name||t('Account')} onClick={()=>window.dispatchEvent(new Event('profile-panel'))}><span className="profile-initials" aria-hidden="true">{window.__ttProfile?.name?.trim()?Array.from(window.__ttProfile.name.trim())[0].toLocaleUpperCase(t.language):<MacIcon name="account"/>}</span><span>{window.__ttProfile?.name||t('Account')}</span></button><span>Tickertwister · v{version}</span></div>
+ <SidebarResize t={t}/>
  </aside><header className="mac-toolbar">
   <div className="mac-history"><button type="button" className="mac-tool" onClick={toggleSidebar} aria-controls="workspace-sidebar" aria-expanded={!collapsed} aria-label={t(collapsed?'Show sidebar':'Hide sidebar')} title={t(collapsed?'Show sidebar':'Hide sidebar')}><MacIcon name="sidebar"/></button>{action('back',t('Back'),onBack,!canBack||busy)}{action('forward',t('Forward'),onForward,!canForward||busy)}</div><div className="mac-toolbar-title">{view==='analysis'&&report?report.symbol:t({overview:'Analysis',research:'Research dossier',archive:'AI archive'}[view]||'Analysis')}<small>{deskOpen?t('Your private research desk'):view==='analysis'&&report?report.name:t('The Value Investor’s Notebook')}</small></div>
   <div className="mac-tools">{view==='analysis'&&report&&<>{action('plus',t('New analysis'),onNew)}{action('save',t('Save analysis'),onSave)}{action('expand',expanded?t('Collapse all'):t('Expand all'),onExpand)}{action('print',t('Print report'),onPrint)}</>}{action('open',t('Open analysis…'),onOpen,busy)}{action('search',t('Find')+' ⌘F',()=>window.dispatchEvent(new Event('desktop-find')))}<button ref={trigger} className="mac-tool" aria-label={t('Preferences')} title={t('Preferences')} onClick={()=>setSettings(true)}><MacIcon name="settings"/><span>{t('Preferences')}</span></button></div>

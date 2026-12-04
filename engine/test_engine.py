@@ -42,7 +42,7 @@ def test_company_profile_supplies_the_dcf_share_count_and_domicile_erp():
 def test_exact_original_score_and_contributions():
     a=analysis();raw=a.report();mapped=convert(a)
     assert len(ANALYSIS_METHODS)==39
-    assert mapped['score']['total']==39
+    assert mapped['score']['total']==44
     assert mapped['score']['value']==raw['score']
     assert mapped['score']['points']==raw['points']
     assert mapped['score']['weight']==raw['weight']
@@ -55,7 +55,7 @@ def test_exact_original_score_and_contributions():
 def test_missing_fields_excluded_and_histories_preserved():
     a=analysis();a.pal_t=a.pal_t.drop(columns='Net Income')
     raw=a.report();mapped=convert(a)
-    assert mapped['score']['available']==raw['available']<39
+    assert mapped['score']['available']==raw['available']<44
     assert len(mapped['originalHistories'])==len(raw['histories'])
 
 def test_cashflow_signs_and_euro_currency():

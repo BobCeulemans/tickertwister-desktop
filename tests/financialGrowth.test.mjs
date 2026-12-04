@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {previousSectorModel,sectorModel} from '../web/valuationSector.mjs';
-import {calculateValuation,currentEarningsMethod,defaultValuation, valuationSources, financialDiscountInput, previousFinancialDiscount, historicalGrowthBand, previousEarningsDefaults, valuationGrowthBand, valuationScenarios, waccEstimate} from '../web/valuation.mjs';
+import {calculateValuation,currentEarningsMethod,changeLens,lensRate,defaultValuation, valuationSources, financialDiscountInput, previousFinancialDiscount, historicalGrowthBand, previousEarningsDefaults, valuationGrowthBand, valuationScenarios, waccEstimate} from '../web/valuation.mjs';
 import {refreshedValuationOptions, restoreValuation} from '../web/saved.mjs';
 
 const year = (end, income, revenue) => ({end,income,revenue,da:20e6,capex:20e6,workingCapitalCashEffect:0});
@@ -27,7 +27,8 @@ test('credit services use full ordinary owner earnings, comparable growth and WA
   assert.equal(wacc.equityOnly,false); assert.equal(wacc.beta,.684); assert.equal(wacc.betaFloored,false);
   const expectedWacc=48/57*(.04848+.684*.0446) + 9/57*.06*(1-2/9);
   assert.ok(Math.abs(wacc.rate-expectedWacc)<1e-12);
-  assert.ok(Math.abs(Number(defaults.rate)-expectedWacc*100)<1e-10);
+  assert.equal(defaults.rate,'6');
+  assert.ok(Math.abs(Number(changeLens(r,defaults,'academic').rate)-expectedWacc*100)<1e-10);
   const result=calculateValuation(r,defaults);
   assert.equal(result.netDebt,3e9); assert.equal(result.equityValue,result.enterpriseValue-3e9);
   assert.ok(band.moderateValue>band.strictValue);
@@ -76,13 +77,13 @@ test('opening Preview 6 payments preserves authored assumptions and updates auto
  assert.deepEqual(pristine,options);
  const edited=restoreValuation(report,{...options,valuationInputs:{...old,rate:'7.75',growth:'4'}});
  assert.equal(edited.inputs.rate,'7.75'); assert.equal(edited.inputs.growth,'4');
- const personal={...defaults,waccBeta:'1.25',rate:financialDiscountInput(report,'1.25')};
+ const personal=changeLens(report,{...defaults,waccBeta:'1.25'},'academic');
  const revised={...report,riskFreeRates:{USD:{...report.riskFreeRates.USD,yield:4.735}}};
  const refresh=input=>refreshedValuationOptions({report,options:{method:'dcf',valuationInputs:input}},revised).valuationInputs;
- assert.equal(refresh(personal).rate,financialDiscountInput(revised,'1.25'));
- assert.equal(refresh({...personal,rate:'7.9'}).rate,'7.9');
+ assert.equal(refresh(personal).rate,lensRate(revised,'academic',personal.waccBeta));
+ assert.equal(refresh({...personal,personalDiscountRate:true,rate:'7.9'}).rate,'7.9');
  const sixWacc={...old,waccBeta:'1.25',rate:String(Number(Number(previousFinancialDiscount(report,'1.25')).toPrecision(12)))};
- assert.equal(refresh(sixWacc).rate,financialDiscountInput(revised,'1.25'));
+ assert.equal(refresh(sixWacc).rate,'6');
 });
 
 test('an earlier financial scenario preserves its authored rate when the issuer is now valued directly as equity',()=>{
@@ -183,14 +184,14 @@ test('build 33 credit-services dossiers replace automatic bank assumptions on op
   const manual={...old,waccBeta:'0.92',rate:'5.5',personalEquityRate:true,shares:'72345',growth:'1',ownerEarnings:'135'};
   const keep=restoreValuation(r,{valuationInputs:manual}).inputs;
   assert.equal(keep.rate,'5.5'); assert.equal(keep.personalDiscountRate,true);
-  assert.ok(calculateValuation(r,keep).error.includes('minimum'));
+  assert.equal(calculateValuation(r,keep).rate,.055);
   for(const key of ['waccBeta','shares','growth','ownerEarnings'])assert.equal(keep[key],manual[key]);
   const next=refreshedValuationOptions({report:r,options},{...r,beta:.88});
-  assert.equal(next.valuationInputs.rate,financialDiscountInput({...r,beta:.88}));
+  assert.equal(next.valuationInputs.rate,'6');
   assert.equal(next.valuationScenarios[2].rate,'9.308');
   assert.equal(keep.earningsMethod,currentEarningsMethod);
   const editedBeta=restoreValuation(r,{valuationInputs:{...old,waccBeta:'0.92',rate:'8.9512'}}).inputs;
-  assert.equal(editedBeta.waccBeta,'0.92'); assert.equal(editedBeta.rate,financialDiscountInput(r,'0.92'));
+  assert.equal(editedBeta.waccBeta,'0.92'); assert.equal(editedBeta.rate,'6');
  }
 });
 

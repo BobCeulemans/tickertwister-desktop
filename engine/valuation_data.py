@@ -3,6 +3,7 @@ import csv
 import fcntl
 import io
 import json
+import math
 import os
 import ssl
 import tempfile
@@ -153,28 +154,72 @@ def treasury_yield(fetch=download_csv, cache_dir=None, now=None):
     return result
 
 
+def finite_number(value):
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+
+
+def share_count_history(years, balance_table=None):
+    """Use one share basis across up to four consecutive annual balances."""
+    latest_rows = sorted(years, key=lambda row: row['end'], reverse=True)[:4]
+    available = dict((balance_table or {}).get('rows', []))
+    dates = (balance_table or {}).get('dates', [])
+    series = [dict(zip(dates, available[name])) for name in ('OrdinarySharesNumber', 'ShareIssued') if name in available]
+    if not series:
+        series = [{row['end']: row.get('shares') for row in latest_rows}]
+    for counts in series:
+        samples = []
+        for row in latest_rows:
+            count = counts.get(row['end'])
+            if not finite_number(count) or count <= 0:
+                break
+            end = date.fromisoformat(row['end'])
+            if samples and not 330 <= (samples[-1][0] - end).days <= 400:
+                break
+            samples.append((end, count))
+        if len(samples) >= 2:
+            latest, oldest = samples[0], samples[-1]
+            elapsed = (latest[0] - oldest[0]).days / 365.25
+            cagr = (latest[1] / oldest[1]) ** (1 / elapsed) - 1
+            return {'start': oldest[0].isoformat(), 'end': latest[0].isoformat(),
+                    'observations': len(samples), 'shareCagr': cagr,
+                    'netBuybackRate': min(.03, max(-.03, -cagr))}
+    return None
+
+
 def valuation_inputs(report, fiscal_quarters=None):
-    # Comparisons only show quarters near calendar quarter-end. Debt and cash
-    # can use any reported fiscal balance date, including a balance-only period.
+    years = report.get('years', [])
+    table = next((t for t in report.get('originalTables', []) if t['title'] == 'Balans'), None)
+    trend = share_count_history(years, table)
+    # A non-calendar reporting date may have no comparison quarter, but still supplies a complete balance.
     quarters = report.get('quarters', []) if fiscal_quarters is None else fiscal_quarters
-    balances = sorted([*report.get('years', []), *quarters],
-                      key=lambda row: row['end'], reverse=True)
+    balances = sorted([*years, *quarters], key=lambda row: row['end'], reverse=True)
     for row in balances:
-        # Yahoo TotalDebt already includes its reported capital lease obligations.
         debt = row.get('debt')
         source = 'TotalDebt'
-        if debt is None:
+        if not finite_number(debt):
             long_debt = row.get('longDebtAndLeases')
             short_debt = row.get('currentDebtAndLeases')
-            if long_debt is None or short_debt is None:
+            if not all(map(finite_number, (long_debt, short_debt))):
                 continue
             debt = long_debt + short_debt
             source = 'LongTermDebtAndCapitalLeaseObligation + CurrentDebtAndCapitalLeaseObligation'
         cash = row.get('cash')
-        if cash is not None:
-            return {'grossDebt': debt, 'cash': cash, 'netDebt': debt - cash,
-                    'balanceDate': row['end'], 'debtSource': source}
-    return {'netDebt': None, 'balanceDate': None}
+        investments = row.get('investments')
+        combined = row.get('cashAndShortTermInvestments')
+        if finite_number(combined):
+            total_cash, cash_basis = combined, 'combined'
+        elif finite_number(cash):
+            total_cash = cash + investments if finite_number(investments) else cash
+            cash_basis = 'separate' if finite_number(investments) else 'cash'
+        else:
+            continue
+        minority = row.get('minorityInterest')
+        return {'grossDebt': debt, 'cash': cash if finite_number(cash) else None,
+                'totalCashForNetDebt': total_cash, 'cashBasis': cash_basis, 'netDebt': debt - total_cash,
+                'minorityInterest': minority if finite_number(minority) else 0,
+                'minorityInterestReported': finite_number(minority),
+                'balanceDate': row['end'], 'debtSource': source, 'shareHistory': trend}
+    return {'netDebt': None, 'balanceDate': None, 'shareHistory': trend}
 
 
 def yahoo_ten_year_quote(cache_dir=None, now=None):

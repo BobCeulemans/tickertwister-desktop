@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-import {useEffect,useState} from 'react';
+import {useEffect,useState,useRef,useImperativeHandle} from 'react';
 import {nativeCall} from './native.mjs';
 import './company-tools.css';
 
@@ -50,23 +50,26 @@ function PricePlot({series,language,period,t}){
   <small>{t('Period low / high')} · {amount(low)} / {amount(high)}</small></div>;
 }
 
-export function PriceHistory({report,t}){
+export function PriceHistory({report,t,printRef}){
  const [open,setOpen]=useState(false),[period,setPeriod]=useState('1mo'),[retry,setRetry]=useState(0);
  const [result,setResult]=useState(null),[stockError,setStockError]=useState(false);
  const identity=JSON.stringify([report.symbol,period,retry]),current=result?.identity===identity?result:null;
- useEffect(()=>{
-  if(!open)return;
-  let active=true;
-  nativeCall('price-history',{symbol:report.symbol,period}).then(series=>{
-   if(active)setResult({identity,series:series?.points?.length?series:null});
-  }).catch(()=>{if(active)setResult({identity,series:null});});
-  return()=>{active=false;};
- },[open,report.symbol,period,retry,identity]);
+ const inFlight=useRef(null),latest=useRef(identity);latest.current=identity;
+ function fetchCurrent(){
+  if(current)return Promise.resolve();
+  if(inFlight.current?.identity===identity)return inFlight.current.promise;
+  const promise=nativeCall('price-history',{symbol:report.symbol,period}).then(raw=>raw?.points?.length?raw:null,()=>null).then(series=>{
+   if(latest.current===identity)setResult({identity,series});
+  }).finally(()=>{if(inFlight.current?.identity===identity)inFlight.current=null;});
+  inFlight.current={identity,promise};return promise;
+ }
+ useEffect(()=>{if(open)void fetchCurrent();},[open,identity]);
+ useImperativeHandle(printRef,()=>async()=>{if(current)return;if(report.savedAt&&!open)return;await fetchCurrent();},[current,identity,open,report.savedAt]);
  return <details id="price-history" className="company-profile price-history" onToggle={e=>setOpen(e.currentTarget.open)}><summary>{t('Price history')}</summary>
   <div className="price-actions"><div role="group" aria-label={t('Price history')}>{periods.map(([value,label])=><button key={value} aria-pressed={period===value} onClick={()=>setPeriod(value)}>{t(label)}</button>)}</div>
    <button onClick={()=>{setStockError(false);nativeCall('open-stocks',{symbol:report.symbol}).catch(()=>setStockError(true));}}>{t('Open in Apple Stocks')} ↗</button></div>
   {stockError&&<small role="status">{t('Stocks could not open this symbol.')}</small>}
-  {current?.series?<PricePlot series={current.series} period={period} language={t.language} t={t}/>:current?<p role="status">{t('Price history unavailable.')} <button onClick={()=>setRetry(i=>i+1)}>{t('Retry')}</button></p>:<small role="status">{t('Loading prices…')}</small>}
+  {current?.series?<PricePlot series={current.series} period={period} language={t.language} t={t}/>:current?<p role="status">{t('Price history unavailable.')} <button onClick={()=>setRetry(i=>i+1)}>{t('Retry')}</button></p>:<small role="status" data-print-status={t('Price history unavailable.')}>{t('Loading prices…')}</small>}
   <small>{t('Yahoo Finance · prices retrieved when opened, excluding dividends.')}</small>
  </details>;
 }

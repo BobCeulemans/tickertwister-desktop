@@ -27,7 +27,10 @@ def synthetic_frames():
 
 
 def test_frozen_v102_field_names_and_statement_bindings():
-    assert {k:list(MAP[k]) for k in CONTRACT['appFields']}==CONTRACT['appFields']
+    extensions = {'cash': ['Cash'], 'investments': ['ShortTermInvestments'],
+                  'minorityInterest': ['NoncontrollingInterest']}
+    for field, frozen in CONTRACT['appFields'].items():
+        assert list(MAP[field]) == [*frozen, *extensions.get(field, [])], field
     assert {k:list(v) for k,v in ALIASES.items()}==CONTRACT['legacyAliases']
     for key,(s,*names) in CONTRACT['appFields'].items():
         # Legacy optional field absent from both versions: keep missing; do not
@@ -42,6 +45,7 @@ def test_optional_valuation_fields_use_real_yahoo_balance_names():
     expected = {
         'longDebtAndLeases': 'LongTermDebtAndCapitalLeaseObligation',
         'currentDebtAndLeases': 'CurrentDebtAndCapitalLeaseObligation',
+        'cashAndShortTermInvestments': 'CashCashEquivalentsAndShortTermInvestments',
     }
     assert set(MAP)-set(CONTRACT['appFields']) == set(expected) | {'workingCapitalCashEffect'}
     assert MAP['workingCapitalCashEffect'] == (2, 'ChangeInWorkingCapital')
@@ -49,6 +53,18 @@ def test_optional_valuation_fields_use_real_yahoo_balance_names():
     for field, name in expected.items():
         assert MAP[field] == (1, name)
         assert name in fundamentals_keys['balance-sheet']
+
+
+@pytest.mark.parametrize(('field', 'primary', 'fallback'), [
+    ('cash', 'CashAndCashEquivalents', 'Cash'),
+    ('investments', 'OtherShortTermInvestments', 'ShortTermInvestments'),
+    ('minorityInterest', 'MinorityInterest', 'NoncontrollingInterest'),
+])
+def test_new_balance_aliases_preserve_primary_priority_and_fiscal_date(field, primary, fallback):
+    dates = [str(d.date()) for d in DATES[:2]]
+    balances = {primary: {dates[0]: 0}, fallback: {dates[0]: 90, dates[1]: 35}}
+    rows = build_rows([{}, balances, {}], dates)
+    assert [row[field] for row in rows] == [0, 35]
 
 
 @pytest.mark.parametrize('quarterly',[False,True])
@@ -105,6 +121,26 @@ def test_no_substitution_when_net_income_or_net_borrowings_missing():
 
 class Reordered(Provider):
     def frame(self):return super().frame().sample(frac=1,random_state=2).iloc[:,[2,0,3,1]]
+
+
+def test_annual_reit_investment_rows_keep_raw_yahoo_names_dates_and_signs_without_filling_standard_capex():
+    fields = ('PurchaseOfInvestmentProperties', 'AdditionsToRealEstate',
+              'NetInvestmentPropertiesPurchaseAndSale', 'CapitalExpenditureReported')
+
+    class PropertyCompany(Provider):
+        def get_cashflow(self, **kwargs):
+            frame = self.frame().drop(index='CapitalExpenditure')
+            for index, name in enumerate(fields, 1):
+                frame.loc[name] = [float('nan'), -10 * index, 0, index]
+            return frame.iloc[:, [1, 3, 0, 2]]
+
+    result = convert(FinAnalysis('TEST', provider=PropertyCompany()))
+    table = next(t for t in result['originalTables'] if t['title'] == 'Kasstromen')
+    raw = dict(table['rows'])
+    for index, name in enumerate(fields, 1):
+        cells = dict(zip(table['dates'], raw[name]))
+        assert [cells[str(d.date())] for d in DATES] == [None, -10 * index, 0, index]
+    assert all(row['capex'] is None and row['fcf'] is None for row in result['years'])
 
 
 def test_all_39_criteria_and_eps_remain_attached_to_their_fiscal_dates():

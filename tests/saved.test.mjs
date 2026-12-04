@@ -55,7 +55,7 @@ test('legacy free cash flow and growth do not turn into owner earnings assumptio
  const saved=parseSaved(makeSaved(r,{...options,valuationInputs:legacy}));
  const restored=restoreValuation(saved.report,saved.options);
  assert.equal(restored.legacy,true);assert.equal(restored.inputs.ownerEarnings,'');assert.equal(restored.inputs.growth,'');
- assert.equal(restored.inputs.rate,'6');assert.equal(restored.inputs.terminal,'1');assert.equal(restored.inputs.netDebt,'115.4');
+ assert.equal(restored.inputs.rate,'4.8');assert.equal(restored.inputs.personalDiscountRate,true);assert.equal(restored.inputs.terminal,'1');assert.equal(restored.inputs.netDebt,'115.4');
  assert.equal(restored.inputs.years,'10');assert.deepEqual(saved.options.valuationInputs,legacy);
 });
 test('refresh updates sourced defaults and retains explicit main and scenario edits',()=>{
@@ -80,7 +80,7 @@ test('review 2 snapshots keep their saved 15% scenario while review 3 defaults u
  assert.equal(current.growth,'10');assert.equal(restored.inputs.growth,'15');assert.equal(restored.scenarios[1].growth,'15');
 });
 
-test('opening an old snapshot raises rates below its floor in the working copy only',()=>{
+test('a Buffett preset explicitly marked automatic respects its floor in the working copy only',()=>{
  const last={...r,fetchedAt:'2026-11-21',treasury:{yield:7.1,date:'2026-11-20'}};
  const old={...defaultValuation(last),rate:'4.88'};
  const options={valuationInputs:old,valuationScenarios:valuationScenarios(old)};
@@ -93,9 +93,12 @@ test('opening an old snapshot raises rates below its floor in the working copy o
 test('a scratchpad is optional, bounded, and retained in a refreshed snapshot',()=>{
  const old=makeSaved(r,{...options});
  assert.equal(parseSaved(old).options.scratchpad,undefined);
- const snapshot=makeSaved(r,{method:'dcf',valuationInputs:defaultValuation(r),scratchpad:'Check next report.'});
+ const snapshot=makeSaved(r,{method:'dcf',valuationInputs:defaultValuation(r),scratchpad:'Check next report.',scratchpadHeight:212});
  assert.equal(parseSaved(JSON.stringify(snapshot)).options.scratchpad,'Check next report.');
  assert.equal(refreshedValuationOptions(snapshot,r).scratchpad,'Check next report.');
+ assert.equal(parseSaved(JSON.stringify(snapshot)).options.scratchpadHeight,212);
+ assert.equal(refreshedValuationOptions(snapshot,r).scratchpadHeight,212);
+ for(const height of ['300',0,48.5,4097])assert.throws(()=>parseSaved({...snapshot,options:{...snapshot.options,scratchpadHeight:height}}),/INVALID_SAVED/);
  for(const invalid of [{text:'test'},'x'.repeat(12001)])assert.throws(()=>parseSaved({...snapshot,options:{...snapshot.options,scratchpad:invalid}}),/INVALID_SAVED/);
 });
 
@@ -136,4 +139,14 @@ test('exported build 34 and provisional build 35 dossiers preserve raw statement
   assert.equal(parseSaved(JSON.stringify(makeSaved(report,{method:'dcf',valuationInputs:inputs,valuationScenarios:scenarios}))).options.valuationInputs.ownerEarnings,'35');
   assert.deepEqual(saved,original);
  }
+});
+
+test('all 44 weighted criteria survive a round trip, while the 39-criterion snapshot above remains valid',async()=>{
+ const {scoreMethods}=await import('../web/original-methods.mjs');
+ const {personalScore}=await import('../web/weights.mjs');
+ const criteria=scoreMethods.map((key,i)=>({key,label:key,heading:key,formula:'test',threshold:'test',available:true,weight:2,points:i<39?0:2}));
+ const report={...r,schema:'yahoo39-v1',currency:'EUR',years:r.years.map(y=>({...y,fcfe:null})),originalHistories:[],score:{criteria}};
+ const saved=parseSaved(makeSaved(report,options)).report;
+ assert.equal(saved.score.total,44);assert.equal(saved.score.value,100*5/44);
+ assert.equal(personalScore(saved,{inventoryHistory:0}).value,100*4/43);
 });

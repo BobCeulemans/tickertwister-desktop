@@ -1,6 +1,7 @@
 """FinAnalysis is the migrated original Tickertwister analysis class.
 Copyright ©2022 Bob Ceulemans, MD. Apache-2.0.
 """
+from historical_score import sections as historical_score_sections
 from functools import wraps
 from html.parser import HTMLParser
 import math
@@ -291,7 +292,9 @@ class FinAnalysis(OriginalAnalysisRules):
             value = getattr(self, name)()
             sections.append(dict(name=name, label=plain(getattr(type(self), name).__doc__ or name),
                 text=plain(value), available=self.status[name], **self.contributions[name]))
-        weight, points = sum(self.weights_list), sum(self.points_list)
+        sections.extend(historical_score_sections(self))
+        weight = sum(item['weight'] for item in sections)
+        points = sum(item['points'] for item in sections)
         score = 100*points/weight if weight else None
         self.fundamentals['score'] = [points, weight, score]
         histories=[]
