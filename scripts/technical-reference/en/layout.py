@@ -11,7 +11,7 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.lib.utils import ImageReader
 from PIL import Image
 REPO = Path(__file__).resolve().parents[3]
-OUT = REPO / 'docs/technical-reference/Tickertwister-Desktop-v1.1.1-EN.pdf'
+OUT = REPO / 'docs/technical-reference/Tickertwister-Desktop-v1.2.0-EN.pdf'
 FONT=Path('/System/Library/Fonts/Supplemental')
 for n,f in [('Sans','Arial.ttf'),('SansB','Arial Bold.ttf'),('Serif','Georgia.ttf'),('Mono','Andale Mono.ttf')]:
     pdfmetrics.registerFont(TTFont(n,str(FONT/f)))
@@ -21,10 +21,10 @@ L,R=47,W-47
 CW=R-L
 ink='#172F2A'; green='#155D4B'; muted='#465E59'; gold='#DFBA71'; paper='#FAF9F4'; line='#CBDAD4'
 c=canvas.Canvas(str(OUT),pagesize=A4,pageCompression=1)
-c.setTitle('Tickertwister Desktop 1.1.1 (36) | Technical reference for support')
+c.setTitle('Tickertwister Desktop 1.2.0 (38) | Technical reference for support')
 c.setCreator('Tickertwister documentation')
 c.setAuthor('Tickertwister · Technical documentation')
-c.setSubject('The Mac app, yfinance, data quality, valuation and support for v1.1.1')
+c.setSubject('The Mac app, yfinance, data quality, valuation and support for v1.2.0')
 c.setViewerPreference('DisplayDocTitle','true')
 def col(s): return HexColor(s)
 def rect(x,y,w,h,fill):
@@ -41,9 +41,11 @@ def pg(text,width,sz=10.5,lead=15.0,face='Sans',color=ink):
 def paint(p,h,x,top):p.drawOn(c,x,top-h)
 def jump(x,y,w,h,page):c.linkRect('',f'p{page}',(x,y,x+w,y+h),relative=0,thickness=0)
 def gh(path):
-    return 'https://github.com/BobCeulemans/tickertwister-desktop/blob/v1.1.1/'+path
-pages=[('Technical reference', ''), ('Contents', 'Where can I find an answer?'), ('Architecture', 'What runs on the Mac?'), ('From ticker to report', 'What happens after pressing Return?'), ('Yahoo data requests', 'Which action requests which data?'), ('The data contract', 'How does a Yahoo field reach the screen?'), ('Fiscal years and dividends', 'Which reporting period counts?'), ('Currencies and benchmark rates', 'Which amounts are comparable?'), ('How the 39 criteria are scored', 'How do missing inputs affect the score?'), ('Owner Earnings and DCF', 'How is the model value calculated?'), ('Cost of capital and Gordon Growth', 'Which discount rate does the model use?'), ('KBC.BR case study', 'How does beta affect this valuation?'), ('An incomplete Yahoo response', 'Which part of the request failed?'), ('Local research and file transfer', 'What happens when a user saves?'), ('AI, translation and printing', 'When does data leave the Mac?'), ('Builds and response times', 'Which changes does the user have?'), ('Answering support emails', 'What should support ask first?'), ('Index of all 39 criteria', 'Which method implements each criterion?'), ('Sources and verification', 'How can I verify a technical answer?')]
+    return 'https://github.com/BobCeulemans/tickertwister-desktop/blob/main/'+path
+pages=[('Technical reference', ''), ('Contents', 'Where can I find an answer?'), ('Architecture', 'What runs on the Mac?'), ('From ticker to report', 'What happens after pressing Return?'), ('Yahoo data requests', 'Which action requests which data?'), ('The data contract', 'How does a Yahoo field reach the screen?'), ('Fiscal years and dividends', 'Which reporting period counts?'), ('Currencies and benchmark rates', 'Which amounts are comparable?'), ('How the 44 criteria are scored', 'How do missing inputs affect the score?'), ('Owner Earnings and DCF', 'How is the model value calculated?'), ('Cost of capital and Gordon Growth', 'Which discount rate does the model use?'), ('KBC.BR case study', 'How does beta affect this valuation?'), ('An incomplete Yahoo response', 'Which part of the request failed?'), ('Local research and file transfer', 'What happens when a user saves?'), ('AI, translation and printing', 'When does data leave the Mac?'), ('Builds and response times', 'Which changes does the user have?'), ('Answering support emails', 'What should support ask first?'), ('Index of all 44 criteria', 'Which method implements each criterion?'), ('Sources and verification', 'How can I verify a technical answer?')]
 pages.extend([('Sector and earnings basis', 'Which cash flows are projected?'), ('Working capital and direct FCF', 'When can cash flow replace the estimate?'), ('Visa from source to share', 'Which figures reproduce USD 345.11?'), ('Growth and cost of capital', 'Which rate belongs to each cash flow?'), ('Currencies, shares and debt', 'Which balance and units are used?'), ('Projection and dividend model', 'How do the two models produce a price?'), ('Scenarios and saved assumptions', 'Which edits survive a model change?')])
+pages.extend([('Two valuation lenses','Which rate and discount timing apply?'),('Four arithmetic anchors','What should fixed inputs produce?'),('Coverage, printing and research','What happens to earlier dossiers?')])
+pages.append(("Maintenance capex for REITs", "How is each year’s AFFO determined?"))
 N=len(pages);num=0;y=0
 def start(n,tag,sub=''):
     global num,y
@@ -52,7 +54,7 @@ def start(n,tag,sub=''):
     if n==1:return
     rect(0,H-7,W,7,green)
     txt(L,H-32,'TICKERTWISTER  /  DESKTOP', 'SansB',9,green)
-    right(R,H-32,'TECHNICAL REFERENCE     ·     V1.1.1 (36)',size=8.3,color=muted)
+    right(R,H-32,'TECHNICAL REFERENCE     ·     V1.2.0 (38)',size=8.3,color=muted)
     txt(L,H-73,tag.upper(),'SansB',9,green)
     title=pages[n-1][0]
     size=min(28, CW/pdfmetrics.stringWidth(title,'Serif',1))

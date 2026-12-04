@@ -9,7 +9,7 @@
       ],
       [
         "Refresh one company",
-        "In Analysis, refresh the open company. In the sidebar, click My companies to collapse or expand the list. Your open dossier stays selected. Ticker letters work offline. The ticker field clears after a successful lookup."
+        "Drag the divider beside the sidebar to change its width. Click the My companies heading to expand or collapse the list."
       ],
       [
         "Dossier and selections",
@@ -20,7 +20,7 @@
       "Analysis · light appearance",
       "Research dossier · dark appearance"
     ],
-    "note": "The examples show fictional companies and figures.",
+    "note": "The examples show fictional companies and figures. · v1.1.1 (35)",
     "transfer": {
       "title": "Research on two Macs",
       "sections": [
@@ -30,7 +30,7 @@
         ],
         [
           "Checking a valuation",
-          "Sources and assumptions shows the benchmark currency and date. Banks and insurers use the cost of equity. For other companies WACC combines equity and debt. Its calculation aligns the income flows with the latest balance sheet and shows any fallback assumptions. For USD, the app reads the ten-year yield from the current US Treasury annual table and consults FRED if needed. The dividend table reuses the daily history when it covers all required fiscal years. Otherwise the app requests that period separately. Sources and assumptions shows how the sector cap limits historical growth. For BRK-A, revenue growth of 20.58% gives 6% (strict) and 8% (moderate). For KBC.BR, 8.04% gives 5% and 6% respectively. The DCF starts at the strict rate. If you enter your own rate, the note shows the growth your projection uses."
+          "The DCF does not tune assumptions to the market price. Market data still supply WACC weights and, for multiple share classes, the market-cap/price share-count check. The flag compares price and value at the end. A personal discount rate takes priority. For a finite terminal value, the rate must be positive and greater than perpetual growth h."
         ],
         [
           "Transfer the dossier",
@@ -53,7 +53,7 @@
       ],
       [
         "Een bedrijf actualiseren",
-        "Vernieuw in Analyse de cijfers van het geopende bedrijf. Klik in de zijbalk op Mijn bedrijven om de lijst in of uit te klappen. Het geopende dossier blijft geselecteerd. Tickerletters werken ook offline. Na een geslaagde opvraging is het tickerveld weer leeg."
+        "Sleep de scheiding naast de zijbalk om de breedte te wijzigen. Klik op de titel Mijn bedrijven om de lijst in of uit te klappen."
       ],
       [
         "Dossier en selectie",
@@ -64,7 +64,7 @@
       "Analyse · lichte weergave",
       "Mijn onderzoeksdossier · donkere weergave"
     ],
-    "note": "Schermvoorbeelden met fictieve bedrijfsgegevens.",
+    "note": "Schermvoorbeelden met fictieve bedrijfsgegevens. · v1.1.1 (35)",
     "transfer": {
       "title": "Onderzoek op twee Macs",
       "sections": [
@@ -74,7 +74,7 @@
         ],
         [
           "De waardering nalezen",
-          "Bij Bronnen en aannames zie je de valuta en datum van de referentierente. Banken en verzekeraars gebruiken het vereiste rendement op eigen vermogen. Voor andere bedrijven combineert de WACC eigen en vreemd vermogen. De app stemt de stroomgegevens af op de balansdatum en toont gebruikte schattingen. Voor USD leest de app de tienjaarsrente uit de actuele jaartabel van de Amerikaanse Treasury. Zo nodig raadpleegt ze FRED. Voor de dividendtabel hergebruikt de app de opgehaalde dagreeks als die alle benodigde boekjaren dekt. Anders haalt ze die periode apart op. In Bronnen en aannames zie je hoe het sectorplafond de groei begrenst. Bij BRK-A geeft 20,58% omzetgroei 6% (strikt) en 8% (gematigd). Bij KBC.BR geeft 8,04% respectievelijk 5% en 6%. De DCF start met de strikte waarde. Bij een eigen invoer zie je welke groei je berekening gebruikt."
+          "De DCF stemt de aannames niet af op de beurskoers. Marktgegevens dienen wel voor de WACC-gewichten en, bij verschillende aandelenklassen, voor de toets beurswaarde/koers. De vlag vergelijkt pas aan het eind prijs en modelwaarde. Een eigen discontovoet krijgt voorrang. Voor een eindige restwaarde moet de rente positief zijn en hoger liggen dan de eeuwige groei h."
         ],
         [
           "Het dossier overzetten",
@@ -97,7 +97,7 @@
       ],
       [
         "Actualiser une société",
-        "Dans Analyse, actualisez la société ouverte. Cliquez sur Mes entreprises dans la barre latérale pour replier ou déplier la liste. Le dossier ouvert reste sélectionné. Les symboles restent visibles hors ligne. Le champ du symbole se vide après une recherche réussie."
+        "Faites glisser le séparateur pour régler la largeur de la barre latérale. Cliquez sur le titre Mes entreprises pour déplier ou replier la liste."
       ],
       [
         "Dossier et sélection",
@@ -108,7 +108,7 @@
       "Analyse · apparence claire",
       "Dossier de recherche · apparence sombre"
     ],
-    "note": "Les exemples utilisent des sociétés et des chiffres fictifs.",
+    "note": "Les exemples utilisent des sociétés et des chiffres fictifs. · v1.1.1 (35)",
     "transfer": {
       "title": "Travailler sur deux Mac",
       "sections": [
@@ -118,7 +118,7 @@
         ],
         [
           "Vérifier une valorisation",
-          "Les sources indiquent la devise et la date du taux de référence. Le coût des fonds propres s’applique aux banques et aux assureurs. Pour les autres entreprises, le WACC combine la dette et les fonds propres en alignant les flux sur la date du bilan. Consultez les hypothèses de remplacement. Pour l’USD, l’application lit le rendement à dix ans dans le tableau annuel du Trésor américain et consulte FRED au besoin. Le tableau des dividendes réutilise la série quotidienne si elle couvre tous les exercices requis. Sinon, l’application demande cette période séparément. Sources et hypothèses montre l’effet du plafond sectoriel. Pour BRK-A, une croissance du chiffre d’affaires de 20,58 % donne 6 % (strict) et 8 % (modéré). Pour KBC.BR, 8,04 % donne respectivement 5 % et 6 %. Le DCF démarre au taux strict. Si vous saisissez votre propre taux, la note indique celui retenu pour la projection."
+          "Le DCF ne calibre pas les hypothèses sur le cours. Les données de marché servent aux poids du WACC et, en cas de catégories multiples, au contrôle du nombre d’actions par capitalisation/cours. Le verdict compare ensuite prix et valeur. Le taux saisi manuellement est prioritaire. Pour obtenir une valeur terminale finie, il doit être positif et supérieur à la croissance perpétuelle h."
         ],
         [
           "Transférer un dossier",
@@ -141,7 +141,7 @@
       ],
       [
         "Ein Unternehmen aktualisieren",
-        "Aktualisieren Sie in der Analyse die Daten des geöffneten Unternehmens. Klicken Sie in der Seitenleiste auf Meine Unternehmen, um die Liste ein- oder auszuklappen. Das aktuelle Dossier bleibt ausgewählt. Börsenkürzel sind auch offline sichtbar. Nach erfolgreicher Abfrage wird das Eingabefeld geleert."
+        "Ziehen Sie die Trennlinie, um die Seitenleiste zu verbreitern oder zu verschmälern. Klicken Sie auf Meine Unternehmen, um die Liste ein- oder auszuklappen."
       ],
       [
         "Dossier und Auswahl",
@@ -152,7 +152,7 @@
       "Analyse · helle Darstellung",
       "Forschungsdossier · dunkle Darstellung"
     ],
-    "note": "Die Beispiele zeigen fiktive Unternehmen und Zahlen.",
+    "note": "Die Beispiele zeigen fiktive Unternehmen und Zahlen. · v1.1.1 (35)",
     "transfer": {
       "title": "Auf zwei Macs arbeiten",
       "sections": [
@@ -162,7 +162,7 @@
         ],
         [
           "Bewertung prüfen",
-          "Unter Quellen und Annahmen stehen Währung und Datum des Referenzzinses. Für Banken und Versicherer gelten Eigenkapitalkosten. Bei anderen Unternehmen gewichtet der WACC Eigen- und Fremdkapital. Die Zahlungsströme passen zum Bilanzstichtag. Ersatzannahmen sind ausgewiesen. Für USD liest die App die zehnjährige Rendite aus der aktuellen Jahrestabelle des US-Finanzministeriums und fragt bei Bedarf FRED ab. Decken vorhandene Tagesdaten alle benötigten Geschäftsjahre ab, nutzt die Dividendentabelle diese Daten. Andernfalls fragt die App den Zeitraum gesondert ab. Unter Quellen und Annahmen sehen Sie, wie die Sektorgrenze das Wachstum begrenzt. Bei BRK-A ergeben 20,58% Umsatzwachstum 6% (streng) und 8% (moderat), bei KBC.BR ergeben 8,04% entsprechend 5% und 6%. Die DCF-Rechnung beginnt mit dem strengen Wert. Bei einer eigenen Eingabe zeigt der Hinweis die verwendete Wachstumsrate."
+          "Der DCF passt Annahmen nicht an den Börsenkurs an. Marktdaten liefern die WACC-Gewichte und bei mehreren Aktienklassen die Gegenprobe über Marktkapitalisierung/Kurs. Erst am Ende vergleicht die Einstufung Kurs und Wert. Ein persönlich eingegebener Zinssatz hat Vorrang. Für einen endlichen Endwert muss er positiv und höher als das ewige Wachstum h sein."
         ],
         [
           "Dossier übertragen",
@@ -185,7 +185,7 @@
       ],
       [
         "Actualizar una empresa",
-        "En Análisis puede actualizar la empresa abierta. Pulse Mis empresas en la barra lateral para contraer o desplegar la lista. El expediente abierto sigue seleccionado. Los símbolos se ven sin conexión. El campo se vacía tras una consulta correcta."
+        "Arrastra el separador para ajustar el ancho de la barra lateral. Pulsa el título Mis empresas para desplegar o cerrar la lista."
       ],
       [
         "Expediente y selección",
@@ -196,7 +196,7 @@
       "Análisis · aspecto claro",
       "Expediente · aspecto oscuro"
     ],
-    "note": "Los ejemplos muestran empresas y cifras ficticias.",
+    "note": "Los ejemplos muestran empresas y cifras ficticias. · v1.1.1 (35)",
     "transfer": {
       "title": "Investigar en dos Mac",
       "sections": [
@@ -206,7 +206,7 @@
         ],
         [
           "Revisar la valoración",
-          "Las fuentes muestran la moneda y la fecha del tipo de referencia. Bancos y aseguradoras usan el coste de los fondos propios. Para otras empresas el WACC pondera deuda y fondos propios y alinea los flujos con el cierre del balance. Revise los supuestos de sustitución. Para USD, la aplicación lee el rendimiento a diez años en la tabla anual del Tesoro estadounidense y consulta FRED cuando hace falta. La tabla de dividendos reutiliza la serie diaria si cubre todos los ejercicios necesarios. En caso contrario, se solicita ese periodo por separado. Fuentes y supuestos muestra cómo actúa el límite sectorial. En BRK-A, un crecimiento de los ingresos del 20,58 % da un 6 % (estricto) y un 8 % (moderado). En KBC.BR, un 8,04 % da un 5 % y un 6 %, respectivamente. El DCF parte de la tasa estricta. Si introduce una tasa propia, la nota indica el crecimiento aplicado."
+          "El DCF no ajusta supuestos para reproducir la cotización. Los datos de mercado aportan los pesos del WACC y, para varias clases de acciones, el contraste capitalización/precio. La etiqueta compara precio y valor al final. La tasa introducida por el usuario tiene prioridad. Para obtener un valor terminal finito debe ser positiva y superar el crecimiento perpetuo h."
         ],
         [
           "Transferir el expediente",
@@ -229,7 +229,7 @@
       ],
       [
         "Aggiorna una società",
-        "In Analisi aggiorna l’azienda aperta. Nella barra laterale fai clic su Le mie aziende per chiudere o espandere l’elenco. Il dossier aperto resta selezionato. I simboli sono visibili anche offline. Il campo del ticker si svuota al termine di una ricerca riuscita."
+        "Trascina il divisore per regolare la larghezza della barra laterale. Fai clic sul titolo Le mie aziende per espandere o comprimere l’elenco."
       ],
       [
         "Dossier e selezione",
@@ -240,7 +240,7 @@
       "Analisi · aspetto chiaro",
       "Dossier di ricerca · aspetto scuro"
     ],
-    "note": "Gli esempi mostrano aziende e dati fittizi.",
+    "note": "Gli esempi mostrano aziende e dati fittizi. · v1.1.1 (35)",
     "transfer": {
       "title": "La ricerca su due Mac",
       "sections": [
@@ -250,7 +250,7 @@
         ],
         [
           "Verificare la valutazione",
-          "Le fonti riportano valuta e data del tasso di riferimento. Banche e assicurazioni usano il costo del capitale proprio. Per le altre aziende il WACC pondera capitale proprio e debito e allinea i flussi alla data del bilancio. Controlla le eventuali stime sostitutive. Per USD l’app legge il rendimento decennale dalla tabella annuale del Tesoro statunitense e consulta FRED se necessario. La tabella dei dividendi riutilizza la serie giornaliera se copre tutti gli esercizi richiesti. Altrimenti, l’app richiede il periodo separatamente. Fonti e ipotesi mostra l’effetto del limite settoriale. Per BRK-A la crescita dei ricavi del 20,58% dà il 6% (rigoroso) e l’8% (moderato). Per KBC.BR l’8,04% dà rispettivamente il 5% e il 6%. Il DCF parte dal tasso rigoroso. Se inserisci un tasso personale, la nota indica la crescita usata nella proiezione."
+          "Il DCF non calibra le ipotesi per replicare il prezzo. I dati di mercato forniscono i pesi del WACC e, per più classi azionarie, il controllo capitalizzazione/prezzo. L’indicatore confronta prezzo e valore alla fine. Il tasso inserito dall’utente ha precedenza. Per un valore terminale finito deve essere positivo e superiore alla crescita perpetua h."
         ],
         [
           "Trasferire il dossier",
@@ -273,7 +273,7 @@
       ],
       [
         "Atualizar uma empresa",
-        "Em Análise pode atualizar a empresa aberta. Na barra lateral, clique em As minhas empresas para recolher ou expandir a lista. O dossiê aberto continua selecionado. Os símbolos ficam visíveis sem ligação. O campo do símbolo fica vazio após uma consulta bem-sucedida."
+        "Arraste o separador para ajustar a largura da barra lateral. Clique no título As minhas empresas para abrir ou fechar a lista."
       ],
       [
         "Dossiê e seleção",
@@ -284,7 +284,7 @@
       "Análise · aspeto claro",
       "Dossiê de investigação · aspeto escuro"
     ],
-    "note": "Os exemplos apresentam empresas e valores fictícios.",
+    "note": "Os exemplos apresentam empresas e valores fictícios. · v1.1.1 (35)",
     "transfer": {
       "title": "Investigar em dois Mac",
       "sections": [
@@ -294,7 +294,7 @@
         ],
         [
           "Rever a avaliação",
-          "As fontes mostram a moeda e a data da taxa de referência. Os bancos e as seguradoras usam o custo dos capitais próprios. Nas outras empresas o WACC pondera a dívida e os capitais próprios e alinha os fluxos com a data do balanço. Confira os pressupostos de substituição. Para USD, a aplicação lê a taxa a dez anos na tabela anual do Tesouro dos EUA e consulta a FRED se necessário. A tabela de dividendos reutiliza a série diária quando esta cobre todos os exercícios necessários. Caso contrário, a aplicação pede esse período em separado. Fontes e pressupostos mostra o efeito do limite setorial. Na BRK-A, o crescimento das receitas de 20,58% dá 6% (estrito) e 8% (moderado). Na KBC.BR, 8,04% dá 5% e 6%, respetivamente. O DCF começa pela taxa estrita. Se introduzir uma taxa própria, a nota indica o crescimento aplicado na projeção."
+          "O DCF não ajusta pressupostos para reproduzir a cotação. Os dados de mercado fornecem os pesos do WACC e, para várias classes de ações, o controlo capitalização/preço. A classificação compara preço e valor no final. A taxa introduzida pelo utilizador tem prioridade. Para um valor terminal finito deve ser positiva e superior ao crescimento perpétuo h."
         ],
         [
           "Transferir o dossiê",

@@ -37,11 +37,11 @@
           ],
           [
             "Welke discontovoet?",
-            "Banken, verzekeraars en financiële holdings gebruiken direct Re in de kasstroomvaluta of de persoonlijke eigenvermogensvoet. Credit Services en overige financiële diensten gebruiken een positieve WACC van hoogstens 100%, ten minste de hoogste van 6% en de geldige tienjaarsrente. Bij onbruikbare WACC of een gewoon niet-financieel bedrijf is dat minimum de beginwaarde. Wisselkoersen kunnen de kapitaalgewichten uitlijnen. Ze converteren geen rentevoet."
+            "Buffett / Munger · Standaard kiest het model strikte groei, eindejaarsdiscontering en 0% aandeleninkoop. Voor een ondernemingswaardering is de rente de hoogste van 6% en de tienjaarsstaatsrente in de kasstroomvaluta. Banken, verzekeraars en financiële holdings gebruiken hun kostenvoet van het eigen vermogen (Re). CFA / Academic · Voor een ondernemingswaardering geldt WACC, met Re als terugval. De directe aandelenroute gebruikt Re. Er geldt geen 6%-vloer. Kasstromen vallen standaard halverwege het jaar, de eindwaarde aan het einde van jaar tien."
           ],
           [
             "Nettoschuld, koers en aandelen",
-            "Nettoschuld = schuld − cash op dezelfde volledige balans. Negatieve nettoschuld verhoogt de eigenvermogenswaarde. Na de aandelentoets uit het hoofdstuk over waarderingsaannames zijn gewone uitstaande aandelen of uitgegeven aandelen min ingekochte eigen aandelen mogelijke bronnen. Een vreemde beurskoers vergt een passende, maximaal zeven dagen oude positieve wisselkoers en een gecontroleerde aandeel- of ADR-verhouding. De DCF blijft in verslagvaluta."
+            "Voor ondernemingswaarde trekt de app nettoschuld en positieve minderheidsbelangen af. Nettoschuld = brutoschuld min kas en gerapporteerde kortlopende beleggingen op dezelfde balansdatum. Negatieve nettoschuld voegt waarde toe. WACC weegt altijd brutoschuld."
           ]
         ]
       },
@@ -54,11 +54,11 @@
           ],
           [
             "Tien jaar DCF",
-            "De positieve startwinst wordt in miljoenen ingevoerd. Voor jaar t is de kasstroom startwinst × (1+g)^t. Deel iedere kasstroom door (1+r)^t. De restwaarde in jaar tien is de kasstroom van dat jaar × (1+h)/(r−h). Deel deze door (1+r)^10 en tel de tien contante kasstromen erbij op. Bij directe eigenvermogenswaardering deel je de som door het aantal aandelen. In de andere modellen trek je eerst één keer de nettoschuld af. Ontbrekende nettoschuld of aandelen vragen geldige invoer."
+            "De gekozen groei g geldt vijf jaar. Is g hoger dan h, dan wordt de groei voor jaar 6–10 de hoogste van h en 70% van g. Anders blijft g gelden. Bij 10% en h = 2% wordt dat 10%, gevolgd door vijf jaar 7%. Constante groei over tien jaar is een eigen keuze. Na jaar tien groeit de laatste kasstroom met h (standaard 2%). Deel die kasstroom van jaar elf door r − h voor de eindwaarde op jaar tien en reken die terug naar vandaag."
           ],
           [
             "Grenzen en Gordon",
-            "De app vereist 0 < r ≤ 100%, −100% < h ≤ 10% en r > h. De eeuwigdurende groei h start op 2%. Handmatige DCF-groei g ligt boven −100% en maximaal op 200%. Automatische groei volgt de sectorgrenzen en heeft een vloer van −20%. Beide methoden vereisen een positief geheel aantal aandelen. Gordon gebruikt het positieve jaardividend per aandeel in verslagvaluta: D0 × (1+h)/(r−h). De uitkomst is direct de waarde per aandeel."
+            "De app vereist r > 0, −100% < h ≤ 10% en r > h. De eeuwigdurende groei h start op 2%. Handmatige DCF-groei g ligt boven −100% en maximaal op 200%. Automatische groei volgt de sectorgrenzen en heeft een vloer van −20%. Beide methoden vereisen een positief geheel aantal aandelen. Gordon gebruikt het positieve jaardividend per aandeel in verslagvaluta: D0 × (1+h)/(r−h). De uitkomst is direct de waarde per aandeel."
           ],
           [
             "Vergelijken met de koers",
@@ -82,8 +82,8 @@
             "Wijzig startwinst, groei, eindgroei of andere beschikbare aannames om je visie te testen. Bij openen van een oudere versie worden herkende automatische waarden volgens de nieuwe methode berekend. Afwijkende persoonlijke invoer en apart gewijzigde scenario’s blijven bewaard. Herstel beginwaarden rekent opnieuw met het huidige dossier. Voor nieuwe brongegevens gebruik je de actualiseerknop."
           ],
           [
-            "De 39 criteria lezen",
-            "Onder 08 zie je de beoordeling achter de kwaliteitsscore. Score = gewogen behaalde punten / gewogen beschikbaar maximum × 100. Ontbrekende criteria vallen uit de noemer. Een persoonlijk gewicht schaalt punten en maximum. Met een toegestane persoonlijke correctie krijgt dat criterium zijn volle gewicht. De oorspronkelijke beoordeling blijft zichtbaar. Deze score toetst de onderzoekscriteria. De waarde per aandeel volgt uit de waarderingsaannames van de vorige pagina’s."
+            "De 44 criteria lezen",
+            "Lees de kwaliteitsscore samen met de dekking. De 44 criteria hebben eigen gewichten. De score is 100 × behaalde gewogen punten / beschikbare gewogen punten. Een ontbrekend cijfer telt niet als nul. Een ouder bewaard rapport houdt zijn score op 39 criteria tot u de bedrijfsgegevens actualiseert. De gegevensindeling yahoo39-v1 blijft leesbaar."
           ]
         ]
       }
@@ -127,11 +127,11 @@
           ],
           [
             "Discount selection",
-            "Banks, insurers and financial holdings use cash-flow-currency Re directly or the personal equity rate. Credit Services and other financial services start with WACC when positive and at most 100%, subject to a minimum of the higher of 6% and the eligible ten-year yield. Without a usable WACC, or for ordinary nonfinancial firms, this minimum is the default. FX can align capital weights but cannot convert an interest rate."
+            "Buffett / Munger · The default uses strict growth, year-end discounting and 0% buybacks. The enterprise rate is the higher of 6% and the ten-year government yield in the cash-flow currency. Banks, insurers and financial holdings use their cost of equity (Re). CFA / Academic · Enterprise valuations use WACC, falling back to Re. Direct-equity valuations use Re. No 6% floor applies. Annual flows are discounted at mid-year by default. Terminal value is discounted from the end of year ten."
           ],
           [
             "Debt, price and shares",
-            "Net debt is gross debt less cash from the same complete balance sheet. Negative net debt adds cash to equity. The share-class test on the earlier valuation page precedes the fallback to ordinary outstanding shares or issued shares less reported treasury shares. For a foreign quotation, a recent positive matched FX rate and verified share/ADR ratio are required for price comparisons. DCF amounts remain in statement currency."
+            "Enterprise value is reduced by net debt and positive minority interests. Net debt = gross debt less cash and reported short-term investments at the same balance date. A net cash position adds value. WACC always weights gross debt."
           ]
         ]
       },
@@ -144,11 +144,11 @@
           ],
           [
             "Ten-year DCF",
-            "Starting Owner Earnings are entered in millions and must be positive. For year t, flow = starting amount × (1+g)^t. Discount each flow by (1+r)^t. Terminal value at year ten = flow in year ten × (1+h)/(r−h). Discount it by (1+r)^10 and add the ten discounted flows. For a direct equity model, divide that sum by the shares; elsewhere subtract net debt once, then divide. A missing net debt or share count requires a valid input."
+            "The selected growth rate g lasts five years. If g exceeds h, years 6–10 use the higher of h and 70% of g. Otherwise g continues. With g = 10% and h = 2%, this means five years at 10% followed by five at 7%. Constant ten-year growth is optional. After year ten, the last flow grows by h (default 2%). Divide that year-eleven flow by r − h to obtain terminal value at year ten, then discount it to the present."
           ],
           [
             "Limits and Gordon",
-            "Model rates must satisfy 0 < r ≤ 100%, −100% < h ≤ 10%, and r > h. Default h is 2%. For DCF, manual growth g must be above −100% and at most 200%; automatic rates use sector caps and a −20% floor. Both methods require a positive whole share count. Gordon uses a positive annual dividend per share in statement currency: D0 × (1+h)/(r−h). This gives equity per share directly."
+            "Model rates must satisfy r > 0, −100% < h ≤ 10%, and r > h. Default h is 2%. For DCF, manual growth g must be above −100% and at most 200%; automatic rates use sector caps and a −20% floor. Both methods require a positive whole share count. Gordon uses a positive annual dividend per share in statement currency: D0 × (1+h)/(r−h). This gives equity per share directly."
           ],
           [
             "Price comparison",
@@ -172,8 +172,8 @@
             "Edit starting earnings, growth, terminal rate or other available inputs to test your view. On reopening an earlier model, recognised automatic defaults are recalculated using the new method. Distinct personal inputs and individually edited scenarios are retained. Restore defaults recalculates the settings for the current snapshot; it does not refresh Yahoo. Refresh separately to obtain new source figures."
           ],
           [
-            "Reading the 39 rules",
-            "Section 08 shows the checklist behind the quality score. Score = earned weighted points / available weighted maximum × 100. Unavailable rules do not enter the denominator. A personal weight scales both points and maximum; an eligible personal override awards the selected criterion its full weight. Original evidence remains visible. This percentage expresses performance against screening rules; value per share comes from the valuation inputs on the preceding pages."
+            "Reading the 44 rules",
+            "Read the quality score alongside coverage. Each of the 44 criteria has a weight. Score = 100 × weighted points earned / weighted points available. An unavailable figure contributes no points to either side. An older saved report retains its original 39-criterion score until the financial data are refreshed. The yahoo39-v1 data format remains readable."
           ]
         ]
       }
@@ -217,11 +217,11 @@
           ],
           [
             "Choix du taux",
-            "Banques, assureurs et holdings financières emploient directement Re dans la devise des flux ou le taux personnel des fonds propres. Credit Services et autres services financiers partent du WACC s’il est positif et au plus égal à 100 %, avec pour plancher le plus élevé de 6 % et du taux à dix ans admissible. Sans WACC utilisable, ou pour une entreprise non financière ordinaire, ce plancher est la valeur initiale. Le change peut aligner les pondérations du capital, pas convertir un taux d’intérêt."
+            "Buffett / Munger · Par défaut, la croissance est stricte, les flux sont actualisés en fin d’année et les rachats sont nuls. Pour la valeur d’entreprise, le taux est le plus élevé de 6 % et du rendement souverain à dix ans dans la devise des flux. Banques, assureurs et holdings financiers utilisent le coût des fonds propres (Re). CFA / Academic · La valeur d’entreprise utilise le coût moyen pondéré du capital (WACC), ou Re à défaut. La méthode directe utilise Re, sans plancher de 6 %. Les flux annuels sont actualisés à mi-année par défaut. La valeur terminale reste actualisée depuis la fin de la dixième année."
           ],
           [
             "Dette, cours et actions",
-            "Dette nette = dette brute − trésorerie figurant dans le même bilan complet. Une dette nette négative augmente la valeur des fonds propres. Le test des catégories d’actions décrit plus haut précède le recours aux actions ordinaires en circulation ou aux actions émises moins les actions propres déclarées. Une cotation en devise étrangère exige, pour comparer le cours, un taux de change positif, récent et pertinent ainsi qu’un rapport actions/ADR vérifié. Le DCF reste dans la devise des comptes."
+            "La valeur d’entreprise est diminuée de la dette nette et des intérêts minoritaires positifs. La dette nette retranche de la dette brute la trésorerie et les placements à court terme déclarés à la même clôture. Un excédent de trésorerie ajoute de la valeur. Le WACC pondère la dette brute."
           ]
         ]
       },
@@ -234,11 +234,11 @@
           ],
           [
             "DCF à dix ans",
-            "Les Owner Earnings initiaux sont positifs et saisis en millions. Pour l’année t, flux = montant initial × (1+g)^t. Diviser chaque flux par (1+r)^t. Valeur terminale à dix ans = flux de la dixième année × (1+h)/(r−h). La diviser par (1+r)^10 et ajouter les dix flux actualisés. Dans un modèle direct des fonds propres, diviser cette somme par le nombre d’actions. Ailleurs, déduire d’abord la dette nette une fois. Toute donnée requise manquante sur la dette nette ou les actions exige une saisie valide."
+            "La croissance g s’applique cinq ans. Si g dépasse h, les années 6–10 retiennent le plus élevé de h et de 70 % de g. Sinon g reste inchangé. Avec g = 10 % et h = 2 %, cinq années à 10 % précèdent cinq à 7 %. Une croissance constante sur dix ans est possible. Après dix ans, le dernier flux augmente de h (2 % par défaut). Divisez ce flux de l’année onze par r − h pour obtenir la valeur terminale à dix ans, puis actualisez-la."
           ],
           [
             "Limites et Gordon",
-            "Il faut 0 < r ≤ 100 %, −100 % < h ≤ 10 % et r > h. Par défaut, h vaut 2 %. Pour le DCF, la croissance personnelle g est supérieure à −100 % et au plus égale à 200 %. La croissance automatique suit les plafonds sectoriels et un plancher de −20 %. Les deux méthodes exigent un nombre entier positif d’actions. Gordon utilise un dividende annuel positif par action dans la devise des comptes : D0 × (1+h)/(r−h). Le résultat donne directement la valeur par action."
+            "Il faut r > 0, −100 % < h ≤ 10 % et r > h. Par défaut, h vaut 2 %. Pour le DCF, la croissance personnelle g est supérieure à −100 % et au plus égale à 200 %. La croissance automatique suit les plafonds sectoriels et un plancher de −20 %. Les deux méthodes exigent un nombre entier positif d’actions. Gordon utilise un dividende annuel positif par action dans la devise des comptes : D0 × (1+h)/(r−h). Le résultat donne directement la valeur par action."
           ],
           [
             "Comparaison avec le cours",
@@ -262,8 +262,8 @@
             "Modifiez bénéfices initiaux, croissance, taux perpétuel ou autres données disponibles pour tester votre hypothèse. À l’ouverture d’un ancien modèle, les valeurs automatiques reconnues sont recalculées selon la nouvelle méthode. Les saisies personnelles distinctes et les scénarios modifiés individuellement sont conservés. Rétablir les valeurs par défaut recalcule les réglages sur les données enregistrées. Actualisez séparément pour obtenir de nouvelles données Yahoo."
           ],
           [
-            "Lire les 39 règles",
-            "La rubrique 08 détaille le score de qualité. Score = points pondérés obtenus / maximum pondéré disponible × 100. Les règles indisponibles sortent du dénominateur. Un poids personnel ajuste à la fois les points et leur maximum. Une correction personnelle autorisée attribue au critère son poids intégral. Les observations initiales restent visibles. Ce pourcentage mesure les critères de sélection. La valeur par action découle des hypothèses des pages précédentes."
+            "Lire les 44 règles",
+            "Lisez le score de qualité avec sa couverture. Les 44 critères ont chacun un poids. Score = 100 × points pondérés obtenus / points pondérés disponibles. Une donnée absente est exclue du calcul. Un ancien rapport conserve son score à 39 critères jusqu’à l’actualisation des données financières. Le format yahoo39-v1 reste lisible."
           ]
         ]
       }
@@ -307,11 +307,11 @@
           ],
           [
             "Wahl des Diskontsatzes",
-            "Banken, Versicherer und Finanzholdings verwenden direkt Re in der Cashflow-Währung oder den persönlichen Eigenkapitalkostensatz. Credit Services und andere Finanzdienstleister starten mit einem positiven WACC von höchstens 100 %. Als Untergrenze gilt der höhere Wert aus 6 % und der zulässigen Zehnjahresrendite. Ohne nutzbaren WACC und bei gewöhnlichen nichtfinanziellen Unternehmen bildet diese Untergrenze den Standard. Wechselkurse können Kapitalgewichte angleichen, aber keinen Zinssatz umrechnen."
+            "Buffett / Munger · Standard sind striktes Wachstum, Abzinsung zum Jahresende und 0 % Rückkäufe. Für den Unternehmenswert gilt der höhere Wert aus 6 % und der zehnjährigen Staatsanleiherendite in Zahlungsstromwährung. Banken, Versicherer und Finanzholdings verwenden ihre Eigenkapitalkosten (Re). CFA / Academic · Der Unternehmenswert verwendet die gewichteten Kapitalkosten (WACC), ersatzweise Re. Die direkte Eigenkapitalmethode verwendet Re ohne 6%-Untergrenze. Jahresflüsse werden standardmäßig zur Jahresmitte abgezinst, der Endwert weiterhin ab Ende des zehnten Jahres."
           ],
           [
             "Schulden, Kurs und Aktien",
-            "Nettoschulden entsprechen Bruttoschulden abzüglich liquider Mittel aus derselben vollständigen Bilanz. Negative Nettoschulden erhöhen den Eigenkapitalwert. Nach der beschriebenen Aktienklassenprüfung dienen ausstehende Stammaktien oder ausgegebene Aktien abzüglich gemeldeter eigener Aktien als Ersatzquelle. Für Kursvergleiche bei Fremdwährungsnotierung sind ein passender aktueller positiver Wechselkurs und ein bestätigtes Aktien-/ADR-Verhältnis nötig. Die DCF-Beträge bleiben in Berichtswährung."
+            "Vom Unternehmenswert werden Nettoschulden und positive Minderheitsanteile abgezogen. Nettoschulden sind Bruttoschulden abzüglich Barmitteln und ausgewiesener kurzfristiger Anlagen desselben Stichtags. Nettoliquidität erhöht den Wert. Der WACC gewichtet Bruttoschulden."
           ]
         ]
       },
@@ -324,11 +324,11 @@
           ],
           [
             "Zehnjähriger DCF",
-            "Die positiven anfänglichen Owner Earnings werden in Millionen eingegeben. Im Jahr t gilt Cashflow = Anfangswert × (1+g)^t. Jeden Cashflow durch (1+r)^t teilen. Der Endwert im zehnten Jahr beträgt Cashflow des zehnten Jahres × (1+h)/(r−h). Diesen Wert durch (1+r)^10 teilen und die zehn abgezinsten Cashflows addieren. Beim direkten Eigenkapitalmodell die Summe durch die Aktienzahl teilen, sonst vorher einmal die Nettoschulden abziehen. Fehlende Nettoschulden oder Aktienzahlen erfordern gültige Eingaben."
+            "Die gewählte Wachstumsrate g gilt fünf Jahre. Ist g größer als h, gilt in den Jahren 6–10 das Maximum aus h und 70 % von g. Sonst bleibt g bestehen. Bei 10 % und h = 2 % folgen auf fünf Jahre mit 10 % fünf Jahre mit 7 %. Zehn Jahre konstantes Wachstum sind wählbar. Nach zehn Jahren steigt der letzte Zahlungsstrom um h (Standard 2 %). Der Zahlungsstrom des elften Jahres geteilt durch r − h ergibt den Endwert im zehnten Jahr. Dieser wird auf heute abgezinst."
           ],
           [
             "Grenzwerte und Gordon",
-            "Es gilt 0 < r ≤ 100 %, −100 % < h ≤ 10 % und r > h. Standard für h ist 2 %. Manuelles DCF-Wachstum g liegt über −100 % und höchstens bei 200 %. Automatisch gelten die Branchenobergrenzen und die Untergrenze −20 %. Beide Methoden erfordern eine positive ganzzahlige Aktienzahl. Gordon verwendet die positive Jahresdividende je Aktie in Berichtswährung: D0 × (1+h)/(r−h). Das ergibt direkt den Eigenkapitalwert je Aktie."
+            "Es gilt r > 0, −100 % < h ≤ 10 % und r > h. Standard für h ist 2 %. Manuelles DCF-Wachstum g liegt über −100 % und höchstens bei 200 %. Automatisch gelten die Branchenobergrenzen und die Untergrenze −20 %. Beide Methoden erfordern eine positive ganzzahlige Aktienzahl. Gordon verwendet die positive Jahresdividende je Aktie in Berichtswährung: D0 × (1+h)/(r−h). Das ergibt direkt den Eigenkapitalwert je Aktie."
           ],
           [
             "Kursvergleich",
@@ -352,8 +352,8 @@
             "Ändern Sie Ausgangsgewinn, Wachstum, ewiges Wachstum oder weitere verfügbare Eingaben. Beim Öffnen eines früheren Modells werden erkannte automatische Vorgaben neu berechnet. Abweichende persönliche Eingaben und einzeln bearbeitete Szenarien bleiben erhalten. Zurücksetzen berechnet die Vorgaben anhand des gespeicherten Datenstands. Neue Yahoo-Zahlen erhalten Sie über die Aktualisierung."
           ],
           [
-            "Die 39 Regeln lesen",
-            "Abschnitt 08 zeigt die Kriterien der Qualitätspunktzahl. Punktzahl = erreichte gewichtete Punkte / verfügbares gewichtetes Maximum × 100. Nicht bewertbare Regeln entfallen im Nenner. Eine persönliche Gewichtung skaliert Punkte und Maximum. Eine zulässige persönliche Korrektur vergibt dem Kriterium sein volles Gewicht. Der ursprüngliche Nachweis bleibt sichtbar. Der Prozentwert bewertet die Auswahlkriterien. Der Wert je Aktie folgt aus den zuvor beschriebenen Bewertungsannahmen."
+            "Die 44 Regeln lesen",
+            "Lesen Sie Qualitätsscore und Datenabdeckung gemeinsam. Jedes der 44 Kriterien hat ein Gewicht. Score = 100 × erzielte gewichtete Punkte / verfügbare gewichtete Punkte. Fehlende Daten entfallen auf beiden Seiten. Ein älterer Bericht behält seinen Score aus 39 Kriterien, bis die Finanzdaten aktualisiert werden. Das Format yahoo39-v1 bleibt lesbar."
           ]
         ]
       }
@@ -397,11 +397,11 @@
           ],
           [
             "Elección de la tasa",
-            "Bancos, aseguradoras y sociedades financieras de cartera usan Re directamente en la moneda de los flujos o la tasa personal de los fondos propios. Credit Services y otros servicios financieros parten de un WACC positivo de hasta el 100 %, con un mínimo igual al mayor entre el 6 % y el rendimiento admisible a diez años. Sin WACC válido, o para empresas no financieras ordinarias, ese mínimo es la tasa inicial. El cambio puede homogeneizar los pesos del capital, pero no convertir un tipo de interés."
+            "Buffett / Munger · Por defecto se aplican crecimiento estricto, descuento a fin de año y 0 % de recompra. Para el valor de empresa rige el mayor entre el 6 % y el rendimiento soberano a diez años en la divisa del flujo. Bancos, aseguradoras y sociedades financieras de cartera utilizan su coste de los fondos propios (Re). CFA / Academic · El valor de empresa usa el coste medio ponderado del capital (WACC), con Re como alternativa. La vía directa usa Re, sin suelo del 6 %. Los flujos anuales se descuentan a mitad de año por defecto. El valor terminal se descuenta desde el final del décimo año."
           ],
           [
             "Deuda, cotización y acciones",
-            "La deuda neta es la deuda bruta menos el efectivo del mismo balance completo. Una deuda neta negativa aumenta el valor de los fondos propios. Tras la prueba de clases de acciones se recurre a las acciones ordinarias en circulación o a las emitidas menos la autocartera declarada. Una cotización extranjera requiere para la comparación un cambio reciente, positivo y correspondiente y una relación acción/ADR verificada. El DCF se expresa en la moneda de las cuentas."
+            "Al valor de empresa se le restan la deuda neta y los intereses minoritarios positivos. La deuda neta resta de la deuda bruta el efectivo e inversiones a corto plazo declarados en la misma fecha. La caja neta suma valor. El WACC pondera la deuda bruta."
           ]
         ]
       },
@@ -414,11 +414,11 @@
           ],
           [
             "DCF a diez años",
-            "Los Owner Earnings iniciales se introducen en millones y deben ser positivos. Para el año t, flujo = importe inicial × (1+g)^t. Se divide cada flujo por (1+r)^t. El valor terminal en el décimo año es el flujo del décimo año × (1+h)/(r−h). Se divide por (1+r)^10 y se suman los diez flujos descontados. En los modelos directos de fondos propios se divide esa suma por las acciones. En los demás se deduce primero la deuda neta una vez. Si faltan la deuda neta exigida o las acciones, hace falta un dato válido."
+            "El crecimiento g se aplica durante cinco años. Si g supera h, los años 6–10 usan el mayor entre h y el 70 % de g. En caso contrario se mantiene g. Con un 10 % y h = 2 %, siguen cinco años al 7 %. El crecimiento constante durante diez años es opcional. Tras el décimo año, el último flujo aumenta en h (2 % por defecto). Divide el flujo del año once entre r − h para obtener el valor terminal al final del año diez y descuéntalo al presente."
           ],
           [
             "Límites y Gordon",
-            "Se exige 0 < r ≤ 100 %, −100 % < h ≤ 10 % y r > h. El valor inicial de h es 2 %. En el DCF, el crecimiento manual g debe ser superior a −100 % y no superar el 200 %. Las tasas automáticas respetan los máximos sectoriales y el suelo de −20 %. Ambos métodos requieren un número entero positivo de acciones. Gordon usa un dividendo anual positivo por acción en la moneda de las cuentas: D0 × (1+h)/(r−h). El resultado es directamente el valor por acción."
+            "Se exige r > 0, −100 % < h ≤ 10 % y r > h. El valor inicial de h es 2 %. En el DCF, el crecimiento manual g debe ser superior a −100 % y no superar el 200 %. Las tasas automáticas respetan los máximos sectoriales y el suelo de −20 %. Ambos métodos requieren un número entero positivo de acciones. Gordon usa un dividendo anual positivo por acción en la moneda de las cuentas: D0 × (1+h)/(r−h). El resultado es directamente el valor por acción."
           ],
           [
             "Comparación con el precio",
@@ -442,8 +442,8 @@
             "Modifique los beneficios iniciales, el crecimiento, la tasa perpetua u otras entradas disponibles para probar sus supuestos. Al abrir un modelo anterior se recalculan con el nuevo método los valores automáticos reconocidos. Se conservan las entradas personales distintas y los escenarios modificados por separado. Restablecer los valores iniciales recalcula los supuestos con los datos guardados. Actualice aparte para obtener cifras nuevas de Yahoo."
           ],
           [
-            "Cómo leer las 39 reglas",
-            "La sección 08 muestra los criterios de calidad. Puntuación = puntos ponderados obtenidos / máximo ponderado disponible × 100. Las reglas no evaluables se excluyen del denominador. Un peso personal modifica los puntos y su máximo. Una corrección personal admisible asigna al criterio todo su peso. La evidencia original permanece visible. El porcentaje evalúa las reglas de selección. El valor por acción procede de los supuestos de valoración de las páginas anteriores."
+            "Cómo leer las 44 reglas",
+            "Lee la puntuación de calidad junto con la cobertura. Cada uno de los 44 criterios tiene su peso. Puntuación = 100 × puntos ponderados obtenidos / puntos ponderados disponibles. Un dato ausente se excluye de ambos términos. Los informes antiguos conservan su puntuación original de 39 criterios hasta que se actualizan los datos financieros. El formato yahoo39-v1 sigue siendo legible."
           ]
         ]
       }
@@ -487,11 +487,11 @@
           ],
           [
             "Scelta del tasso",
-            "Banche, assicuratori e holding finanziarie usano direttamente Re nella valuta dei flussi o il tasso personale del capitale proprio. Credit Services e altri servizi finanziari partono dal WACC se positivo e non superiore al 100%, con un minimo pari al maggiore fra 6% e rendimento decennale idoneo. In assenza di un WACC valido, o per le normali imprese non finanziarie, tale minimo è il valore iniziale. Il cambio può allineare i pesi del capitale, ma non convertire un tasso d’interesse."
+            "Buffett / Munger · Per impostazione iniziale si usano crescita rigorosa, sconto a fine anno e riacquisti allo 0%. Per il valore d’impresa vale il maggiore tra il 6% e il rendimento sovrano decennale nella valuta dei flussi. Banche, assicurazioni e holding finanziarie usano il costo del capitale proprio (Re). CFA / Academic · Il valore d’impresa usa il costo medio ponderato del capitale (WACC), con Re come ripiego. La via diretta usa Re senza soglia minima del 6%. Per impostazione iniziale i flussi annui si scontano a metà anno, il valore terminale dalla fine del decimo anno."
           ],
           [
             "Debito, prezzo e azioni",
-            "Debito netto = debito lordo − disponibilità liquide dello stesso stato patrimoniale completo. Un debito netto negativo accresce il valore del capitale proprio. Dopo il test sulle classi di azioni descritto in precedenza, le alternative sono le azioni ordinarie in circolazione o le azioni emesse meno quelle proprie dichiarate. Per confrontare una quotazione estera servono un cambio pertinente, positivo e recente e un rapporto azione/ADR verificato. Il DCF resta nella valuta di bilancio."
+            "Dal valore d’impresa si sottraggono debito netto e interessenze di terzi positive. Dal debito lordo si deducono liquidità e investimenti a breve dichiarati alla stessa data di bilancio. Una posizione di cassa netta aggiunge valore. Il WACC pondera il debito lordo."
           ]
         ]
       },
@@ -504,11 +504,11 @@
           ],
           [
             "DCF decennale",
-            "Gli Owner Earnings iniziali si inseriscono in milioni e devono essere positivi. Nell’anno t il flusso è importo iniziale × (1+g)^t. Dividere ogni flusso per (1+r)^t. Il valore terminale al decimo anno è il flusso del decimo anno × (1+h)/(r−h). Dividerlo per (1+r)^10 e sommare i dieci flussi attualizzati. Nei modelli diretti del capitale proprio si divide tale somma per le azioni. Negli altri modelli si deduce prima, una sola volta, il debito netto. Debito netto richiesto o numero di azioni mancanti richiedono un dato valido."
+            "La crescita g vale per cinque anni. Se g supera h, negli anni 6–10 si usa il maggiore tra h e il 70% di g. Altrimenti g resta invariato. Con g = 10% e h = 2% ai primi cinque anni seguono cinque anni al 7%. È disponibile la crescita costante per dieci anni. Dopo dieci anni l’ultimo flusso cresce di h (2% iniziale). Dividi il flusso dell’undicesimo anno per r − h per ottenere il valore terminale a dieci anni e attualizzalo."
           ],
           [
             "Limiti e Gordon",
-            "Valgono 0 < r ≤ 100%, −100% < h ≤ 10% e r > h. Il valore iniziale di h è 2%. Per il DCF la crescita manuale g deve superare −100% e non può superare 200%. I tassi automatici rispettano i massimi settoriali e il minimo di −20%. Entrambi i metodi richiedono un numero intero positivo di azioni. Gordon usa un dividendo annuo positivo per azione nella valuta di bilancio: D0 × (1+h)/(r−h). Si ottiene direttamente il valore per azione."
+            "Valgono r > 0, −100% < h ≤ 10% e r > h. Il valore iniziale di h è 2%. Per il DCF la crescita manuale g deve superare −100% e non può superare 200%. I tassi automatici rispettano i massimi settoriali e il minimo di −20%. Entrambi i metodi richiedono un numero intero positivo di azioni. Gordon usa un dividendo annuo positivo per azione nella valuta di bilancio: D0 × (1+h)/(r−h). Si ottiene direttamente il valore per azione."
           ],
           [
             "Confronto con il prezzo",
@@ -532,8 +532,8 @@
             "Modifica gli utili iniziali, la crescita, il tasso perpetuo o gli altri dati disponibili per verificare la tua ipotesi. Alla riapertura di un modello precedente i valori automatici riconosciuti vengono ricalcolati con il nuovo metodo. Restano le voci personali distinte e gli scenari modificati singolarmente. Il ripristino ricalcola i valori sul dossier corrente. Per ottenere nuovi dati Yahoo usa l’aggiornamento separato."
           ],
           [
-            "Leggere le 39 regole",
-            "La sezione 08 mostra i criteri del punteggio di qualità. Punteggio = punti ponderati ottenuti / massimo ponderato disponibile × 100. Le regole non valutabili escono dal denominatore. Un peso personale modifica i punti e il massimo. Una correzione personale ammessa attribuisce al criterio tutto il suo peso. I riscontri originari restano visibili. La percentuale esprime il risultato dei criteri di selezione. Il valore per azione deriva dalle ipotesi illustrate nelle pagine precedenti."
+            "Leggere le 44 regole",
+            "Leggi il punteggio di qualità insieme alla copertura. Ciascuno dei 44 criteri ha un peso. Punteggio = 100 × punti ponderati ottenuti / punti ponderati disponibili. Un dato mancante è escluso da entrambi i termini. I rapporti precedenti conservano il punteggio originale a 39 criteri fino all’aggiornamento dei dati finanziari. Il formato yahoo39-v1 rimane leggibile."
           ]
         ]
       }
@@ -577,11 +577,11 @@
           ],
           [
             "Escolha da taxa de desconto",
-            "Bancos, seguradoras e holdings financeiras aplicam diretamente Re na moeda dos fluxos ou a taxa pessoal dos capitais próprios. Credit Services e os outros serviços financeiros partem do WACC quando é positivo e não excede 100%, com um mínimo igual ao maior entre 6% e a taxa a dez anos elegível. Sem WACC utilizável, ou para empresas operacionais não financeiras, esse mínimo é a taxa predefinida. O câmbio pode compatibilizar os pesos do capital, mas não converte uma taxa de juro."
+            "Buffett / Munger · Por predefinição aplicam-se crescimento estrito, desconto no fim do ano e recompras de 0%. Para o valor da empresa usa-se o maior entre 6% e a taxa soberana a dez anos na moeda dos fluxos. Bancos, seguradoras e holdings financeiras usam o custo do capital próprio (Re). CFA / Academic · O valor da empresa usa o custo médio ponderado do capital (WACC) ou, na sua falta, Re. A via direta usa Re, sem mínimo de 6%. Os fluxos anuais são descontados a meio do ano por predefinição. O valor terminal é descontado a partir do fim do décimo ano."
           ],
           [
             "Dívida, cotação e ações",
-            "A dívida líquida é a dívida bruta menos a caixa no mesmo balanço completo. Uma dívida líquida negativa acrescenta caixa ao valor dos capitais próprios. O teste das classes de ações na página de avaliação anterior precede o recurso às ações ordinárias em circulação ou às ações emitidas menos as ações próprias reportadas. Para comparar uma cotação estrangeira, requerem-se uma taxa de câmbio positiva e recente para o par de moedas e um rácio ação/ADR verificado. Os valores do DCF permanecem na moeda das demonstrações financeiras."
+            "Ao valor da empresa são deduzidos a dívida líquida e os interesses minoritários positivos. À dívida bruta deduzem-se caixa e aplicações de curto prazo declaradas à mesma data. Uma posição de caixa líquida acrescenta valor. O WACC pondera a dívida bruta."
           ]
         ]
       },
@@ -594,11 +594,11 @@
           ],
           [
             "DCF a dez anos",
-            "Os Owner Earnings iniciais são introduzidos em milhões e têm de ser positivos. No ano t, o fluxo é o montante inicial × (1+g)^t. Cada fluxo é descontado dividindo por (1+r)^t. O valor terminal no décimo ano é o fluxo do décimo ano × (1+h)/(r−h). Divide-se esse valor por (1+r)^10 e somam-se os dez fluxos descontados. No modelo direto dos capitais próprios, divide-se a soma pelo número de ações. Nos outros casos, deduz-se uma vez a dívida líquida antes da divisão. Dívida líquida ou número de ações em falta exigem um valor válido."
+            "O crescimento g aplica-se cinco anos. Se g exceder h, os anos 6–10 usam o maior entre h e 70% de g. Caso contrário mantém-se g. Com g = 10% e h = 2%, aos primeiros cinco anos seguem-se cinco a 7%. O crescimento constante por dez anos é opcional. Após dez anos, o último fluxo cresce a h (2% por predefinição). Divida o fluxo do ano onze por r − h para obter o valor terminal ao ano dez e desconte-o até ao presente."
           ],
           [
             "Limites e Gordon",
-            "As taxas devem satisfazer 0 < r ≤ 100%, −100% < h ≤ 10% e r > h. Por predefinição, h é 2%. No DCF, o crescimento manual g deve ser superior a −100% e, no máximo, 200%. As taxas automáticas respeitam limites setoriais e um mínimo de −20%. Ambos os métodos exigem um número inteiro positivo de ações. Gordon usa um dividendo anual positivo por ação na moeda das demonstrações financeiras: D0 × (1+h)/(r−h). Obtém-se diretamente o valor dos capitais próprios por ação."
+            "As taxas devem satisfazer r > 0, −100% < h ≤ 10% e r > h. Por predefinição, h é 2%. No DCF, o crescimento manual g deve ser superior a −100% e, no máximo, 200%. As taxas automáticas respeitam limites setoriais e um mínimo de −20%. Ambos os métodos exigem um número inteiro positivo de ações. Gordon usa um dividendo anual positivo por ação na moeda das demonstrações financeiras: D0 × (1+h)/(r−h). Obtém-se diretamente o valor dos capitais próprios por ação."
           ],
           [
             "Comparação com a cotação",
@@ -622,8 +622,8 @@
             "Para testar os seus pressupostos, altere os ganhos iniciais, o crescimento, a taxa de crescimento terminal ou outros campos disponíveis. Ao reabrir um modelo anterior, os valores automáticos predefinidos reconhecidos são recalculados pelo novo método. Os valores pessoais distintos e os cenários ajustados individualmente são conservados. Repor as predefinições recalcula os parâmetros com os dados guardados. Para obter novos dados da Yahoo, atualize-os em separado."
           ],
           [
-            "Ler os 39 critérios",
-            "A secção 08 apresenta os critérios da pontuação de qualidade. Pontuação = pontos ponderados obtidos / máximo ponderado disponível × 100. Critérios indisponíveis são excluídos do denominador. Um peso pessoal ajusta os pontos e o máximo. Uma substituição pessoal admissível atribui o peso total ao critério escolhido. Os dados originais continuam visíveis. A percentagem mede o desempenho face aos critérios de seleção. O valor por ação resulta dos dados de avaliação das páginas anteriores."
+            "Ler os 44 critérios",
+            "Leia a pontuação de qualidade com a cobertura. Cada um dos 44 critérios tem um peso. Pontuação = 100 × pontos ponderados obtidos / pontos ponderados disponíveis. Dados em falta ficam fora dos dois termos. Um relatório antigo conserva a pontuação original de 39 critérios até atualizar os dados financeiros. O formato yahoo39-v1 continua legível."
           ]
         ]
       }

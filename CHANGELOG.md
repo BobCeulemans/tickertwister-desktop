@@ -1,5 +1,17 @@
 # Changelog
 
+## v1.2.0 · Build 38 · 4 December 2026
+
+- For REITs and real-estate companies, the AFFO estimate uses reported capital expenditure or, when necessary, the first available qualifying property-investment line from the same fiscal year. When both are missing and net income and positive depreciation are available, the model uses 35% of depreciation and amortisation as estimated maintenance spending. Sources and assumptions identifies the method used.
+- Select a dossier from a review reminder to open the corresponding company's research in the app.
+- The updated guides are accompanied on GitHub by the Dutch and English evaluation reports and commemorative diplomas for the build 37 stress test.
+
+## v1.2.0 · Build 37
+
+The DCF offers two valuation lenses, a two-stage forecast, optional mid-year discounting and buyback or dilution projections. Enterprise models include short-term investments in cash and deduct positive minority interests. REITs use an AFFO-like cash-flow estimate. Banks retain 5%/6% annual growth caps and 65% of latest net income. Insurers and holdings retain 100% of their sector base and 6%/8% growth caps.
+
+Five historical tests join the original 39 weighted criteria. Saved reports preserve their earlier score until refreshed. The Mac workspace adds a resizable sidebar, SWOT fields, in-app review reminders, searchable AI archives and a complete company report printed from Analysis. Seven user guides, seven illustrated field guides and two technical references explain the changes. See the [documentation table](README.md#user-guides).
+
 ## 1.1.1 · Build 36 · 2 December 2026
 
 - Show historical growth, both sector scenarios and the active DCF assumption together for banks, insurers and financial holdings.

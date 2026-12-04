@@ -31,20 +31,20 @@
         "Interpréter les résultats",
         [
           [
-            "39 critères",
+            "44 critères",
             "La note utilise les pondérations actives. Les critères manquants sont exclus du poids disponible : un tiret n’est pas un zéro. Examinez la couverture et les règles détaillées. Dans l’éditeur des poids, 1 conserve le poids initial, 2 le double et 0 exclut le critère. La restauration rétablit les poids initiaux. La note standard reste une référence ; chaque analyse enregistrée conserve sa pondération. Les poids personnels actualisent les points obtenus et possibles, les totaux et le score. Cochez un critère partiellement ou entièrement manqué pour lui attribuer ses points dans votre note personnelle. Le résultat initial reste visible."
           ],
           [
             "DCF et trésorerie du propriétaire",
-            "Pour une entreprise industrielle, partez du résultat net, ajoutez les amortissements et l’effet de trésorerie du fonds de roulement, puis retranchez l’investissement de maintien estimé. Les banques commencent à 65 % du dernier résultat net. Les réseaux de paiement classés Credit Services utilisent 100 % des Owner Earnings ordinaires, avec investissements de maintien et variation du fonds de roulement. Hors banques, sans correction du fonds de roulement, un écart supérieur à 30 % déclenche la moyenne triennale si elle est disponible."
+            "Pour une entreprise d’exploitation, les owner earnings partent du résultat net, ajoutent les amortissements et l’effet signé du besoin en fonds de roulement, puis déduisent les investissements d’entretien estimés. Hors ajustement du fonds de roulement, un écart supérieur à 30 % de la moyenne complète sur trois ans peut conduire à utiliser cette moyenne."
           ],
           [
             "Croissance et valeur terminale",
-            "Les sociétés financières utilisent en priorité la croissance annualisée du chiffre d’affaires. Pour les autres entreprises, le modèle combine les croissances disponibles des ventes, du résultat net et des Owner Earnings. Hors banques, assureurs et holdings financiers, les plafonds sont de 10 % et 12 %, avec un plancher de −20 %. La croissance perpétuelle initiale est de 2 %. Les réseaux de paiement suivent la règle de croissance des entreprises opérationnelles."
+            "La croissance g s’applique cinq ans. Si g dépasse h, les années 6–10 retiennent le plus élevé de h et de 70 % de g. Sinon g reste inchangé. Avec g = 10 % et h = 2 %, cinq années à 10 % précèdent cinq à 7 %. Une croissance constante sur dix ans est possible."
           ],
           [
             "Lire les tableaux",
-            "Les périodes récentes apparaissent à gauche ; les graphiques suivent l’ordre chronologique. Lisez l’unité commune affichée au-dessus de chaque tableau. Orange signifie à examiner, vert aucun signal selon la règle, gris non évaluable. Une note élevée ne prouve ni un avantage concurrentiel durable ni la sécurité d’un investissement."
+            "Lisez le score de qualité avec sa couverture. Les 44 critères ont chacun un poids. Score = 100 × points pondérés obtenus / points pondérés disponibles. Une donnée absente est exclue du calcul."
           ]
         ]
       ],
@@ -54,11 +54,11 @@
         [
           [
             "Sélection et comparaison",
-            "Depuis l’analyse du titre, enregistrez l’entreprise dans le dossier. Cliquez sur son nom pour lire vos notes. Les cases de comparaison sélectionnent une à quatre entreprises pour l’étude. Les cases d’exportation servent au transfert. Choisissez une période commune ou l’historique maximal. Vérifiez les dates, car les clôtures peuvent différer de 190 jours."
+            "Faites glisser le séparateur pour régler la largeur de la barre latérale. Cliquez sur le titre Mes entreprises pour déplier ou replier la liste."
           ],
           [
             "Thèse personnelle",
-            "Consignez vos arguments, risques, preuves contraires et prochaine question dans les champs redimensionnables. Les statuts sont : en recherche (gris), à suivre (orange), trop difficile (rouge) et candidat à l’investissement (vert). La date de réexamen est un rappel personnel, sans notification. Enregistrez les modifications avec le bouton proche des notes avant de quitter."
+            "Notez forces, faiblesses, opportunités et menaces dans les champs SWOT. Planifiez une révision et enregistrez le dossier pour suivre le rappel."
           ],
           [
             "Suppression et fichiers",
@@ -84,7 +84,7 @@
           ],
           [
             "Conserver et imprimer",
-            "L’archive associe le texte au fournisseur et au modèle. Une traduction est une demande distincte et conserve l’original. Sélectionnez les analyses à inclure dans les annexes du rapport."
+            "Imprimez depuis Analyse le rapport complet avec tableaux et graphiques. Les analyses IA disponibles sont présélectionnées pour l’enregistrement et l’impression. Vérifiez la sélection avant le partage. Les archives IA présentent d’abord l’analyse la plus récente. Retrouvez une réponse à partir d’un titre ou d’un symbole."
           ],
           [
             "Limites et aide",
@@ -126,20 +126,20 @@
         "Ergebnisse einordnen",
         [
           [
-            "39 Kriterien",
+            "44 Kriterien",
             "Der Wert verwendet die aktiven Gewichtungen. Fehlende Kriterien werden aus dem verfügbaren Gewicht ausgeschlossen; ein Strich bedeutet nicht null. Beachten Sie Datenabdeckung und Einzelregeln. Im Gewichtungseditor erhält Faktor 1 das ursprüngliche Gewicht, 2 verdoppelt es und 0 schließt das Kriterium aus. Die Wiederherstellung setzt die ursprünglichen Gewichte zurück. Der Standardwert bleibt als Vergleich sichtbar; gespeicherte Analysen behalten ihre Gewichtung. Persönliche Gewichte aktualisieren erreichte und mögliche Punkte, Summen und Qualitätsscore. Markieren Sie ein teilweise oder vollständig verfehltes Kriterium, um ihm in Ihrer persönlichen Bewertung die verfügbaren Punkte zu geben. Das ursprüngliche Ergebnis bleibt sichtbar."
           ],
           [
             "DCF und Eigentümererträge",
-            "Bei Industrieunternehmen werden zum Nettogewinn die Abschreibungen und der Zahlungsstrom aus dem Betriebskapital addiert, geschätzte Erhaltungsinvestitionen abgezogen. Banken starten mit 65 % des jüngsten Nettogewinns. Zahlungsnetzwerke unter Credit Services nutzen 100 % der regulären Owner Earnings einschließlich Erhaltungsinvestitionen und Zahlungswirkung des Betriebskapitals. Bei Nichtbanken ohne Betriebskapitalkorrektur gilt bei mehr als 30 % Abweichung der verfügbare Dreijahresdurchschnitt."
+            "Bei operativen Unternehmen beginnen Owner Earnings mit Jahresüberschuss plus Abschreibungen, abzüglich geschätzter Erhaltungsinvestitionen und zuzüglich des vorzeichenrichtigen Umlaufvermögenseffekts. Ohne dessen Anpassung kann bei mehr als 30 % Abweichung vom vollständigen Dreijahresmittel der Mittelwert gelten."
           ],
           [
             "Wachstum und Restwert",
-            "Für Finanzunternehmen verwendet das Modell vorrangig das historische Umsatzwachstum. Bei anderen Unternehmen fließen Umsatz-, Gewinn- und Owner-Earnings-Wachstum ein. Außerhalb der Banken, Versicherer und Finanzholdings betragen die Obergrenzen 10 % und 12 % bei einer Untergrenze von −20 %. Das anfängliche ewige Wachstum beträgt 2 %. Bei Zahlungsnetzwerken gilt die Wachstumsregel für operative Unternehmen."
+            "Die gewählte Wachstumsrate g gilt fünf Jahre. Ist g größer als h, gilt in den Jahren 6–10 das Maximum aus h und 70 % von g. Sonst bleibt g bestehen. Bei 10 % und h = 2 % folgen auf fünf Jahre mit 10 % fünf Jahre mit 7 %. Zehn Jahre konstantes Wachstum sind wählbar."
           ],
           [
             "Tabellen lesen",
-            "Die neuesten Perioden stehen links; Diagramme laufen chronologisch. Beachten Sie die gemeinsame Einheit über der Tabelle. Orange bedeutet prüfen, Grün kein Signal nach dieser Regel und Grau nicht beurteilbar. Ein hoher Wert beweist weder einen dauerhaften Wettbewerbsvorteil noch die Sicherheit einer Anlage."
+            "Lesen Sie Qualitätsscore und Datenabdeckung gemeinsam. Jedes der 44 Kriterien hat ein Gewicht. Score = 100 × erzielte gewichtete Punkte / verfügbare gewichtete Punkte. Fehlende Daten entfallen auf beiden Seiten."
           ]
         ]
       ],
@@ -149,11 +149,11 @@
         [
           [
             "Auswahl und Vergleich",
-            "Speichern Sie das Unternehmen aus der Tickeranalyse im Dossier. Klicken Sie auf seinen Namen, um die Notizen zu sehen. Wählen Sie zum Vergleich ein bis vier Unternehmen aus. Für den Export gibt es separate Kontrollkästchen. Wählen Sie einen gemeinsamen Zeitraum oder die maximale Historie. Prüfen Sie die Stichtage, da Geschäftsjahresenden bis zu 190 Tage auseinanderliegen können."
+            "Ziehen Sie die Trennlinie, um die Seitenleiste zu verbreitern oder zu verschmälern. Klicken Sie auf Meine Unternehmen, um die Liste ein- oder auszuklappen."
           ],
           [
             "Eigene Anlagethese",
-            "Notieren Sie Argumente, Risiken, Gegenbelege und nächste Fragen in den vergrößerbaren Feldern. Statusfarben: in Prüfung (grau), beobachten (orange), zu schwierig (rot), Anlagekandidat (grün). Der Wiedervorlagetermin ist eine persönliche Gedächtnisstütze ohne Benachrichtigung. Speichern Sie Änderungen vor dem Beenden mit der Schaltfläche bei den Notizen."
+            "Notieren Sie Stärken, Schwächen, Chancen und Risiken in den SWOT-Feldern. Planen Sie eine erneute Prüfung und speichern Sie das Dossier für die Erinnerung."
           ],
           [
             "Entfernen und Dateien",
@@ -179,7 +179,7 @@
           ],
           [
             "Aufbewahren und drucken",
-            "Im Archiv stehen Anbieter und Modell beim Ergebnis. Eine Übersetzung wird separat angefordert und das Original bleibt erhalten. Wählen Sie die Analysen für den Berichtsanhang aus."
+            "Drucken Sie den Unternehmensbericht aus der Analyse mit Tabellen und Grafiken. Verfügbare KI-Analysen sind beim Speichern und Drucken vorausgewählt. Prüfen Sie die Auswahl vor der Weitergabe. Im KI-Archiv steht die neueste Analyse oben. Suchen Sie nach Titel oder Börsenkürzel, um ältere Antworten wiederzufinden."
           ],
           [
             "Grenzen und Hilfe",
@@ -221,20 +221,20 @@
         "Interpretar los resultados",
         [
           [
-            "39 criterios",
+            "44 criterios",
             "La puntuación utiliza las ponderaciones activas. Los criterios ausentes se excluyen del peso disponible: un guion no es un cero. Examine la cobertura y las reglas individuales. En el editor, 1 conserva el peso original, 2 lo duplica y 0 excluye el criterio. Restaurar recupera los pesos originales. La puntuación estándar sigue visible como referencia; cada análisis guardado conserva su ponderación. Los pesos personales actualizan puntos obtenidos y posibles, totales y puntuación. Marque un criterio incumplido total o parcialmente para otorgarle los puntos disponibles en su puntuación personal. El resultado original sigue visible."
           ],
           [
             "DCF y ganancias del propietario",
-            "En una empresa industrial se suman al beneficio neto la amortización y el efecto de caja del circulante y se resta la inversión estimada de mantenimiento. Los bancos parten del 65 % del último beneficio neto. Las redes de pagos clasificadas como Credit Services usan el 100 % de los Owner Earnings ordinarios, con la inversión de mantenimiento y el efecto de caja del circulante. Fuera del modelo bancario, si no hay ajuste del circulante y la desviación supera el 30 %, se usa la media trienal disponible."
+            "En empresas operativas, los owner earnings parten del beneficio neto más amortizaciones, menos inversión de mantenimiento estimada, más el efecto con signo del capital circulante. Sin ajuste del circulante, una desviación superior al 30 % de la media completa de tres años puede activar esa media."
           ],
           [
             "Crecimiento y valor terminal",
-            "En las empresas financieras se parte del crecimiento anual compuesto de los ingresos cuando está disponible. Para las demás, el modelo combina el crecimiento de ingresos, beneficio neto y Owner Earnings. Fuera de los bancos, las aseguradoras y las sociedades financieras de cartera, los máximos son del 10 % y del 12 %, con un mínimo del −20 %. El crecimiento perpetuo inicial es del 2 %. Las redes de pagos aplican la regla de crecimiento de las empresas operativas."
+            "El crecimiento g se aplica durante cinco años. Si g supera h, los años 6–10 usan el mayor entre h y el 70 % de g. En caso contrario se mantiene g. Con un 10 % y h = 2 %, siguen cinco años al 7 %. El crecimiento constante durante diez años es opcional."
           ],
           [
             "Leer las tablas",
-            "Los periodos recientes aparecen a la izquierda; los gráficos siguen el orden cronológico. Lea la unidad común indicada encima de cada tabla. Naranja significa investigar, verde ninguna señal según esa regla y gris no evaluable. Una puntuación alta no demuestra una ventaja competitiva duradera ni garantiza una inversión segura."
+            "Lee la puntuación de calidad junto con la cobertura. Cada uno de los 44 criterios tiene su peso. Puntuación = 100 × puntos ponderados obtenidos / puntos ponderados disponibles. Un dato ausente se excluye de ambos términos."
           ]
         ]
       ],
@@ -244,11 +244,11 @@
         [
           [
             "Selección y comparación",
-            "Desde el análisis del símbolo, guarde la empresa en el expediente. Pulse su nombre para ver sus notas. Seleccione de una a cuatro empresas para comparar. Las casillas de exportación son independientes. Elija un periodo común o el historial máximo. Compruebe las fechas, ya que los cierres pueden diferir hasta 190 días."
+            "Arrastra el separador para ajustar el ancho de la barra lateral. Pulsa el título Mis empresas para desplegar o cerrar la lista."
           ],
           [
             "Tesis personal",
-            "Anote argumentos, riesgos, pruebas contrarias y la siguiente pregunta en los campos ampliables. Estados: en investigación (gris), seguimiento (naranja), demasiado difícil (rojo) y candidato de inversión (verde). La fecha de revisión es un recordatorio personal sin notificaciones. Guarde los cambios con el botón junto a las notas antes de salir."
+            "Registra fortalezas, debilidades, oportunidades y amenazas en los campos SWOT. Programa una revisión y guarda el expediente para atender el recordatorio."
           ],
           [
             "Eliminar y guardar archivos",
@@ -274,7 +274,7 @@
           ],
           [
             "Conservar e imprimir",
-            "El archivo identifica al proveedor y el modelo junto al resultado. Una traducción se solicita por separado y conserva el original. Seleccione qué análisis incluir en los anexos del informe."
+            "Imprime el informe desde Análisis, con tablas y gráficos. Los análisis de IA disponibles se preseleccionan al guardar e imprimir. Revisa la selección antes de compartir. El archivo de IA presenta primero el análisis más reciente. Busca un título o símbolo para recuperar respuestas anteriores."
           ],
           [
             "Límites y ayuda",
@@ -316,20 +316,20 @@
         "Interpretare i risultati",
         [
           [
-            "39 criteri",
+            "44 criteri",
             "Il punteggio utilizza i pesi attivi. I criteri mancanti sono esclusi dal peso disponibile: un trattino non equivale a zero. Esamina copertura e regole dettagliate. Nell’editor, 1 conserva il peso iniziale, 2 lo raddoppia e 0 esclude il criterio. Il ripristino recupera i pesi iniziali. Il punteggio standard resta visibile come riferimento; ogni analisi salvata conserva i propri pesi. I pesi personali aggiornano punti ottenuti e possibili, totali e punteggio. Seleziona un criterio non soddisfatto in tutto o in parte per assegnargli i punti disponibili nel tuo punteggio personale. Il risultato originale resta visibile."
           ],
           [
             "DCF e utili del proprietario",
-            "Per un’impresa industriale, all’utile netto si sommano gli ammortamenti e l’effetto di cassa del circolante, sottraendo gli investimenti di mantenimento stimati. Le banche partono dal 65% dell’ultimo utile netto. Le reti di pagamento classificate come Credit Services usano il 100% degli Owner Earnings ordinari, con investimenti di mantenimento ed effetto di cassa del circolante. Fuori dal modello bancario, senza rettifica del circolante, uno scarto superiore al 30% fa adottare la media triennale disponibile."
+            "Per le imprese operative gli owner earnings partono dall’utile netto più ammortamenti, meno investimenti stimati di mantenimento, più l’effetto con segno del circolante. Senza rettifica del circolante, uno scostamento superiore al 30% dalla media completa di tre anni può attivare tale media."
           ],
           [
             "Crescita e valore terminale",
-            "Per le società finanziarie si parte dalla crescita annua composta dei ricavi, se disponibile. Per le altre imprese si combinano le crescite di ricavi, utile netto e Owner Earnings. Fuori da banche, assicurazioni e holding finanziarie valgono un minimo del −20% e massimi del 10% e del 12%. La crescita perpetua iniziale è del 2%. Per le reti di pagamento vale la regola di crescita delle imprese operative."
+            "La crescita g vale per cinque anni. Se g supera h, negli anni 6–10 si usa il maggiore tra h e il 70% di g. Altrimenti g resta invariato. Con g = 10% e h = 2% ai primi cinque anni seguono cinque anni al 7%. È disponibile la crescita costante per dieci anni."
           ],
           [
             "Leggere le tabelle",
-            "I periodi recenti sono a sinistra; i grafici seguono l’ordine cronologico. Leggi l’unità comune sopra ogni tabella. Arancione significa da approfondire, verde nessun segnale secondo la regola e grigio non valutabile. Un punteggio alto non dimostra un vantaggio competitivo duraturo né garantisce un investimento sicuro."
+            "Leggi il punteggio di qualità insieme alla copertura. Ciascuno dei 44 criteri ha un peso. Punteggio = 100 × punti ponderati ottenuti / punti ponderati disponibili. Un dato mancante è escluso da entrambi i termini."
           ]
         ]
       ],
@@ -339,11 +339,11 @@
         [
           [
             "Selezione e confronto",
-            "Salva l’impresa nel dossier dall’analisi del titolo. Fai clic sul nome per vedere le note. Seleziona da una a quattro imprese per il confronto. Usa le caselle di esportazione per il trasferimento. Scegli un periodo comune o l’intero storico. Controlla le date perché le chiusure degli esercizi possono differire fino a 190 giorni."
+            "Trascina il divisore per regolare la larghezza della barra laterale. Fai clic sul titolo Le mie aziende per espandere o comprimere l’elenco."
           ],
           [
             "Tesi personale",
-            "Annota argomenti, rischi, prove contrarie e prossima domanda nei campi ridimensionabili. Stati: in ricerca (grigio), da seguire (arancione), troppo difficile (rosso), candidato all’investimento (verde). La data di revisione è un promemoria personale senza notifiche. Salva le modifiche con il pulsante vicino alle note prima di uscire."
+            "Annota punti di forza, debolezze, opportunità e minacce nei campi SWOT. Pianifica un riesame e salva il dossier per seguire il promemoria."
           ],
           [
             "Rimuovere e salvare file",
@@ -369,7 +369,7 @@
           ],
           [
             "Conservare e stampare",
-            "L’archivio indica il fornitore e il modello usati per il risultato. Una traduzione è una richiesta distinta e conserva l’originale. Seleziona le analisi da includere nelle appendici del rapporto."
+            "Stampa il rapporto da Analisi con tabelle e grafici. Le analisi IA disponibili sono preselezionate per il salvataggio e la stampa. Controlla la selezione prima della condivisione. L’archivio IA mostra prima l’analisi più recente. Cerca per titolo o simbolo per ritrovare le risposte precedenti."
           ],
           [
             "Limiti e assistenza",
@@ -411,20 +411,20 @@
         "Interpretar os resultados",
         [
           [
-            "39 critérios",
+            "44 critérios",
             "A pontuação usa as ponderações ativas. Os critérios em falta são excluídos do peso disponível: um travessão não é um zero. Examine a cobertura e as regras individuais. No editor, 1 mantém o peso original, 2 duplica-o e 0 exclui o critério. Repor recupera os pesos originais. A pontuação padrão mantém-se como referência; cada análise guardada conserva a sua ponderação. Pesos pessoais atualizam pontos obtidos e possíveis, totais e pontuação. Assinale um critério não cumprido ou parcialmente cumprido para lhe atribuir os pontos disponíveis na sua pontuação pessoal. O resultado original permanece visível."
           ],
           [
             "DCF e lucros do proprietário",
-            "Numa empresa industrial somam-se ao lucro líquido as depreciações e o efeito de caixa do fundo de maneio e deduz-se o investimento de manutenção estimado. Os bancos partem de 65% do lucro líquido mais recente. As redes de pagamentos em Credit Services usam 100% dos Owner Earnings normais, com investimento de manutenção e efeito de caixa do fundo de maneio. Fora do modelo bancário, sem ajuste do fundo de maneio, usa-se a média trienal disponível se o desvio ultrapassar 30%."
+            "Em empresas operacionais, os owner earnings partem do resultado líquido mais depreciações, menos investimento estimado de manutenção, mais o efeito de caixa com sinal do fundo de maneio. Sem ajustamento deste efeito, um desvio superior a 30% da média completa de três anos pode levar à utilização dessa média."
           ],
           [
             "Crescimento e valor terminal",
-            "Nas empresas financeiras parte-se do crescimento anual composto das receitas, quando disponível. Nas outras empresas combinam-se os crescimentos das receitas, do lucro líquido e dos Owner Earnings. Fora dos bancos, seguradoras e holdings financeiras, vigoram o mínimo de −20% e máximos de 10% e 12%. O crescimento perpétuo inicial é de 2%. As redes de pagamentos seguem a regra de crescimento das empresas operacionais."
+            "O crescimento g aplica-se cinco anos. Se g exceder h, os anos 6–10 usam o maior entre h e 70% de g. Caso contrário mantém-se g. Com g = 10% e h = 2%, aos primeiros cinco anos seguem-se cinco a 7%. O crescimento constante por dez anos é opcional."
           ],
           [
             "Ler as tabelas",
-            "Os períodos recentes surgem à esquerda; os gráficos seguem a ordem cronológica. Leia a unidade comum indicada acima de cada tabela. Laranja significa investigar, verde nenhum sinal segundo a regra e cinzento não avaliável. Uma pontuação elevada não prova uma vantagem competitiva duradoura nem garante um investimento seguro."
+            "Leia a pontuação de qualidade com a cobertura. Cada um dos 44 critérios tem um peso. Pontuação = 100 × pontos ponderados obtidos / pontos ponderados disponíveis. Dados em falta ficam fora dos dois termos."
           ]
         ]
       ],
@@ -434,11 +434,11 @@
         [
           [
             "Seleção e comparação",
-            "Guarde a empresa no dossiê a partir da análise do título. Clique no nome para ver as notas. Selecione uma a quatro empresas para comparar. A exportação tem caixas de seleção próprias. Escolha um período comum ou todo o histórico. Confira as datas, pois os fechos dos exercícios podem diferir até 190 dias."
+            "Arraste o separador para ajustar a largura da barra lateral. Clique no título As minhas empresas para abrir ou fechar a lista."
           ],
           [
             "Tese pessoal",
-            "Registe argumentos, riscos, provas contrárias e a próxima pergunta nos campos redimensionáveis. Estados: em investigação (cinzento), acompanhar (laranja), demasiado difícil (vermelho) e candidato a investimento (verde). A data de revisão é um lembrete pessoal sem notificações. Guarde as alterações com o botão junto às notas antes de sair."
+            "Registe forças, fraquezas, oportunidades e ameaças nos campos SWOT. Agende uma revisão e guarde o dossiê para acompanhar o lembrete."
           ],
           [
             "Remover e guardar ficheiros",
@@ -464,7 +464,7 @@
           ],
           [
             "Conservar e imprimir",
-            "O arquivo identifica o fornecedor e o modelo usados no resultado. Uma tradução é um pedido separado que preserva o original. Selecione as análises a incluir nos anexos do relatório."
+            "Imprima o relatório na área Análise, com tabelas e gráficos. As análises de IA disponíveis vêm pré-selecionadas para guardar e imprimir. Confira a seleção antes de partilhar. O arquivo de IA apresenta primeiro a análise mais recente. Procure um título ou símbolo para encontrar respostas anteriores."
           ],
           [
             "Limites e ajuda",

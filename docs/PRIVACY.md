@@ -8,6 +8,8 @@ Password-protected profile dossiers and AI archives are encrypted. Each AI provi
 
 An encrypted .ttdossier transfer can include saved analyses, financial assumptions, quick notes, investment theses and selected AI records. The export has its own password and excludes all API keys.
 
+In v1.2.0 build 38, the app checks review dates on the Mac and opens the chosen local dossier when you select a reminder. A saved analysis or printed company report can include the selected AI responses. Review those selections before sharing a file.
+
 Guest/legacy storage, exported analyses, printed PDFs and earlier backups may be unencrypted. Protect those separately. Encryption does not protect an unlocked session against someone using your Mac or malware. Removing a company from the study list does not automatically remove archived paid AI responses; review your archive separately.
 
 ## Network access

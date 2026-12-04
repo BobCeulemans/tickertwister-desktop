@@ -12,13 +12,13 @@ for idx,s in enumerate(['How a ticker becomes a report, and how to answer','deve
     txt(L,H-337-idx*24,s,'Sans',15,'#E2EDE4')
 rule(L,H-393,R,'#547568')
 txt(L,H-429,'REFERENCE RELEASE','SansB',9,'#DEBE7F')
-txt(L,H-458,'v1.1.1  ·  build 36  ·  Apple Silicon','SansB',15,'#FFFFFF')
+txt(L,H-458,'v1.2.0  ·  build 38  ·  Apple Silicon','SansB',15,'#FFFFFF')
 txt(L,H-483,'Valuation rules, data sources and troubleshooting for this release.','Sans',10.6,'#DCE8DE')
 for i,(name,pgno) in enumerate([('From ticker to report',4),('KBC.BR beta and valuation',12),('An incomplete Yahoo response',13),('Answering support emails',17)]):
     yy=H-550-i*35
     txt(L,yy,name,'Sans',12.3,'#FFFFFF');right(R,yy,f'{pgno:02}  ›','SansB',11,'#E9CC91')
     rule(L,yy-9,R,'#426B5C');jump(L,yy-8,CW,21,pgno)
-txt(L,43,'English support reference  ·  2 December 2026','Sans',9,'#DCE8DE')
+txt(L,43,'English support reference  ·  4 December 2026','Sans',9,'#DCE8DE')
 end()
 
 start(2,'Contents','Start with the user’s question. Select a topic below or open the bookmarks in your PDF reader.')
@@ -27,16 +27,16 @@ for i in range(3,N+1):
     txt(L,yy-13,f'{i:02}','SansB',10,green)
     txt(L+32,yy-13,pages[i-1][0],'SansB',10.4)
     right(R,yy-13,pages[i-1][1],size=8.65,color=muted)
-    rule(L,yy-16.5,R);jump(L,yy-16.5,CW,16.5,i);doc.y-=19.0
+    rule(L,yy-16.5,R);jump(L,yy-16.5,CW,16.5,i);doc.y-=17.1
 head('How to read the evidence')
-para('Footers link to the v1.1.1 source. The same source is bundled with build 36. Pages 20–26 document the valuation from source figures through saved scenarios.')
+para('Footers link to the public repository. Use the source ZIP supplied with this build to match its exact implementation. Pages 20–30 trace inputs, model choices and reproducible test cases.')
 end([gl('Release source','README.md'),gl('Financial methods','docs/ANALYSIS.md')])
 
 start(3,'01  /  Runtime','Three languages share the work on the same Mac, from the native window to the financial data and valuation.')
-table(['Layer','Components in v1.1.1','Responsibilities'],[
+table(['Layer','Components in v1.2.0','Responsibilities'],[
 ('macOS · Swift','AppKit, WebKit and PDFKit. Sources/main.swift and CompanyTools.swift.','Window, menus, file pickers, request validation, launching the analysis helper, Keychain access, chart and AI requests, and the print dialog.'),
 ('Interface · JavaScript','React and React DOM 19.2.6, JSX and .mjs files in web/. WKWebView loads the bundled interface.','Ticker input, lists, research files, personal score weights, discounted cash flow (DCF), Gordon Growth, comparisons, display and report layout.'),
-('Financial engine · Python','CPython 3.14.10, yfinance 1.8.0, pandas 3.1.0, NumPy 2.5.4 and curl_cffi 0.17.0.','Retrieves financial data, aligns statements by date, evaluates 39 criteria, and returns ratios and source information as JSON.'),
+('Financial engine · Python','CPython 3.14.10, yfinance 1.8.0, pandas 3.1.0, NumPy 2.5.4 and curl_cffi 0.17.0.','Retrieves financial data, aligns statements by date, evaluates 44 criteria, and returns ratios and source information as JSON.'),
 ('Build tools','Node.js ≥22, esbuild 0.28.2, PyInstaller 6.22.3 and the Swift compiler.','esbuild bundles React. PyInstaller packages Python. The release contains the web assets and the YahooEngine executable.')
 ],[.19,.36,.45])
 head('Where does Java fit?')
@@ -67,7 +67,7 @@ head('Reading an analysis')
 para('Refresh the open company in Analysis. At the top of the green panel, the valuation badge sits immediately to the left of the ticker. The ticker is at the far right (p. 25). The green valuation panel follows the four indicators for quality, coverage, free cash flow and ROE. Expand the price history or company description for detail. Open Sources and assumptions below the panel to inspect the valuation inputs and calculation formulas. Expand section 08, Score criteria, for the quality score explanation above the criteria.')
 end([gl('Input','web/data.mjs'),gl('Batch processing','web/tickerBatch.mjs'),gl('Message bridge','web/native.mjs'),gl('Process management','Sources/main.swift')])
 
-start(5,'03  /  Yahoo Finance','These are the library calls made by Desktop build 36. One call can issue several HTTP requests or reuse data already available to the library.')
+start(5,'03  /  Yahoo Finance','These are the library calls made by Desktop build 38. One call can issue several HTTP requests or reuse data already available to the library.')
 table(['Trigger','Call or source','What comes back and how it is used'],[
 ('Start of each new analysis','yf.Ticker(symbol), followed by get_info()','Company profile and quote fields. yfinance combines company statistics, profile and quote information. Optional fields may require another request.'),
 ('Next, in sequence','get_income_stmt(), get_balance_sheet(), get_cashflow()','Each uses freq="yearly" and pretty=False. Rows contain line items, columns contain actual fiscal year ends. If one statement is missing, the others can still be used.'),
@@ -99,7 +99,7 @@ end([gl('Field names and units','engine/engine.py'),gl('Valuation inputs','engin
 
 start(7,'05  /  Timing and coverage','The quote date, reporting period, fiscal year end and retrieval time each answer a different question.')
 head('Aligning annual figures by fiscal year end')
-para('The engine combines the period ends in the income statement, balance sheet and cash flow statement. It drops a column if all three statements are empty for that date. For the original score it selects up to four recent period ends. A period may contribute values from just one statement. Historical comparison views can use their own time window.')
+para('Enterprise value is reduced by net debt and positive minority interests. Net debt = gross debt less cash and reported short-term investments at the same balance date. A net cash position adds value. WACC always weights gross debt.')
 para('The adapter excludes ambiguous rows or columns when an item name or date appears more than once within a statement. It recognizes known alternative field names in the appropriate statement. A missing amount stays blank. Ratios that require a positive denominator also stay blank when the denominator is zero or negative.')
 head('Quarters and trailing twelve months')
 para('The quarterly comparison examines the eight most recent reported income statement dates and requires revenue. A period end must fall within seven days of a calendar quarter end to receive a comparison label. A company with a non-calendar fiscal year may therefore have more data available for WACC than quarters shown in the comparison.')
@@ -122,7 +122,7 @@ table(['Cash flow currency','Ten-year benchmark used by the app'],[
 ('SEK · NOK · DKK', 'Each currency uses its own ten-year series via Sveriges Riksbank. Automatic CAPM requires a valid matching benchmark.')
 ],[.29,.71])
 head('Which balance sheet supplies net debt?')
-para('The app selects the latest complete annual or quarterly balance sheet, including non-calendar fiscal years. Net debt is debt including leases less cash, both from the same balance sheet date. For price comparisons, an FX observation must be on or before the analysis date.')
+para('Enterprise value is reduced by net debt and positive minority interests. Net debt = gross debt less cash and reported short-term investments at the same balance date. A net cash position adds value. WACC always weights gross debt.')
 head('What does the cache retain?')
 para('The app can reuse a recent yield check for about 15 minutes. A stored observation may still be available during a source outage. The model checks the currency and accepts an observation dated between the analysis date and seven days earlier. An archived report retains its own reference date. The on-disk yfinance cache also serves library metadata. Use the report timestamp and coverage to judge freshness and completeness.')
 end([gl('Currencies','engine/currency_data.py'),gl('Yields by currency','engine/sovereign_rates.py'),gl('Validity checks','web/riskFree.mjs'),gl('Price and ADR basis','web/currency.mjs')])
@@ -130,7 +130,7 @@ end([gl('Currencies','engine/currency_data.py'),gl('Yields by currency','engine/
 start(9,'07  /  Reproducing the score','Python calculates the original research score. Users can then apply their own weights in the interface.')
 head('How a rule contributes to the score')
 para('FinAnalysis applies the original rules to financial statements aligned by fiscal year-end. A criterion can award fixed points, points for a trend, or partial credit. If data are missing or a calculation is invalid, the engine removes both the points and the maximum for the failed rule. The total points available can therefore vary by company.')
-code(['score = 100 × points earned / maximum points available','coverage = number of available criteria / 39'])
+code(['score = 100 × points earned / maximum points available','coverage = number of available criteria / 44'])
 para('In the snapshot on p. 12, KBC.BR earned 19.5 out of 57.5 available points. This gives 33.913… out of 100, displayed as 34/100. Coverage was 17/39. Two companies may have the same score even when there is sufficient evidence to assess a different set of criteria for each.')
 head('Three calculations to check by hand')
 table(['Item','Calculation','Data requirements'],[
@@ -139,7 +139,7 @@ table(['Item','Calculation','Data requirements'],[
 ('Historical FCF growth','CAGR from positive starting and ending values. Years = elapsed days / 365.25. This rule awards full credit at 20% or higher and half credit for positive growth below 20%.','The rule needs two valid dated observations with positive values. Standard CAGR is undefined here with a negative starting value.')
 ],[.20,.47,.33],9)
 head('Original and personal scores')
-para('Each criterion starts with a multiplier of 1. Users can set a personal multiplier from 0 to 100 and override a criterion that was available, had positive weight and earned less than full credit. When investigating a discrepancy, ask for the original score, the personal score and coverage. Page 18 lists all 39 rules.')
+para('Each criterion starts with a multiplier of 1. Users can set a personal multiplier from 0 to 100 and override a criterion that was available, had positive weight and earned less than full credit. When investigating a discrepancy, ask for the original score, the personal score and coverage. Page 18 lists all 44 rules.')
 end([gl('Scoring rules','engine/analysis_rules.py'),gl('Rule execution','engine/tickertwister.py'),gl('Personal weights','web/weights.mjs')])
 start(10,'08  /  On-screen valuation','Python supplies the financial inputs. The interactive on-screen valuation is calculated in web/valuation.mjs.')
 table(['Yahoo activity', 'Starting earnings and growth limits'],[
@@ -161,7 +161,7 @@ para('Re = Rf + model beta × country ERP. Cash-flow currency selects the ten-ye
 para('The bundled damodaran_erp_2026.json is dated 5 January 2026. It gives Belgium 5.01%, the United States 4.46% and Germany 4.23%. An unmatched country uses the disclosed 5.00% fallback. The offline table expresses premiums in percentage points.')
 para('Banks, insurers and financial holdings use max(Yahoo beta, 1.0). A personal beta takes precedence, including below 1.0. Without either beta the automatic CAPM is unavailable. A personal discount rate is a separate assumption.')
 head('Projection and capital costs')
-para('The DCF discounts ten years of cash flows and a terminal value. Banks and insurers/holdings give equity value directly. Credit Services uses WACC in the cash-flow currency with the reported or personal beta. Default discount = max(WACC, 6%, ten-year yield). Without WACC the minimum still applies. Deduct net debt once to obtain equity value. WACC weights equity and debt costs and applies the tax shield only to debt.')
+para('Buffett / Munger · The default uses strict growth, year-end discounting and 0% buybacks. The enterprise rate is the higher of 6% and the ten-year government yield in the cash-flow currency. Banks, insurers and financial holdings use their cost of equity (Re). CFA / Academic · Enterprise valuations use WACC, falling back to Re. Direct-equity valuations use Re. No 6% floor applies. Annual flows are discounted at mid-year by default. Terminal value is discounted from the end of year ten.')
 head('Gordon Growth and price comparisons')
 para('Gordon Growth value per share = current annual dividend per share × (1 + perpetual growth) / (r − perpetual growth). The app requires a positive dividend, a positive discount rate above perpetual growth and a valid share count. A narrow gap between r and growth makes the result particularly sensitive to rounding and assumptions.')
 para('With comparable currencies and share bases, margin of safety = 1 − market price/model value. Upside potential = model value/market price − 1. The two percentages use different denominators.')
@@ -200,7 +200,7 @@ table(['Storage form','Contents and behavior'],[
 ('AI archive','Completed responses have their own files in the profile or local storage. Removing a company from the dossier leaves its separately archived AI analysis available.')
 ],[.27,.73],9.4)
 head('Opening and refreshing saved companies')
-para('Click My companies in the sidebar to collapse or expand the list while keeping the open dossier selected. Expand My companies in the dossier to reveal the selected company and View analysis, or use the × by a company to remove it. Refresh the selection beside Export and Import. The sidebar links to the AI archive under Workspace. The action for starting an AI analysis is above the archive in the dossier.')
+para('Drag the divider beside the sidebar to change its width. Click the My companies heading to expand or collapse the list. Record strengths, weaknesses, opportunities and threats in the SWOT fields. Schedule a review and save the dossier to follow up on the reminder. The AI archive shows the newest analysis first. Search for a familiar title or ticker to retrieve earlier responses.')
 head('What can support recover?')
 para('A save writes the dossier atomically. Revision checks protect simultaneous edits in two windows. On conflict, the user’s typed text stays in the window. An entirely failed refresh leaves the dossier clean. Use an encrypted export to transfer it to another Mac.')
 para('Ask which profile and file type the user opened. To compare two Macs, the data source, date and assumptions from a redacted snapshot are usually sufficient. The user can keep their profile directory and Keychain contents private.')
@@ -212,7 +212,7 @@ table(['Action', 'Data and destination'],[
 ('Request adapters', 'OpenAI uses Responses with store=false. Gemini uses generateContent and Claude uses Messages. Each adapter requests structured JSON. The app checks that all seven named sections contain text before accepting an answer.'),
 ('Archive and translate', 'The archive records the provider, model, input, language and answer. To translate an existing answer, review the destination and confirm a separate paid request. It sends its seven sections and target language. The translation is linked to the original.'),
 ('Company details', 'Apple Translation handles company descriptions on supported macOS 15+ devices and may download a language pack. Company identifiers use local ticker letters. Opening Apple Stocks is a separate user action.'),
-('Print and export', 'Swift displays or prints report pages via WebKit and PDFKit. Printed reports use the same ticker letters. An editable .tickertwister snapshot is a separate export.'),
+('Print and export','Print the company report from Analysis, including tables and charts. Available AI analyses are preselected for saving and printing. Review the selection before sharing.'),
 ],[0.25, 0.75],9.2)
 para('The seven sections cover comparability, profitability, the balance sheet, cash flow, conclusion, follow-up research and limitations. A failed AI request leaves the local calculations available.')
 call('IF AN AI REQUEST FAILS', 'Record the provider, model and message. A rejected credential, unavailable model, exhausted account credit or temporary rate limit require different action. A timeout does not automatically retry a paid request. Keep keys out of support mail.')
@@ -223,7 +223,7 @@ table(['Build','What changed'],[
 ('31 / 32 · v1.1.0','31 was the notarized GitHub distribution. 32 was packaged for Apple’s store channel. They shared the financial engine and pinned Python libraries.'),
 ('33–34 · v1.1.1','Currency-matched yields and ERP, multi-class shares, sector-specific cash flows, concurrent saves, local ticker letters and three AI providers.'),
 ('35','Added the working-capital / cash-flow cross-check, valuation badge and revised research dossier, AI settings and navigation.'),
-('36','My companies collapses in the sidebar. The report explains historical, capped and active growth. The engine reads the current Treasury annual table and reuses dividend history with complete fiscal coverage.')],[.26,.74],9.5)
+('36 / 37','My companies collapses in the sidebar. The report explains historical, capped and active growth. The engine reads the current Treasury annual table and reuses dividend history with complete fiscal coverage. Build 37 adds the two lenses, REITs, 44 weighted criteria and the single report.')],[.26,.74],9.5)
 head('Visa from click to visible model value')
 para('On 2 December 2026 a macOS test used the packaged engines, the same interface and a fresh data cache for each run. The two build 35 requests took 9.05 and 9.39 seconds. The revised engine took 20.96 seconds on first launch and 3.78 seconds on the second run. The first launch included local macOS checks. These are individual observations.')
 para('The official 1 December Treasury 10Y rate was 5.060%. Reading the annual file took 0.41 seconds. A second lookup reused the cached rate. The former engine selected Yahoo ^TNX at 5.054%. With the same company inputs, the strict Visa value moved from USD 345.11 to USD 344.74 per share.')
@@ -242,26 +242,27 @@ table(['Question from a user','Suggested reply and first check'],[
 ],[.33,.67],9.4)
 end([('English support','https://support.tickertwister.com/en/support/'),('Privacy policy','https://support.tickertwister.com/en/privacy/'),gl('Financial methods','docs/ANALYSIS.md')])
 start(18,'Appendix A  /  Index','Find a criterion by name on the left. Its implementation name on the right follows the order in the published release.')
-method=json.loads((REPO/'web/original-methods.mjs').read_text(encoding='utf-8').split('export default ')[1].strip().rstrip(';'))
+import subprocess
+method = json.loads(subprocess.check_output(['node','--input-type=module','-e',"import {scoreMethods} from './web/original-methods.mjs'; console.log(JSON.stringify(scoreMethods));"],cwd=REPO,text=True))
 labels=json.loads((REPO/'engine/labels.json').read_text(encoding='utf-8'))['labels']
-assert len(set(method))==39
+assert len(set(method))==44
 for i,key in enumerate(method,1):
     top=doc.y
-    if i%2:rect(L,top-13.8,CW,13.8,'#EAF0EB')
+    if i%2:rect(L,top-12.1,CW,12.1,'#EAF0EB')
     name=labels[key]
     sz=min(8.9,222/pdfmetrics.stringWidth(name,'Sans',1))
-    txt(L+6,top-10.1,f'{i:02}','SansB',8.4,green);txt(L+29,top-10.1,name,'Sans',sz)
-    txt(L+267,top-10.1,key,'Mono',8.45);doc.y-=13.8
+    txt(L+6,top-9.2,f'{i:02}','SansB',8.4,green);txt(L+29,top-9.2,name,'Sans',sz)
+    txt(L+267,top-9.2,key,'Mono',8.0);doc.y-=12.1
 doc.y-=9
 end([gl('Method list','web/original-methods.mjs'),gl('Scoring rules','engine/analysis_rules.py'),gl('On-screen criteria','web/criterionEvidence.mjs')])
 start(19,'Appendix B  /  References','Use the source archive and tests for the same edition as the reported valuation.')
 head('Source for this release')
-para('Open Contents/Resources/Source/Tickertwister-source.zip in the app bundle. The archive includes web/valuationSector.mjs and web/valuation.mjs for the sector rules, engine/data/damodaran_erp_2026.json for ERP and Sources/AIProvider.swift for provider requests and response validation. GitHub footer links lead to the v1.1.1 source.')
+para('Open Contents/Resources/Source/Tickertwister-source.zip in the app bundle. The archive includes web/valuationSector.mjs and web/valuation.mjs for the sector rules, engine/data/damodaran_erp_2026.json for ERP and Sources/AIProvider.swift for provider requests and response validation. GitHub links point to the public repository.')
 head('Reproducible checks')
 para('Check deviations exactly at and either side of 15%. For KBC.BR use an EUR Bund and Belgian domicile. Compare reported, effective and personal beta and exercise Reset. Compare identical inputs across a bank, an insurer, Credit Services and an operating company. Check that the ordinary beta reaches the Credit Services WACC.')
 code(['node --test tests/*.test.mjs','python -m pytest engine tests','node scripts/check-locales.mjs'])
 head('Following a valuation through the source')
-para('Start with the model identifier damodaran-sector-v6, the sector and the report timestamp. Pages 20–21 show the route from fiscal statements to starting earnings. Page 22 gives all three annual cash-flow observations for Visa and the model result of USD 345.11 per share.')
+para('Start with the model identifier damodaran-sector-v6, the sector and the report timestamp. Pages 20–21 show the route from fiscal statements to starting earnings. Page 22 gives all three annual cash-flow observations for Visa and the model result of the former build 35 value of USD 345.11 per share.')
 para('For a different result, compare the fiscal-year dates, the reported and averaged working-capital effects, and operating cash flow and capital spending. Then check the growth estimate, discount currency, share basis and personal assumptions. Pages 23–26 cover these steps.')
 head('Provider documentation')
 def ext(label,url):
@@ -273,5 +274,9 @@ ext('Yahoo Finance · Market data and providers','https://help.yahoo.com/kb/SLN2
 end([gl('Build instructions','docs/BUILDING.md'),gl('Yahoo adapter checks','docs/YFINANCE-1.8.0.md'),gl('Financial methods','docs/ANALYSIS.md')])
 from valuation_appendix import render
 render()
+import sys
+sys.path.insert(0,str(REPO/'scripts/technical-reference'))
+from edition37 import add_pages
+add_pages(doc,'en')
 c.save()
 print('Page clearance:',verified)

@@ -17,8 +17,8 @@
         "De koers is lager dan 85% van de modelwaarde."
       ]
     ],
-    "case_title": "Visa, 2 december 2026",
-    "case": "Bij een koers van 424,97 USD is de premie 23,14% op de strikte waarde van 345,11 USD en 15,67% op de gematigde waarde van 367,39 USD. Beide zijn rood. De gematigde bovengrens is 422,50 USD. Bij M = 100 zijn koersen van 85 en 115 oranje, 84,99 groen en 115,01 rood. Bij M ≤ 0 en een positieve koers is de vlag rood zonder percentage. Zonder modelwaarde of vergelijkbare koers ontbreekt een oordeel. Bewerken, herstellen of wisselen tussen DCF en Gordon werkt de vlag bij. Ook Mastercard toont tweemaal rood bij 661,42 USD en modelwaarden van 449,51 en 526,20 USD."
+    "case_title": "Modelvoorbeeld met vaste invoer, geen actuele beursgegevens.",
+    "case": "Rekenvoorbeeld: bij een modelwaarde van €100 geeft €84,99 groen, €85 en €115 oranje en €115,01 rood. De band is een modelkeuze. Vergelijk ook de gevoeligheid voor groei en rente."
   },
   "en": {
     "title": "The flag beside the ticker",
@@ -38,8 +38,8 @@
         "Price is below 85% of model value."
       ]
     ],
-    "case_title": "Visa, 2 December 2026",
-    "case": "At USD 424.97, the premium is 23.14% over the strict value of USD 345.11 and 15.67% over the moderate value of USD 367.39. Both are red. The moderate upper limit is USD 422.50. At M = 100, prices of 85 and 115 are orange, 84.99 green, and 115.01 red. A positive price with M ≤ 0 is red without a percentage. A missing model value or comparable price gives no verdict. Changes to inputs, restoring defaults or switching DCF/Gordon updates the flag. Mastercard is also red in both models at USD 661.42 against USD 449.51 and USD 526.20."
+    "case_title": "Model illustration with fixed inputs, independent of live prices.",
+    "case": "Worked example: for a model value of $100, $84.99 is green, $85 and $115 are orange, and $115.01 is red. The band is a model setting. Examine how growth and discount assumptions affect the result."
   },
   "fr": {
     "title": "Le repère près du symbole",
@@ -59,8 +59,8 @@
         "Le cours est inférieur à 85 % de la valeur estimée."
       ]
     ],
-    "case_title": "Visa, 2 décembre 2026",
-    "case": "À 424,97 USD, la prime atteint 23,14 % sur la valeur stricte de 345,11 USD et 15,67 % sur la valeur modérée de 367,39 USD. Les deux repères sont rouges. Le seuil supérieur modéré est de 422,50 USD. Si M = 100, les cours de 85 et 115 sont orange, 84,99 vert et 115,01 rouge. Si M ≤ 0 et que le cours est positif, le repère est rouge sans pourcentage. Sans valeur ou cours comparable, aucun avis ne s’affiche. Modifier ou rétablir les hypothèses ou changer de modèle DCF/Gordon actualise le repère. Mastercard apparaît aussi en rouge dans les deux cas, à 661,42 USD pour des valeurs de 449,51 et 526,20 USD."
+    "case_title": "Exemple de calcul à données fixes, indépendant des cours en direct.",
+    "case": "Exemple : pour M = 100 €, 84,99 € donne un indicateur vert, 85 € et 115 € orange, et 115,01 € rouge. La bande est une convention du modèle. Examinez la sensibilité à la croissance et au taux."
   },
   "de": {
     "title": "Die Kennzeichnung am Kürzel",
@@ -80,8 +80,8 @@
         "Der Kurs liegt unter 85 % des Modellwerts."
       ]
     ],
-    "case_title": "Visa, 2. Dezember 2026",
-    "case": "Bei 424,97 USD beträgt der Aufschlag 23,14 % auf den strengen Modellwert von 345,11 USD und 15,67 % auf den moderaten Wert von 367,39 USD. Beide sind rot. Die moderate Obergrenze liegt bei 422,50 USD. Bei M = 100 sind Kurse von 85 und 115 orange, 84,99 grün und 115,01 rot. Bei positivem Kurs und M ≤ 0 erscheint Rot ohne Prozentwert. Fehlen Modellwert oder vergleichbarer Kurs, entfällt das Urteil. Eingabeänderungen, Zurücksetzen oder der Wechsel zwischen DCF und Gordon aktualisieren die Markierung. Mastercard ist bei 661,42 USD gegenüber 449,51 und 526,20 USD ebenfalls in beiden Modellen rot."
+    "case_title": "Rechenbeispiel mit festen Eingaben, unabhängig von Livekursen.",
+    "case": "Beispiel: Bei einem Modellwert von 100 € ist 84,99 € grün, 85 € und 115 € sind orange und 115,01 € ist rot. Die Bandbreite ist eine Modellannahme. Prüfen Sie die Empfindlichkeit gegenüber Wachstum und Zins."
   },
   "es": {
     "title": "El indicador junto al símbolo",
@@ -101,8 +101,8 @@
         "El precio es inferior al 85 % del valor estimado."
       ]
     ],
-    "case_title": "Visa, 2 de diciembre de 2026",
-    "case": "A 424,97 USD, la prima es del 23,14 % sobre el valor estricto de 345,11 USD y del 15,67 % sobre el moderado de 367,39 USD. Ambos son rojos. El límite superior moderado es 422,50 USD. Con M = 100, los precios 85 y 115 son naranjas, 84,99 verde y 115,01 rojo. Con precio positivo y M ≤ 0, el indicador es rojo sin porcentaje. Sin valor o precio comparable no se emite un juicio. Cambiar o restablecer las hipótesis o alternar entre DCF y Gordon actualiza el indicador. Mastercard también aparece en rojo a 661,42 USD frente a valores de 449,51 y 526,20 USD."
+    "case_title": "Ejemplo con datos fijos, independiente de las cotizaciones en directo.",
+    "case": "Ejemplo: con M = 100 €, 84,99 € da verde, 85 € y 115 € naranja, y 115,01 € rojo. La banda es una decisión del modelo. Examina la sensibilidad a crecimiento y descuento."
   },
   "it": {
     "title": "L’indicatore accanto al simbolo",
@@ -122,8 +122,8 @@
         "Il prezzo è inferiore all’85% del valore stimato."
       ]
     ],
-    "case_title": "Visa, 2 dicembre 2026",
-    "case": "A 424,97 USD il premio è del 23,14% sul valore rigoroso di 345,11 USD e del 15,67% su quello moderato di 367,39 USD. Entrambi sono rossi. Il limite superiore moderato è 422,50 USD. Con M = 100, le quotazioni 85 e 115 sono arancioni, 84,99 verde e 115,01 rossa. Con prezzo positivo e M ≤ 0, l’indicatore è rosso senza percentuale. Se manca il valore o un prezzo comparabile, il giudizio è assente. Modificare o ripristinare i dati o passare da DCF a Gordon aggiorna l’indicatore. Anche Mastercard è rossa in entrambi i modelli, a 661,42 USD contro valori di 449,51 e 526,20 USD."
+    "case_title": "Esempio con dati fissi, indipendente dalle quotazioni in tempo reale.",
+    "case": "Esempio: con M = 100 €, 84,99 € dà verde, 85 € e 115 € arancione e 115,01 € rosso. La fascia è una scelta del modello. Esamina la sensibilità a crescita e tasso."
   },
   "pt": {
     "title": "O indicador junto ao símbolo",
@@ -143,7 +143,7 @@
         "A cotação é inferior a 85% do valor estimado."
       ]
     ],
-    "case_title": "Visa, 2 de dezembro de 2026",
-    "case": "A 424,97 USD, o prémio é de 23,14% sobre o valor estrito de 345,11 USD e de 15,67% sobre o moderado de 367,39 USD. Ambos são vermelhos. O limite superior moderado é 422,50 USD. Com M = 100, as cotações de 85 e 115 são laranja, 84,99 verde e 115,01 vermelha. Com cotação positiva e M ≤ 0, o indicador é vermelho sem percentagem. Sem valor ou cotação comparável, não há juízo. Alterar ou repor os dados ou alternar entre DCF e Gordon atualiza o indicador. A Mastercard também aparece a vermelho nos dois modelos, com cotação de 661,42 USD e valores de 449,51 e 526,20 USD."
+    "case_title": "Exemplo com dados fixos, independente das cotações em direto.",
+    "case": "Exemplo: com M = 100 €, 84,99 € dá verde, 85 € e 115 € laranja e 115,01 € vermelho. A banda é uma escolha do modelo. Examine a sensibilidade ao crescimento e à taxa de desconto."
   }
 }

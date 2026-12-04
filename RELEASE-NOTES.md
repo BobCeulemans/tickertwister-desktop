@@ -1,3 +1,19 @@
+# Tickertwister Desktop v1.2.0 · Build 38
+
+4 December 2026 · Apple Silicon · macOS 14 or later.
+
+A real-estate company can leave the standard CapEx line blank and still report its property investments elsewhere in the cash flow statement. The AFFO model now checks the same fiscal year's alternative lines. When no qualifying figure is available, the app can estimate maintenance spending at 35% of positive depreciation and amortisation. **Sources and assumptions** shows the source or estimate. You can enter your own starting AFFO.
+
+When a research review falls due, select the company in the reminder to open its dossier. The seven user guides, seven illustrated field guides and both technical references cover the updated workflow and valuation method.
+
+## Also included in v1.2.0
+
+The DCF offers two valuation lenses, a two-stage forecast, optional mid-year discounting and buyback or dilution projections. Enterprise models include short-term investments in cash and deduct positive minority interests. REITs use an AFFO-like cash-flow estimate. Banks retain 5%/6% annual growth caps and 65% of latest net income. Insurers and holdings retain 100% of their sector base and 6%/8% growth caps.
+
+Five historical tests join the original 39 weighted criteria. Saved reports preserve their earlier score until refreshed. The Mac workspace adds a resizable sidebar, SWOT fields, in-app review reminders, searchable AI archives and a complete company report printed from Analysis. Seven user guides, seven illustrated field guides and two technical references explain the changes. See the [documentation table](README.md#user-guides).
+
+---
+
 # Tickertwister Desktop v1.1.1 · Build 36
 
 2 December 2026 · Apple Silicon · macOS 14 or later.

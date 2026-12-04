@@ -13,13 +13,13 @@ for idx,s in enumerate(['Van ingevoerde ticker tot onderbouwd antwoord','op een 
     txt(L,H-337-idx*24,s,'Sans',15,'#E2EDE4')
 rule(L,H-393,R,'#547568')
 txt(L,H-429,'REFERENTIE-UITGAVE','SansB',9,'#DEBE7F')
-txt(L,H-458,'v1.1.1  ·  build 36  ·  Apple Silicon','SansB',15,'#FFFFFF')
+txt(L,H-458,'v1.2.0  ·  build 38  ·  Apple Silicon','SansB',15,'#FFFFFF')
 txt(L,H-483,'Waarderingsregels, brongegevens en diagnose voor deze uitgave.','Sans',10.6,'#DCE8DE')
 for i,(name,pgno) in enumerate([('Van ticker naar rapport',4),('Bèta en waardering van KBC.BR',12),('Een onvolledig Yahoo-antwoord',13),('Werken vanuit de supportmail',17)]):
     yy=H-550-i*35
     txt(L,yy,name,'Sans',12.3,'#FFFFFF');right(R,yy,f'{pgno:02}  ›','SansB',11,'#E9CC91')
     rule(L,yy-9,R,'#426B5C');jump(L,yy-8,CW,26,pgno)
-txt(L,43,'Nederlandstalige supportreferentie  ·  2 december 2026','Sans',9,'#DCE8DE')
+txt(L,43,'Nederlandstalige supportreferentie  ·  4 december 2026','Sans',9,'#DCE8DE')
 end()
 start(2,'Leeswijzer','Begin bij de vraag van de gebruiker. Klik op een onderwerp of gebruik de bladwijzers in je pdf-lezer.')
 for i in range(3,N+1):
@@ -27,15 +27,15 @@ for i in range(3,N+1):
     txt(L,yy-13,f'{i:02}','SansB',10,green)
     txt(L+32,yy-13,pages[i-1][0],'SansB',10.4)
     right(R,yy-13,pages[i-1][1],size=8.65,color=muted)
-    rule(L,yy-16.5,R);jump(L,yy-16.5,CW,16.5,i);doc.y-=19.0
+    rule(L,yy-16.5,R);jump(L,yy-16.5,CW,16.5,i);doc.y-=17.1
 head('Hoe lees je de bewijskracht?')
-para('De voetregels verwijzen naar de broncode van v1.1.1. Het bronarchief in de app bevat dezelfde code van build 36. Pagina’s 20–26 volgen de waardering van broncijfer tot bewaard scenario.')
+para('De voetregels verwijzen naar de openbare repository. Neem het bronarchief uit deze build voor de exacte implementatie. Pagina’s 20–30 volgen de waardering van broncijfers tot rekenankers.')
 end([gl('Bronarchief van de release','README.md'),gl('Rekenmethode','docs/ANALYSIS.md')])
 start(3,'01  /  Uitvoering','Drie talen hebben elk een eigen taak. Het venster, de gegevenstabel en het waarderingsscherm worden op dezelfde Mac uitgevoerd.')
-table(['Laag','Onderdelen in v1.1.1','Verantwoordelijkheid'],[
+table(['Laag','Onderdelen in v1.2.0','Verantwoordelijkheid'],[
 ('macOS · Swift','AppKit, WebKit, PDFKit. Sources/main.swift en CompanyTools.swift.','Venster, menu’s, bestandskiezers, toetsing van aanvragen, starten van de rekenhulp, sleutelhanger, netwerk voor grafiek en AI, printdialoog.'),
 ('Interface · JavaScript','React en React DOM 19.2.6, JSX en .mjs in web/. De lokale bundel wordt in WKWebView geladen.','Invoer, lijsten, dossierbediening, persoonlijke scoreweging, DCF, Gordon Growth, vergelijking, weergave en rapportopmaak.'),
-('Financiële hulp · Python','CPython 3.14.10, yfinance 1.8.0, pandas 3.1.0, NumPy 2.5.4, curl_cffi 0.17.0.','Ophalen van financiële gegevens, tabellen op datum uitlijnen, 39 criteria uitvoeren, ratio’s en herkomst naar JSON omzetten.'),
+('Financiële hulp · Python','CPython 3.14.10, yfinance 1.8.0, pandas 3.1.0, NumPy 2.5.4, curl_cffi 0.17.0.','Ophalen van financiële gegevens, tabellen op datum uitlijnen, 44 criteria uitvoeren, ratio’s en herkomst naar JSON omzetten.'),
 ('Bouwen','Node.js ≥22, esbuild 0.28.2, PyInstaller 6.22.3 en de Swift-compiler.','esbuild bundelt React. PyInstaller verpakt de Python-omgeving. De release bevat zowel webbestanden als de uitvoerbare YahooEngine.')
 ],[.19,.36,.45])
 head('Waar zit Java in dit verhaal?')
@@ -64,7 +64,7 @@ para('Swift beëindigt een nog lopende engine na 150 seconden. De interface wach
 head('Een analyse lezen')
 para('Ververs het geopende bedrijf in Analyse. Bovenaan het groene kader staat de waarderingsvlag direct links van de ticker. De ticker staat uiterst rechts (p. 25). Het groene waarderingskader volgt op de vier indicatoren Kwaliteit, Dekking, Vrije kasstroom en ROE. Klap de koershistorie of de bedrijfsomschrijving open. Open Bronnen en aannames onder het kader voor waarderingsinvoer en berekeningsformules. Klap 08, Scorecriteria open. De uitleg over de kwaliteitsscore staat daar boven de criteria.')
 end([gl('Invoer','web/data.mjs'),gl('Lijstbewerking','web/tickerBatch.mjs'),gl('Berichtenbrug','web/native.mjs'),gl('Procesbeheer','Sources/main.swift')])
-start(5,'03  /  Yahoo Finance','Dit register beschrijft bibliotheekaanroepen in Desktop-build 36. Eén functie kan meerdere HTTP-verzoeken veroorzaken of reeds beschikbare gegevens hergebruiken.')
+start(5,'03  /  Yahoo Finance','Dit register beschrijft bibliotheekaanroepen in Desktop-build 38. Eén functie kan meerdere HTTP-verzoeken veroorzaken of reeds beschikbare gegevens hergebruiken.')
 table(['Aanleiding','Oproep of bron','Antwoord en gebruik'],[
 ('Start van elke nieuwe analyse','yf.Ticker(symbool), daarna get_info()','Bedrijfsprofiel en koersvelden. yfinance combineert onder meer statistieken, bedrijfsprofiel en koersinformatie. Optionele aanvullende informatie kan een extra opvraag vereisen.'),
 ('Vervolgens, na elkaar','get_income_stmt(), get_balance_sheet(), get_cashflow()','Voor elk: freq=yearly, pretty=False. Tabellen met rapportposten op rijen en werkelijke boekjaareinden op kolommen. De app kan de andere staten gebruiken als één tabel ontbreekt.'),
@@ -123,7 +123,7 @@ end([gl('Valuta','engine/currency_data.py'),gl('Rente per munt','engine/sovereig
 start(9,'07  /  Reproductie van de score','De Python-regels bepalen het oorspronkelijke onderzoeksresultaat. De gebruiker kan in de interface daarna zijn eigen weging toepassen.')
 head('Van bronregel naar punten')
 para('FinAnalysis roept de oorspronkelijke regels aan op tabellen die eerst op boekjaareinde zijn uitgelijnd. Een criterium kan vaste punten, trendpunten of een gedeeltelijke bijdrage hebben. Bij ontbrekende gegevens of een ongeldige berekening draait de controle de punten en het maximum van de mislukte regel terug. Daarom verschilt het totaal aantal haalbare punten per dossier.')
-code(['score = 100 × behaalde beschikbare punten / beschikbare maxima','dekking = aantal beschikbare criteria / 39'])
+code(['score = 100 × behaalde beschikbare punten / beschikbare maxima','dekking = aantal beschikbare criteria / 44'])
 para('KBC.BR in de meting op p. 12 had 19,5 punten uit een beschikbaar maximum van 57,5. De deling geeft 33,913… en de app toont 34/100. De dekking was 17/39. Bij twee bedrijven met dezelfde score maar uiteenlopende dekking steunt het oordeel op een verschillend deel van de vragenlijst.')
 head('Drie controles die je zelf kunt narekenen')
 table(['Post','Berekening','Wat kan ontbreken?'],[
@@ -132,7 +132,7 @@ table(['Post','Berekening','Wat kan ontbreken?'],[
 ('Historische FCF-groei','CAGR uit positieve begin- en eindwaarde. Tijd = werkelijke dagen / 365,25. Voor deze groeiregel geldt volledig bij ≥20%, half bij positieve groei onder 20%.','Twee geldige periodes en positieve eindpunten zijn nodig. Een negatieve basis heeft hier geen gewone CAGR.')
 ],[.20,.47,.33],9)
 head('Oorspronkelijk en persoonlijk')
-para('De standaardfactor per criterium is 1. De interface kan de bijdrage met een persoonlijke factor van 0 tot 100 wegen. Een persoonlijke correctie kan op een beschikbaar, positief gewogen criterium met gemiste punten. Vraag bij een gemelde scoreafwijking naar de oorspronkelijke score, de persoonlijke score én de dekking. Alle 39 regels staan op p. 18.')
+para('De standaardfactor per criterium is 1. De interface kan de bijdrage met een persoonlijke factor van 0 tot 100 wegen. Een persoonlijke correctie kan op een beschikbaar, positief gewogen criterium met gemiste punten. Vraag bij een gemelde scoreafwijking naar de oorspronkelijke score, de persoonlijke score én de dekking. Alle 44 regels staan op p. 18.')
 end([gl('Regels','engine/analysis_rules.py'),gl('Toepassing','engine/tickertwister.py'),gl('Persoonlijke weging','web/weights.mjs')])
 start(10,'08  /  De zichtbare waardering','Python levert onderbouwde invoer. De interactieve waardering op het scherm wordt berekend in web/valuation.mjs.')
 table(['Yahoo-activiteit', 'Basis voor de prognose en groeigrenzen'],[
@@ -154,7 +154,7 @@ para('Re = Rf + modelbèta × landen-ERP. De valuta van de kasstroom bepaalt de 
 para('Het bijgeleverde bestand damodaran_erp_2026.json is gedateerd 5 januari 2026. Het bevat 5,01% voor België, 4,46% voor de VS en 4,23% voor onder meer Duitsland. Zonder overeenkomst geldt de vermelde terugvalwaarde van 5,00%. De tabel is offline beschikbaar en gebruikt procentpunten.')
 para('Voor banken, verzekeraars en financiële holdings geldt max(Yahoo-bèta, 1,0). Een persoonlijke bèta heeft voorrang, ook onder 1,0. Zonder bronbèta of persoonlijke bèta blijft de automatische CAPM leeg. Een persoonlijke discontovoet is een afzonderlijke aanname.')
 head('Projectie en kapitaalkosten')
-para('De DCF disconteert tien jaar kasstromen en een eindwaarde. Banken en verzekeraars/holdings geven direct de eigenvermogenswaarde. Credit Services gebruikt WACC in de kasstroomvaluta met de gerapporteerde of persoonlijke bèta. Standaarddisconto = max(WACC, 6%, tienjaarsrente). Ontbreekt WACC, dan geldt het minimum. Trek de nettoschuld eenmaal af voor de eigenvermogenswaarde. WACC weegt eigen en vreemd vermogen en past het belastingvoordeel alleen op schuld toe.')
+para('Buffett / Munger · Standaard kiest het model strikte groei, eindejaarsdiscontering en 0% aandeleninkoop. Voor een ondernemingswaardering is de rente de hoogste van 6% en de tienjaarsstaatsrente in de kasstroomvaluta. Banken, verzekeraars en financiële holdings gebruiken hun kostenvoet van het eigen vermogen (Re). CFA / Academic · Voor een ondernemingswaardering geldt WACC, met Re als terugval. De directe aandelenroute gebruikt Re. Er geldt geen 6%-vloer. Kasstromen vallen standaard halverwege het jaar, de eindwaarde aan het einde van jaar tien.')
 head('Gordon Growth en prijsvergelijking')
 para('Gordon Growth per aandeel = huidig jaarlijks dividend per aandeel × (1 + eeuwige groei) / (r − eeuwige groei). De app vereist een positief dividend, een positieve discontovoet boven de eeuwige groei en een geldig aantal aandelen. Bij een kleine afstand tussen r en groei is de uitkomst zeer gevoelig voor afronding en aannames.')
 para('Bij vergelijkbare valuta en aandelenbasis geldt veiligheidsmarge = 1 − beursprijs/modelwaarde en opwaarts potentieel = modelwaarde/beursprijs − 1. De twee percentages hebben dus een verschillende noemer.')
@@ -193,7 +193,7 @@ table(['Vorm','Inhoud en gedrag'],[
 ('AI-archief','Afgeronde antwoorden hebben eigen bestanden bij het profiel of de lokale opslag. Een bedrijf uit het dossier verwijderen ruimt een afzonderlijk gearchiveerde analyse niet automatisch op.')
 ],[.27,.73],9.4)
 head('Bewaarde bedrijven openen en verversen')
-para('Klik in de zijbalk op Mijn bedrijven om de lijst in of uit te klappen. Het geopende dossier blijft geselecteerd. Klap Mijn bedrijven in het dossier open om het geselecteerde bedrijf en Bekijk analyse te zien. Verwijder een bedrijf met het kruisje bij de vermelding. Ververs de selectie naast Export en Import. De zijbalk verwijst onder Werkruimte naar het AI-archief. Boven het archief in het dossier start je een AI-analyse.')
+para('Sleep de scheiding naast de zijbalk om de breedte te wijzigen. Klik op de titel Mijn bedrijven om de lijst in of uit te klappen. Schrijf sterktes, zwaktes, kansen en bedreigingen in de SWOT-velden. Plan een herbeoordeling en bewaar het dossier zodat je de herinnering kunt opvolgen. Je AI-archief toont de nieuwste analyse eerst. Zoek op een herkenbare titel of ticker om oudere antwoorden terug te vinden.')
 head('Wat kan support herstellen?')
 para('Bij opslaan worden dossierwijzigingen atomair geschreven. De revisiecontrole beschermt twee geopende exemplaren tegen overschrijven. Bij een conflict blijft de getypte tekst in het venster. Een volledig mislukte verversing markeert het dossier niet als gewijzigd. Bewaar een versleutelde export als je het dossier naar een andere Mac overbrengt.')
 para('Vraag welk bestandstype en welk profiel de gebruiker gebruikte. Voor een vergelijking tussen twee Macs zijn de bron, peildatum en aannames uit een geredigeerde momentopname meestal voldoende. Een eigen profielmap of de inhoud van de Sleutelhanger is voor die diagnose overbodig.')
@@ -205,7 +205,7 @@ table(['Actie', 'Gegevens en bestemming'],[
 ('Bericht per aanbieder', 'OpenAI gebruikt Responses met store=false, Gemini gebruikt generateContent en Claude gebruikt Messages. Elke adapter vraagt gestructureerde JSON op. De app controleert of alle zeven benoemde onderdelen tekst bevatten.'),
 ('Archiveren en vertalen', 'Het archief bewaart aanbieder, model, invoer, taal en antwoord. Controleer voor een vertaling de bestemming en bevestig een afzonderlijke betaalde aanvraag. Die verzendt de zeven onderdelen en de doeltaal. De vertaling blijft gekoppeld aan het origineel.'),
 ('Bedrijfsinformatie', 'Apple Translation vertaalt bedrijfsomschrijvingen op ondersteunde Macs met macOS 15+ en kan een taalpakket downloaden. Bedrijven krijgen lokale tickerletters. Apple Aandelen openen is een aparte gebruikersactie.'),
-('Afdruk en export', 'Swift toont of print rapportpagina’s via WebKit en PDFKit. Afdrukken gebruiken dezelfde tickerletters. Een bewerkbare .tickertwister-momentopname heeft een eigen exportfunctie.'),
+('Afdruk en export','Druk vanuit Analyse het bedrijfsrapport af, met tabellen en grafieken. Beschikbare AI-analyses zijn vooraf geselecteerd voor opslaan en afdrukken. Controleer je selectie vóór je het resultaat deelt.'),
 ],[0.25, 0.75],9.2)
 para('De zeven onderdelen behandelen vergelijkbaarheid, winstgevendheid, balans, kasstroom, conclusie, vervolgonderzoek en beperkingen. Bij een AI-fout blijven de lokale berekeningen beschikbaar.')
 call('ALS EEN AI-AANVRAAG MISLUKT', 'Noteer aanbieder, model en melding. Een geweigerde sleutel, ontbrekende modeltoegang, opgebruikt tegoed of tijdelijke limiet vragen elk een andere actie. Na een time-out volgt geen automatische betaalde herhaling. Houd sleutels uit de supportmail.')
@@ -215,7 +215,7 @@ table(['Build','Wat veranderde er?'],[
 ('31 / 32 · v1.1.0','31 was de genotariseerde GitHub-uitgave. 32 was verpakt voor Apple’s winkelkanaal. De financiële engine en vastgelegde Python-bibliotheken waren dezelfde.'),
 ('33–34 · v1.1.1','Rente volgens valuta en ERP volgens land, meervoudige aandelenklassen, kasstromen per sector, gelijktijdige opslag, lokale tickerletters en drie AI-aanbieders.'),
 ('35','Kruiscontrole van werkkapitaal en vrije kasstroom, waarderingsvlag en aangepaste bediening van onderzoeksdossier, AI-voorkeuren en navigatie.'),
-('36','Mijn bedrijven is inklapbaar in de zijbalk. Het rapport toont historische, begrensde en toegepaste groei. De engine leest de actuele Treasury-jaartabel en hergebruikt de dividendreeks bij volledige dekking.')],[.26,.74],9.5)
+('36 / 37','Mijn bedrijven is inklapbaar in de zijbalk. Het rapport toont historische, begrensde en toegepaste groei. De engine leest de actuele Treasury-jaartabel en hergebruikt de dividendreeks bij volledige dekking. Build 37 voegt de twee lenzen, REITs, 44 gewogen criteria en het bedrijfsrapport toe.')],[.26,.74],9.5)
 head('Visa van muisklik tot zichtbare modelwaarde')
 para('Een Mac-proef op 2 december 2026 gebruikte de verpakte engines, dezelfde interface en per meting een lege gegevenscache. Build 35 deed er 9,05 en 9,39 seconden over. De nieuwe engine had bij de eerste start 20,96 seconden nodig, inclusief lokale macOS-controles. De tweede meting duurde 3,78 seconden. Dit zijn afzonderlijke waarnemingen.')
 para('De officiële Amerikaanse tienjaarsrente voor 1 december was 5,060%. Het ophalen van de jaartabel duurde 0,41 seconde. De tweede raadpleging hergebruikte de bewaarde rente. De vorige engine koos Yahoo ^TNX met 5,054%. Bij dezelfde bedrijfsgegevens ging de strikte modelwaarde van Visa van USD 345,11 naar USD 344,74 per aandeel.')
@@ -234,26 +234,28 @@ table(['Vraag uit de inbox','Antwoord en eerste controle'],[
 ],[.33,.67],9.4)
 end([('Nederlandstalige support','https://support.tickertwister.com/support/'),('Privacybeleid','https://support.tickertwister.com/privacy/'),gl('Methodiek','docs/ANALYSIS.md')])
 start(18,'Bijlage A  /  Index','De Nederlandse omschrijvingen geven de betekenis. De methodenamen rechts volgen de volgorde van de gepubliceerde referentielijst.')
-method=json.loads((REPO/'web/original-methods.mjs').read_text(encoding='utf-8').split('export default ')[1].strip().rstrip(';'))
+import subprocess
+method = json.loads(subprocess.check_output(['node','--input-type=module','-e',"import {scoreMethods} from './web/original-methods.mjs'; console.log(JSON.stringify(scoreMethods));"],cwd=REPO,text=True))
 names=['Koers / boekwaarde','Koers / winst (TTM)','Koers-winst / groei (PEG)','Ondernemingswaarde / EBITDA','Rendement op eigen vermogen','Rendement op netto materiële activa','Rendement op activa','Voorraaddagen','Voorraadrotatie','Dagen handelsvorderingen','Omloopsnelheid vorderingen','Dagen handelsschulden','Omloopsnelheid handelsschulden','Kasconversiecyclus','Brutowinstmarge','Nettowinstmarge','Ingehouden winst','Winst voor gewone aandeelhouders','Verwaterde winst per aandeel','Verkoop- en beheerskosten / brutowinst','Onderzoek en ontwikkeling / brutowinst','Kapitaaluitgaven / nettowinst','Afschrijvingen / brutowinst','Rentelasten / bedrijfswinst','Vorderingen / omzet','Current ratio','Quick ratio','Kasbuffer in maanden bedrijfskosten','Schuld / eigen vermogen','Totaal verplichtingen / eigen vermogen','Netto aangetrokken leningen','Vrije kasstroom (FCF)','Groei van FCF','Vrije kasstroom voor de onderneming','Groei van FCFF','Vrije kasstroom voor aandeelhouders','Groei van FCFE','Inkoop eigen aandelen','Uitgekeerde dividenden']
-assert len(method)==len(names)==39
-hrow=13.8
+names.extend(['Voorraad / omzet per jaar','Winstretentie bij positieve winst','Inkoop gedekt door operationele kasstroom','Dividend gedekt door operationele kasstroom','Dividend per aandeel over opeenvolgende jaren'])
+assert len(method)==len(names)==44
+hrow=12.1
 for i,(nl,key) in enumerate(zip(names,method),1):
     top=doc.y
     if i%2:rect(L,top-hrow,CW,hrow,'#EAF0EB')
-    txt(L+6,top-10.1,f'{i:02}','SansB',8.4,green);txt(L+29,top-10.1,nl,'Sans',8.9)
-    txt(L+267,top-10.1,key,'Mono',8.45)
+    txt(L+6,top-9.2,f'{i:02}','SansB',8.4,green);txt(L+29,top-9.2,nl,'Sans',8.9)
+    txt(L+267,top-9.2,key,'Mono',8.0)
     doc.y-=hrow
 doc.y-=9
 end([gl('Volledige methodenlijst','web/original-methods.mjs'),gl('Regelcode','engine/analysis_rules.py'),gl('Criteria op het scherm','web/criterionEvidence.mjs')])
 start(19,'Bijlage B  /  Naslag','Controleer de waardering met de bronnen en testen van dezelfde editie.')
 head('De broncode van deze uitgave')
-para('Open Contents/Resources/Source/Tickertwister-source.zip in het app-pakket. Het archief bevat web/valuationSector.mjs en web/valuation.mjs voor de sectorregels, engine/data/damodaran_erp_2026.json voor de ERP en Sources/AIProvider.swift voor aanvragen en antwoordcontrole per AI-aanbieder. De GitHub-links in de voetregels verwijzen naar de broncode voor v1.1.1.')
+para('Open Contents/Resources/Source/Tickertwister-source.zip in het app-pakket. Het archief bevat web/valuationSector.mjs en web/valuation.mjs voor de sectorregels, engine/data/damodaran_erp_2026.json voor de ERP en Sources/AIProvider.swift voor aanvragen en antwoordcontrole per AI-aanbieder. De links verwijzen naar de actuele publieke repository. Het archief in de app bevat de broncode van de geïnstalleerde editie.')
 head('Herhaalbare controles')
 para('Test de grens van 15% voor aandelen. Gebruik bij KBC.BR de Duitse Bund en Belgische ERP. Vergelijk voor bank, verzekeraar, Credit Services en operationeel bedrijf de gerapporteerde, toegepaste en persoonlijke bèta. Controleer Herstel beginwaarden.')
 code(['node --test tests/*.test.mjs','python -m pytest engine tests','node scripts/check-locales.mjs'])
 head('Een waardering volgen in de broncode')
-para('Begin bij de modelcode damodaran-sector-v6, de sector en het ophaaltijdstip van de analyse. Pagina’s 20–21 volgen de jaarrekening tot de startwinst. Pagina 22 toont de drie jaarlijkse kasstroomwaarnemingen van Visa en de modelwaarde van USD 345,11 per aandeel.')
+para('Begin bij de modelcode damodaran-sector-v6, de sector en het ophaaltijdstip van de analyse. Pagina’s 20–21 volgen de jaarrekening tot de startwinst. Pagina 22 toont de drie jaarlijkse kasstroomwaarnemingen van Visa en de toenmalige build 35-waarde van USD 345,11 per aandeel.')
 para('Bij een afwijkende uitkomst vergelijk je de boekjaardatums, het gerapporteerde en gemiddelde werkkapitaaleffect, de operationele kasstroom en de investeringsuitgaven. Controleer vervolgens de groei, discontovaluta, aandelenbasis en persoonlijke aannames op pagina’s 23–26.')
 head('Documentatie van de gegevensleveranciers')
 def ext(label,url):
@@ -265,5 +267,9 @@ ext('Yahoo Finance · Gegevensleveranciers en informatie over marktdata','https:
 end([gl('Bouwinstructies','docs/BUILDING.md'),gl('Yahoo-adaptervalidatie','docs/YFINANCE-1.8.0.md'),gl('Financiële methodiek','docs/ANALYSIS.md')])
 from valuation_appendix import render
 render()
+import sys
+sys.path.insert(0,str(REPO/'scripts/technical-reference'))
+from edition37 import add_pages
+add_pages(doc,'nl')
 c.save()
 print('Pagina’s en verticale ondergrens:',verified)

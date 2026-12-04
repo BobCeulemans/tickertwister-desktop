@@ -6,31 +6,35 @@
   <style>body{max-width:760px;margin:70px auto;padding:25px;background:#f4efe2;color:#244437;font:18px/1.7 Georgia}a{color:#244437}h1{font-size:38px}small{font-size:13px}</style>
 </head>
 <body>
-  <h1>Tickertwister Desktop</h1>
-  <p>Gebruikershandleiding · v1.1.1 (build 36)</p>
-  <p><a href="Handleiding.pdf">Open de geïllustreerde PDF-handleiding</a></p>
-  <p><a href="User-Guide-EN.pdf" lang="en">Open the illustrated English user guide</a></p>
-  <p><a href="User-Guide-FR.pdf" lang="fr">Français</a> · <a href="User-Guide-DE.pdf" lang="de">Deutsch</a> · <a href="User-Guide-ES.pdf" lang="es">Español</a> · <a href="User-Guide-IT.pdf" lang="it">Italiano</a> · <a href="User-Guide-PT.pdf" lang="pt">Português</a></p>
-  <p>Installatie, financiële screening, waardering, je eigen onderzoeksdossier, AI, accounts en afdrukrapporten. In elk van de zeven PDF’s vind je achteraan de rekenreferentie met de bron- en sectorregels, kapitaalkosten, grenzen, scenario’s en de 39 kwaliteitscriteria.</p>
-  <h2>De aannames van een waardering controleren</h2>
-  <p>In <b>Analyse</b> start je een waardering. De handleiding legt uit hoe je met Owner Earnings een modelwaarde per aandeel berekent. Een sterretje bij het aantal aandelen markeert een schatting op basis van de totale beurswaarde gedeeld door de koers van de gekozen aandelenklasse. De app gebruikt die schatting als ze meer dan 15% afwijkt van het gerapporteerde aantal en beide uitkomsten positief en geldig zijn.</p>
-  <p>In het CAPM komt de tienjaarsrente uit de waarderingsvaluta. Voor een waardering in euro’s gebruikt de app de Duitse Bund. De premie uit de tabel van prof. Aswath Damodaran volgt het vestigingsland. Je vindt het gekozen land en de premie bij de aannames van de waardering.</p>
-  <p>Bij banken is de startwinst 65% van de recentste nettowinst en is de automatische groei begrensd op 5% (strikt) of 6% (gematigd). Bij verzekeraars en financiële holdings gelden 6% en 8%. Controleer daar de operationele winst wanneer de nettowinst ongerealiseerde beleggingsresultaten bevat. Het model telt overtollige cash en aandelenportefeuilles niet afzonderlijk mee. Beide groepen hanteren een ondergrens van −20% voor automatische groei. Hun modelbèta heeft een vloer van 1,0 wanneer een Yahoo-bèta beschikbaar is. Een handmatig ingevoerde bèta heeft voorrang.</p>
-  <p>Nieuwe DCF-waarderingen starten met 2% eeuwigdurende groei. Bij banken, verzekeraars en financiële holdings kun je de berekende kostenvoet van het eigen vermogen aanpassen. Bij overige financiële bedrijven gebruikt de DCF de beschikbare WACC in de kasstroomvaluta. Bij gewone bedrijven geldt als ondergrens 6% of de hogere recente tienjaarsrente in die valuta. Bij <b>Bronnen en aannames</b> zie je het rekenwerk. Met <b>Herstel beginwaarden</b> keer je terug naar de sectoraannames.</p>
-  <p>Credit Services, zoals Visa, Mastercard, PayPal en American Express, start op 100% van de gewone Owner Earnings. De groeiplafonds zijn 10% en 12%. De WACC gebruikt de gerapporteerde bèta of de persoonlijke invoer. De DCF trekt de nettoschuld eenmaal af. Bij American Express vraagt ook de kredietportefeuille aandacht.</p>
-  <p>Een werkkapitaaluitstroom boven 25% van de laatste positieve nettowinst activeert een gemiddelde over de drie laatste boekjaren met beschikbare waarden. Ligt ook dat gemiddelde onder −25% van die winst, dan vergelijkt de app de bijgestelde Owner Earnings met 60% van de positieve directe vrije kasstroom van het laatste boekjaar. Alleen wanneer de bijgestelde winst strikt lager is én drie volledige opeenvolgende jaarparen beschikbaar zijn, wordt de gemiddelde directe vrije kasstroom de prognosebasis. Directe vrije kasstroom is de operationele kasstroom verminderd met de absolute totale kapitaalinvesteringen. Anders blijft de bijgestelde startwaarde behouden. Het sterretje bij de startwinst verklaart de keuze. Je kunt de waarde zelf aanpassen en herstellen.</p>
-  <p>In Bronnen en aannames zie je hoe het sectorplafond de groei begrenst. Bij BRK-A geeft 20,58% omzetgroei 6% (strikt) en 8% (gematigd). Bij KBC.BR geeft 8,04% respectievelijk 5% en 6%. De DCF start met de strikte waarde. Bij een eigen invoer zie je welke groei je berekening gebruikt.</p>
-  <h2>De recentste cijfers bekijken</h2>
-  <p>Vernieuw één geopende ticker bij Analyse. Vernieuw de selectie bij Mijn bedrijven in het dossier naast import en export. De vier kerncijfers leiden naar Waarde en koers in het groene kader, met daaronder de uitklapbare formules. De ticker staat helemaal rechts. De vlag direct links ervan vergelijkt de beurskoers met de modelwaarde per aandeel. Boven 115% van de modelwaarde is de vlag rood (Overgewaardeerd), onder 85% groen (Ondergewaardeerd) en daartussen oranje (Redelijk gewaardeerd), beide grenzen inbegrepen. Bij een positieve koers en een modelwaarde van nul of lager is de vlag rood en ontbreekt de procentuele premie. Ontbreekt de waarde of vergelijkbare koers, dan verschijnt er geen oordeel. De vlag volgt de actuele DCF- of Gordon-invoer. Bedrijfsiconen gebruiken lokaal aangemaakte tickerletters.</p>
-  <p>In Bronnen en aannames staan de valuta, de datum en de bron van de rente. Voor USD leest de app de tienjaarsrente uit de actuele jaartabel van de Amerikaanse Treasury. Zo nodig raadpleegt ze FRED. Voor de dividendtabel hergebruikt de app de opgehaalde dagreeks als die alle benodigde boekjaren dekt. Anders haalt ze die periode apart op.</p>
-  <h2>AI-analyse en vertaling</h2>
-  <p>Kies in de AI-instellingen OpenAI, Google Gemini of Anthropic Claude. Controleer in de voorvertoning de aanbieder, het model en de cijfers of te vertalen tekst. Elke dienst heeft een eigen API-sleutel. Het archief vermeldt de aanbieder en het model bij elk antwoord en bewaart de originele tekst na vertaling.</p>
-  <p>De toelichting bij de kwaliteitsscore staat bij 08 · Scorecriteria. Na een geslaagde aanvraag is het tickerveld klaar voor je volgende bedrijf. In de zijbalk vind je AI-analyse onder Werkruimte. Klik in de zijbalk op Mijn bedrijven om de lijst in of uit te klappen. Het geopende dossier blijft geselecteerd. In het onderzoeksdossier kun je Mijn bedrijven ook openklappen om de analyse te bekijken of een vermelding te verwijderen.</p>
-  <h2>Meerdere bedrijven verwijderen</h2>
-  <p>Klik in <b>Mijn bedrijven</b> op het kruisje bij een bedrijf en bevestig met <b>Verwijder</b>. Herhaal dit voor elk bedrijf dat je wilt verwijderen. Met <b>Maak verwijderen ongedaan</b> zet je bedrijven met hun notities één voor één terug, het laatst verwijderde eerst. Klik één keer op <b>Bewaar dossierwijzigingen</b> om alle resterende verwijderingen vast te leggen.</p>
-  <h2>Een dossier naar je tweede Mac brengen</h2>
-  <p>Dossiers staan lokaal. Bewaar je wijzigingen, open Mijn bedrijven en selecteer de bedrijven voor export. Met Alles selecteren neem je ook losstaande AI-analyses mee. Bewaar het versleutelde .ttdossier-bestand met een afzonderlijk wachtwoord van minstens 12 tekens. Zet het bestand over via AirDrop of een externe schijf. Meld je op de tweede Mac aan bij Tickertwister Desktop, importeer en controleer de aantallen. De bestaande bedrijven blijven standaard behouden. Voer de API-sleutel voor elke gewenste AI-aanbieder op de tweede Mac opnieuw in.</p>
-  <p>De broncode en technische bouwinstructies staan in het meegeleverde broncodearchief. Lees LICENSE en NOTICE voor licentievoorwaarden en externe componenten.</p>
-  <small>Copyright ©2026 Bob Ceulemans<br>All Rights Reserved.</small>
+<main>
+<h1>Tickertwister Desktop</h1>
+<p>Gebruikershandleiding · v1.2.0 (build 38)</p>
+<p><a href="User-Guide-NL.pdf">Open de volledige Nederlandstalige PDF-handleiding</a></p>
+<h2>Een onderneming onderzoeken</h2>
+<p>Voer een ticker in. Controleer de onderneming, boekjaren, valuta en bron van de cijfers. Open de jaarrekening als een post vragen oproept.</p>
+<p>Lees de kwaliteitsscore samen met de dekking. De 44 criteria hebben eigen gewichten. De score is 100 × behaalde gewogen punten / beschikbare gewogen punten. Een ontbrekend cijfer telt niet als nul.</p>
+<p>Open Waarde en prijs. Noteer de gebruikte kasstroom, groei, rente en aandelenbasis. Een berekende waarde is gevoelig voor elk van die aannames.</p>
+<h2>Twee lenzen voor de DCF</h2>
+<p>Buffett / Munger · Standaard kiest het model strikte groei, eindejaarsdiscontering en 0% aandeleninkoop. Voor een ondernemingswaardering is de rente de hoogste van 6% en de tienjaarsstaatsrente in de kasstroomvaluta. Banken, verzekeraars en financiële holdings gebruiken hun kostenvoet van het eigen vermogen (Re).</p>
+<p>CFA / Academic · Voor een ondernemingswaardering geldt WACC, met Re als terugval. De directe aandelenroute gebruikt Re. Er geldt geen 6%-vloer. Kasstromen vallen standaard halverwege het jaar, de eindwaarde aan het einde van jaar tien.</p>
+<p>De gekozen groei g geldt vijf jaar. Is g hoger dan h, dan wordt de groei voor jaar 6–10 de hoogste van h en 70% van g. Anders blijft g gelden. Bij 10% en h = 2% wordt dat 10%, gevolgd door vijf jaar 7%. Constante groei over tien jaar is een eigen keuze.</p>
+<p>Na jaar tien groeit de laatste kasstroom met h (standaard 2%). Deel die kasstroom van jaar elf door r − h voor de eindwaarde op jaar tien en reken die terug naar vandaag.</p>
+<p>Inkoop staat op 0%. De historische knop gebruikt de jaarlijkse daling van het aantal aandelen, begrensd op ±3%. Een stijging van het aantal aandelen betekent verwatering. Aandelen in jaar tien = basisaantal × (1 − netto-inkoop)^10.</p>
+<p>De DCF stemt de aannames niet af op de beurskoers. Marktgegevens dienen wel voor de WACC-gewichten en, bij verschillende aandelenklassen, voor de toets beurswaarde/koers. De vlag vergelijkt pas aan het eind prijs en modelwaarde.</p>
+<h2>Van broncijfers naar waarde</h2>
+<p>Een uitstroom groter dan 25% van de jongste positieve nettowinst activeert een meerjaarscontrole. Blijft het gemiddelde extreem en is de aangepaste kasstroom lager dan 60% van de jongste positieve vrije kasstroom, dan gebruikt de app drie volledige jaren OCF min absolute capex. Anders behoudt zij het gemiddelde werkkapitaaleffect.</p>
+<p>Voor ondernemingswaarde trekt de app nettoschuld en positieve minderheidsbelangen af. Nettoschuld = brutoschuld min kas en gerapporteerde kortlopende beleggingen op dezelfde balansdatum. Negatieve nettoschuld voegt waarde toe. WACC weegt altijd brutoschuld.</p>
+<p>Bank · 65% van de laatste jaarwinst, directe aandelenwaarde.</p>
+<p>Verzekering / financiële holding · 100% van de sectorbasis, directe aandelenwaarde.</p>
+<p>Vastgoed / REIT · AFFO = nettowinst + afschrijvingen − onderhoud. Neem eerst CapEx, dan vastgoedinvesteringen. Bij positieve afschrijvingen is onderhoud maximaal 50% daarvan. Ontbreken beide bronnen, dan schat het model 35% van de positieve afschrijvingen. Gebruik het eerste beschikbare bedrag op dezelfde boekjaardatum, in absolute waarde. Ook een gemelde nul telt. Bronnen en aannames toont de gebruikte post of de schatting. De AFFO-startwaarde is aanpasbaar. Het werkkapitaal blijft buiten de ondernemingswaardering. Groeigrens 4% / 6%.</p>
+<p>Bij banken, verzekeraars en financiële holdings is de automatische bèta minimaal 1. De directe aandelenroute slaat de nettoschuld- en minderheidsbrug over.</p>
+<h2>Je onderzoeksdossier</h2>
+<p>Sleep de scheiding naast de zijbalk om de breedte te wijzigen. Klik op de titel Mijn bedrijven om de lijst in of uit te klappen.</p>
+<p>Noteer je SWOT, kies een datum en bewaar het dossier. Klik op de revisiemelding om meteen het dossier van dat bedrijf te openen.</p>
+<p>Je AI-archief toont de nieuwste analyse eerst. Zoek op een herkenbare titel of ticker om oudere antwoorden terug te vinden.</p>
+<p>Druk vanuit Analyse het bedrijfsrapport af, met tabellen en grafieken. Beschikbare AI-analyses zijn vooraf geselecteerd voor opslaan en afdrukken. Controleer je selectie vóór je het resultaat deelt.</p>
+<p>De app bewaart het lokale profiel versleuteld. Een losse .tickertwister of PDF kan leesbare onderzoeksinformatie bevatten. Yahoo ontvangt opvragingen via yfinance. Optionele AI stuurt de vooraf getoonde gegevens naar de gekozen aanbieder na jouw bevestiging.</p>
+<p><a href="https://support.tickertwister.com/support/">Support</a> · <a href="https://support.tickertwister.com/privacy/">Privacybeleid</a></p>
+</main>
 </body>
 </html>

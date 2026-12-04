@@ -10,6 +10,7 @@ def render():
         ('Bank', '65% of the newest available annual net income. Retained 35% models capital needs.', 'Equity value. Cost of equity. 5% / 6%.'),
         ('Insurer or financial holding', '100% of net income for an insurer. A holding previously classified as a general financial business retains net income + D&amp;A − full |capex|.', 'Equity value. Cost of equity. 6% / 8%.'),
         ('Other financial business', 'Net income + D&amp;A − full |capex|. No working-capital component.', 'Enterprise value. WACC subject to floor. 10% / 12%.'),
+        ('REIT', 'Income + D&amp;A − maintenance. Use standard capex, then property investment, capped at 50% of positive D&amp;A. If both are missing, estimate 35% of positive D&amp;A. See page 30.', 'Enterprise. 4% / 6%.'),
     ], [.23,.47,.30], 9.2)
     para('¹ Strict / moderate maximum annual growth during the explicit ten years. Credit Services takes priority. The bank branch looks for “bank” in the industry within a financial or unspecified sector. Financial Conglomerates and Asset Management fall within the insurer/holding group for financial or unspecified sectors.')
     head('Reading an annual operating cash-flow proxy')
@@ -30,7 +31,7 @@ def render():
     para('For example, consider an industrial business with net income of 100, offsetting D&amp;A and maintenance capex, and WC of −40 in each of three years. Adjusted OE is 60. If direct FCF is 50, its 60% threshold is 30. The model keeps starting OE of 60 and the structural cash outflow. In the OE detail, the asterisk distinguishes the applied mean or direct FCF from the historical source entries.')
     end()
 
-    start(22, 'Valuation  /  3 of 7', 'Visa Inc. (V), Credit Services. The table shows the last three September year ends in the 2 December 2026 snapshot. All amounts in the tables are USD billions unless indicated.')
+    start(22, 'Valuation  /  3 of 7', 'Visa Inc. (V), Credit Services · build 35. The table shows the last three September year ends in the 2 December 2026 snapshot. All amounts in the tables are USD billions unless indicated.')
     table(['Fiscal year', 'Net income', 'Signed WC', 'OCF', '|Capex|', 'Direct FCF'], [
         ('2024','19.743','−15.432','19.950','1.257','18.693'),('2025','20.058','−15.172','23.059','1.482','21.577'),('2026','23.504','−19.859','23.728','1.671','22.057'),
     ], [.18,.17,.17,.16,.15,.17], 9.8)
@@ -57,7 +58,7 @@ def render():
     para('Banks, insurers and holdings use Re directly. An available reported beta below 1.0 becomes 1.0 in the automatic calculation. A personal beta overrides that floor. A missing beta stays missing. The user can set a personal cost of equity. Credit Services and general financial businesses use their ordinary beta for WACC.')
     head('Weighted average cost of capital')
     para('WACC = E/(D+E) × Re + D/(D+E) × Rd × (1−tax). E is market capitalization aligned to the statement currency. D is nonnegative closing gross debt. For D = 0, WACC equals Re. Use period-aligned interest and tax for the 12 months ending on the balance date, including an annual statement at that date.')
-    para('Rd = |interest| / D, bounded to [Rf, Rf + 10 percentage points]. Missing interest implies Rf + 1.5 points before bounding. Tax = tax expense / positive pretax income, otherwise use the country benchmark (unmapped country 25%). Bound tax to 0–35%. Ordinary DCF defaults to max(6%, currency Rf), or 6% if Rf is absent. Credit Services/general financial DCF uses at least that floor and a valid WACC, otherwise the floor.')
+    para('Rd = |interest| / D, bounded to [Rf, Rf + 10 percentage points]. Missing interest implies Rf + 1.5 points before bounding. With positive pretax income use tax expense / pretax income. Bound the result to 0–35%. See p. 27 for both lenses.')
     end()
 
     start(24, 'Valuation  /  5 of 7', 'Check the currency, the number of shares represented by the listing and the balance-sheet date before comparing a model value with the quoted price.')
@@ -68,19 +69,19 @@ def render():
     para('Start from the stored valuation share basis or Yahoo’s positive outstanding shares. Where market cap and current price are both positive and use the same major quote unit, compare implied shares = market cap / price to reported shares. If |implied − reported| / reported exceeds 15%, round implied shares to whole class equivalents and mark with *. Exactly 15% keeps the reported count. Quote subunits require a verified market-cap unit before use.')
     para('Use the displayed dated snapshot for class comparisons such as BRK-A. Implied shares express the whole capitalization in units of that particular listing. Where the primary count is absent, identifiable year-end ordinary shares or issued shares less reported treasury shares can supply a fallback. The denominator must be a positive safe integer. Previously stored fiscal share counts are used only where their basis is known.')
     head('Net debt and capital weights answer different questions')
-    para('Net debt = gross debt − cash and equivalents, from the stored valuation inputs or the latest complete annual/quarterly balance with both amounts on the same date. Enterprise DCF subtracts this once. Net cash gives negative net debt and increases equity value. Enter zero only for a verified zero balance. Banks, insurers and holdings discount equity flows directly. WACC uses gross debt for capital weights.')
+    para('Enterprise value is reduced by net debt and positive minority interests. Net debt = gross debt less cash and reported short-term investments at the same balance date. A net cash position adds value. WACC always weights gross debt.')
     end()
 
     start(25, 'Valuation  /  6 of 7', 'Rates below are fractions. Cash-flow and debt inputs entered in millions are converted to units before division by the whole-share count.')
     table(['Calculation', 'Formula or condition'], [
-        ('1 · Forecast ten annual cash flows', 'For t = 1…10, CF(t) = starting OE × (1 + g)^t. The first forecast is one growth period beyond the starting value.'),
-        ('2 · Discount each cash flow', 'PV(t) = CF(t) / (1 + r)^t. Projection PV is the sum of ten discounted cash flows.'),
+        ('1 · CF(t)', 'The selected growth rate g lasts five years. If g exceeds h, years 6–10 use the higher of h and 70% of g. Otherwise g continues. With g = 10% and h = 2%, this means five years at 10% followed by five at 7%. Constant ten-year growth is optional.'),
+        ('2 · PV(t)', 'Year-end: CF(t) / (1 + r)^t. Mid-year: CF(t) / (1 + r)^(t − 0.5). Sum over the ten forecast years.'),
         ('3 · Add terminal value', 'TV at year 10 = CF(10) × (1 + g∞) / (r − g∞). Discount TV back ten years and add it to projection PV. Default g∞ is 2%.'),
-        ('4 · Equity and per-share value', 'Enterprise route: subtract net debt from the total. Equity route: use the total directly. Divide the resulting equity value by shares. Terminal weight = discounted TV / total before the debt adjustment.'),
+        ('4 · Equity / N₁₀', 'Enterprise: equity = EV − net debt − max(0, minority interest). Direct equity: sum of discounted flows including terminal value. Divide by base shares × (1 − net buyback rate)^10.'),
         ('Gordon Growth (dividends)', 'Take a positive annual dividend per share D0 in statement currency. D1 = D0 × (1 + g∞). Value per share = D1 / (r − g∞). Here shares scale the total equity value. The ten-year OE forecast and debt adjustment do not enter.'),
     ], [.29,.71], 9.5)
     head('Missing inputs and mathematical limits')
-    para('Both models require positive whole shares, a finite discount rate above zero and at most 100%, −100% &lt; g∞ ≤ 10%, and r &gt; g∞. The enterprise rate also meets its currency floor. DCF requires positive starting OE and −100% &lt; g ≤ 200%. An enterprise valuation needs finite net debt. Gordon uses the reported dividend, translated when needed, or the latest fiscal DPS when no current dividend is supplied. An unavailable or nonpositive dividend blocks Gordon.')
+    para('Both models require positive whole shares, a finite positive discount rate, −100% &lt; g∞ ≤ 10%, and r &gt; g∞. The selected preset determines the rate, unless the user enters one. DCF requires positive starting OE and −100% &lt; g ≤ 200%. An enterprise valuation needs finite net debt. Gordon uses the reported dividend, translated when needed, or the latest fiscal DPS when no current dividend is supplied. An unavailable or nonpositive dividend blocks Gordon.')
     head('Valuation badge on the left, ticker at the far right')
     para('For a positive model value M and a comparable positive price P, P &gt; 1.15 × M shows Overvalued (red). P &lt; 0.85 × M shows Undervalued (green). The inclusive range from 0.85 × M to 1.15 × M shows Fairly valued (orange). With M = 100, prices of 85 and 115 are orange, 84.99 is green and 115.01 is red.')
     para('The percentage gap is (P / M − 1) × 100 for M &gt; 0. A positive price with a finite zero or negative model value shows red without a percentage gap. An absent model value, an error or a missing comparable positive price gives no badge. Safety margin = 1 − P/M for M &gt; 0. Upside = M/P − 1 for P &gt; 0.')
@@ -88,9 +89,9 @@ def render():
 
     start(26, 'Valuation  /  7 of 7', 'Keep the market snapshot, the model defaults and the user’s edits distinct when reproducing a saved result or comparing two devices.')
     table(['What the user changes', 'How the app calculates the result'], [
-        ('Strict / moderate growth', 'Only the selected explicit growth assumption changes in this comparison. Both values use the same initial earnings, discount rate, terminal growth, net debt and shares.'),
-        ('Bear / base / bull defaults', 'Starting cash flow changes by −15% / 0 / +15%. Annual growth changes by −5 / 0 / +5 percentage points. Enterprise discount rates change by +2 / 0 / −2 points, subject to the model floor. Direct-equity cases initially share one cost of equity. Each scenario can then be edited separately.'),
-        ('Sensitivity table', 'Recalculate with growth offsets of −4, −2, 0, +2, +4 points and rate offsets of −2, −1, 0, +1, +2 points. Keep enterprise rates within the model floor and 100%. Direct-equity models use one rate column. Invalid cells have no value.'),
+        ('Strict / moderate growth','Changing the initial growth also changes years 6–10 under the fade. Other assumptions stay the same.'),
+        ('Bear / base / bull defaults', 'Starting cash flow changes by −15% / 0 / +15%. Annual growth changes by −5 / 0 / +5 percentage points. Enterprise discount rates change by +2 / 0 / −2 points. Direct-equity cases initially share one cost of equity. Each scenario can then be edited separately.'),
+        ('Sensitivity table', 'Recalculate with growth offsets of −4, −2, 0, +2, +4 points and rate offsets of −2, −1, 0, +1, +2 points. Direct-equity models use one rate column. Invalid cells have no value.'),
         ('Reverse DCF', 'Hold the other inputs constant and solve for growth at a positive target price. The model bisects the interval −99% to +200% up to 60 times. A target outside the attainable range or an invalid setup yields no implied growth.'),
     ], [.27,.73], 9.5)
     head('Stored assumptions and migrating older dossiers')

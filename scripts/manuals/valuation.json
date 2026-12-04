@@ -24,7 +24,7 @@
       ]
     ],
     "sector": {
-      "title": "Drie sectoren, drie startwaarden",
+      "title": "Welke sectorroute gebruikt mijn bedrijf?",
       "sections": [
         [
           "Banken",
@@ -32,19 +32,19 @@
         ],
         [
           "Betalingsnetwerken en kaartuitgevers",
-          "Bij Credit Services (Visa, Mastercard, American Express en PayPal) start de DCF op 100% van de gewone Owner Earnings. De berekening telt afschrijvingen en het kaseffect van werkkapitaal bij de nettowinst en trekt geschatte onderhoudsinvesteringen af. De groeiplafonds zijn 10% en 12%. De WACC gebruikt de oorspronkelijke Yahoo-bèta, ook onder 1,0, of je persoonlijke bèta. Trek de nettoschuld eenmaal af."
+          "Operationeel / Credit Services · gewone owner earnings, ondernemingswaarde. 10% / 12%."
         ],
         [
           "Kredietportefeuille en discontovoet",
-          "American Express verstrekt zelf ook krediet en kan andere kapitaalvereisten hebben dan een puur betalingsnetwerk. Voor Credit Services kiest het model de hogere van de beschikbare WACC en het renteminimum. Dat minimum is 6% of de hogere tienjaarsrente in de kasstroomvaluta."
+          "Buffett / Munger · Standaard kiest het model strikte groei, eindejaarsdiscontering en 0% aandeleninkoop. Voor een ondernemingswaardering is de rente de hoogste van 6% en de tienjaarsstaatsrente in de kasstroomvaluta. Banken, verzekeraars en financiële holdings gebruiken hun kostenvoet van het eigen vermogen (Re)."
         ],
         [
           "Verzekeraars, financiële holdings en vermogensbeheerders",
           "Hier gelden plafonds van 6% en 8% en dezelfde vloer van −20%. De startwaarde is 100% van de bestaande winstbasis. De disconteringsvoet is het vereiste rendement op eigen vermogen. De nettowinst kan ongerealiseerde beleggingswinsten of -verliezen bevatten (GAAP ASU 2016-01). De DCF telt overtollige cash en aandelenportefeuilles niet afzonderlijk mee. Vul zo nodig de operationele winst in als startwinst. Herstel beginwaarden zet de sectoraannames terug."
         ],
         [
-          "Visa als voorbeeld, 2 december 2026",
-          "De laatste uitstroom bedroeg 19,859 miljard USD bij een nettowinst van 23,504 miljard. De gemiddelde uitstroom was 16,821 miljard. Dat geeft een tussenwaarde van 6,683 miljard, lager dan 60% van de laatste directe FCF van 22,057 miljard. Het driejaarsgemiddelde van de directe FCF is 20,776 miljard. Met 10% groei krijg je 345,11 USD per aandeel en met 12% groei 367,39 USD."
+          "REIT / Real Estate",
+          "Vastgoed / REIT · AFFO = nettowinst + afschrijvingen − onderhoud. Neem eerst CapEx, dan vastgoedinvesteringen. Bij positieve afschrijvingen is onderhoud maximaal 50% daarvan. Ontbreken beide bronnen, dan schat het model 35% van de positieve afschrijvingen. Gebruik het eerste beschikbare bedrag op dezelfde boekjaardatum, in absolute waarde. Ook een gemelde nul telt. Bronnen en aannames toont de gebruikte post of de schatting. De AFFO-startwaarde is aanpasbaar. Het werkkapitaal blijft buiten de ondernemingswaardering. Groeigrens 4% / 6%."
         ]
       ]
     }
@@ -74,7 +74,7 @@
       ]
     ],
     "sector": {
-      "title": "Three sector starting points",
+      "title": "Which route does the company follow?",
       "sections": [
         [
           "Banks",
@@ -82,19 +82,19 @@
         ],
         [
           "Payment networks and card issuers",
-          "Credit Services (Visa, Mastercard, American Express and PayPal) starts at 100% of ordinary Owner Earnings. Add depreciation and the signed cash effect of working capital to net income, then deduct estimated maintenance investment. Growth caps are 10% and 12%. WACC uses the reported Yahoo beta, including below 1.0, or a personal beta. Deduct net debt once."
+          "Operating / Credit Services · ordinary owner earnings, enterprise value. 10% / 12%."
         ],
         [
           "Credit exposure and the discount rate",
-          "American Express also lends to its customers and may face different capital requirements from a pure payment network. For Credit Services the model takes the greater of the available WACC and the model minimum, which is 6% or the higher ten-year yield in the cash-flow currency."
+          "Buffett / Munger · The default uses strict growth, year-end discounting and 0% buybacks. The enterprise rate is the higher of 6% and the ten-year government yield in the cash-flow currency. Banks, insurers and financial holdings use their cost of equity (Re)."
         ],
         [
           "Insurers, financial holdings and asset managers",
           "The caps are 6% and 8%, with the same −20% floor. Use 100% of the existing earnings base and discount at the cost of equity. Net income may include unrealised investment gains or losses under GAAP ASU 2016-01. The DCF does not add surplus cash or equity portfolios separately. Enter operating earnings as the starting amount when appropriate. Restore initial values reapplies the sector defaults."
         ],
         [
-          "Visa example, 2 December 2026",
-          "The latest outflow was USD 19.859bn on net income of USD 23.504bn. The mean outflow was USD 16.821bn. The resulting candidate of USD 6.683bn was below 60% of the latest direct FCF of USD 22.057bn. Three-year mean direct FCF was USD 20.776bn. Value per share was USD 345.11 at 10% growth and USD 367.39 at 12%."
+          "REIT / Real Estate",
+          "Real estate / REIT · AFFO = net income + depreciation and amortization (D&A) − maintenance. Use capex first, then property investment. With positive D&A, maintenance is capped at 50% of D&A. If both sources are missing, estimate 35% of positive D&A. Use the absolute value of the first available amount on the same fiscal year-end date. A reported zero counts. Sources and assumptions identifies the field or estimate. You can edit starting AFFO. The enterprise valuation excludes working capital. Growth cap 4% / 6%."
         ]
       ]
     }
@@ -124,7 +124,7 @@
       ]
     ],
     "sector": {
-      "title": "Trois bases sectorielles",
+      "title": "Quelle méthode correspond au secteur ?",
       "sections": [
         [
           "Banques",
@@ -132,19 +132,19 @@
         ],
         [
           "Réseaux de paiement et émetteurs de cartes",
-          "Credit Services (Visa, Mastercard, American Express et PayPal) part de 100 % des Owner Earnings ordinaires. Au résultat net, ajoutez les amortissements et l’effet de trésorerie du fonds de roulement, puis déduisez les investissements de maintien estimés. Les plafonds de croissance sont de 10 % et 12 %. Le WACC utilise le bêta Yahoo, même inférieur à 1,0, ou le bêta personnel. Déduisez la dette nette une fois."
+          "Exploitation / services de crédit · owner earnings ordinaires, valeur d’entreprise. 10% / 12%."
         ],
         [
           "Crédits et taux d’actualisation",
-          "American Express accorde aussi des crédits et peut avoir des exigences de fonds propres différentes de celles des purs réseaux. Le modèle retient la valeur la plus élevée entre le WACC disponible et le minimum, lui-même égal au plus élevé de 6 % et du taux à dix ans dans la devise des flux."
+          "Buffett / Munger · Par défaut, la croissance est stricte, les flux sont actualisés en fin d’année et les rachats sont nuls. Pour la valeur d’entreprise, le taux est le plus élevé de 6 % et du rendement souverain à dix ans dans la devise des flux. Banques, assureurs et holdings financiers utilisent le coût des fonds propres (Re)."
         ],
         [
           "Assureurs, holdings financiers et gestionnaires d’actifs",
           "Les plafonds sont de 6 % et 8 % et le plancher de −20 %. Le modèle retient 100 % de la base de bénéfices existante et actualise au coût des fonds propres. Le résultat net peut inclure des plus-values ou moins-values latentes (GAAP ASU 2016-01). Le DCF n’ajoute pas séparément la trésorerie excédentaire ni les portefeuilles d’actions. Si nécessaire, saisissez le bénéfice d’exploitation comme montant initial. La réinitialisation rétablit les hypothèses du secteur."
         ],
         [
-          "Exemple de Visa au 2 décembre 2026",
-          "La dernière sortie atteignait 19,859 milliards USD pour un bénéfice net de 23,504 milliards. Avec une sortie moyenne de 16,821 milliards, le montant provisoire de 6,683 milliards était inférieur à 60 % du dernier FCF direct de 22,057 milliards. La moyenne du FCF direct était de 20,776 milliards USD. La valeur par action est de 345,11 USD avec 10 % de croissance et de 367,39 USD avec 12 %."
+          "REIT / Real Estate",
+          "Immobilier / REIT · AFFO = résultat net + amortissements − entretien. Consulter d’abord les dépenses d’investissement, puis les investissements immobiliers. Si les amortissements sont positifs, l’entretien est plafonné à 50 % de ceux-ci. Si les deux sources manquent, retenir 35 % des amortissements positifs. Prendre la valeur absolue du premier montant disponible à la même clôture annuelle. Un zéro publié est valable. Les sources et hypothèses indiquent le poste ou l’estimation. L’AFFO initial reste modifiable. La valeur d’entreprise exclut le fonds de roulement. Plafond de croissance de 4 % / 6 %."
         ]
       ]
     }
@@ -174,7 +174,7 @@
       ]
     ],
     "sector": {
-      "title": "Bewertung nach Branche",
+      "title": "Welche Methode gilt für die Branche?",
       "sections": [
         [
           "Banken",
@@ -182,19 +182,19 @@
         ],
         [
           "Zahlungsnetzwerke und Kartenanbieter",
-          "Credit Services (Visa, Mastercard, American Express und PayPal) nutzt 100 % der regulären Owner Earnings. Zum Nettogewinn kommen Abschreibungen und der zahlungswirksame Effekt des Betriebskapitals mit seinem Vorzeichen. Geschätzte Erhaltungsinvestitionen werden abgezogen. Die Wachstumsgrenzen sind 10 % und 12 %. Die WACC nutzen das Yahoo-Beta auch unter 1,0 oder ein persönliches Beta. Die Nettoschulden werden einmal abgezogen."
+          "Operative Unternehmen / Kreditdienste · reguläre Owner Earnings, Unternehmenswert. 10% / 12%."
         ],
         [
           "Kreditvergabe und Diskontsatz",
-          "American Express vergibt auch Kredite und kann anderen Kapitalanforderungen unterliegen als ein reines Zahlungsnetzwerk. Der Diskontsatz ist der höhere Wert aus verfügbaren WACC und Modellminimum. Das Minimum ist der höhere Wert aus 6 % und dem Zehnjahreszins der Zahlungswährung."
+          "Buffett / Munger · Standard sind striktes Wachstum, Abzinsung zum Jahresende und 0 % Rückkäufe. Für den Unternehmenswert gilt der höhere Wert aus 6 % und der zehnjährigen Staatsanleiherendite in Zahlungsstromwährung. Banken, Versicherer und Finanzholdings verwenden ihre Eigenkapitalkosten (Re)."
         ],
         [
           "Versicherer, Finanzholdings und Vermögensverwalter",
           "Es gelten Obergrenzen von 6 % und 8 % sowie eine Untergrenze von −20 %. Der DCF verwendet 100 % der bisherigen Gewinnbasis und diskontiert mit den Eigenkapitalkosten. Der Nettogewinn kann unrealisierte Anlagegewinne oder -verluste enthalten (GAAP ASU 2016-01). Überschüssige Liquidität und Aktienportfolios werden im DCF nicht gesondert addiert. Geben Sie bei Bedarf den operativen Gewinn als Ausgangswert ein. Beim Zurücksetzen gelten wieder die Sektorvorgaben."
         ],
         [
-          "Beispiel Visa, 2. Dezember 2026",
-          "Der jüngste Abfluss betrug 19,859 Mrd. USD bei 23,504 Mrd. USD Nettogewinn. Der mittlere Abfluss von 16,821 Mrd. ergab einen vorläufigen Startwert von 6,683 Mrd. Dieser lag unter 60 % des letzten direkten FCF von 22,057 Mrd. Der dreijährige FCF-Mittelwert betrug 20,776 Mrd. USD. Der Wert je Aktie beträgt bei 10 % Wachstum 345,11 USD, bei 12 % 367,39 USD."
+          "REIT / Real Estate",
+          "Immobilien / REIT · AFFO = Jahresüberschuss + Abschreibungen − Instandhaltung. Zuerst zählen Investitionsausgaben, dann Immobilieninvestitionen. Bei positiven Abschreibungen beträgt der Höchstbetrag 50 % davon. Fehlen beide Angaben, schätzt das Modell 35 % der positiven Abschreibungen. Es gilt der Betrag der ersten verfügbaren Position zum selben Jahresabschluss. Eine ausgewiesene Null zählt. Quellen und Annahmen nennt die verwendete Position oder Schätzung. Der AFFO-Startwert ist anpassbar. Die Unternehmensbewertung lässt das Betriebskapital außer Ansatz. Wachstumsgrenzen 4 % / 6 %."
         ]
       ]
     }
@@ -224,7 +224,7 @@
       ]
     ],
     "sector": {
-      "title": "La valoración por sectores",
+      "title": "¿Qué vía corresponde al sector?",
       "sections": [
         [
           "Bancos",
@@ -232,19 +232,19 @@
         ],
         [
           "Redes de pagos y emisores de tarjetas",
-          "Credit Services (Visa, Mastercard, American Express y PayPal) usa el 100 % de los Owner Earnings ordinarios. Al beneficio neto se suman la amortización y el efecto de caja del circulante con su signo, y se resta la inversión estimada de mantenimiento. Los máximos de crecimiento son 10 % y 12 %. El WACC usa la beta original de Yahoo, incluso por debajo de 1,0, o la beta personal. La deuda neta se deduce una vez."
+          "Operativas / servicios de crédito · owner earnings ordinarios, valor de empresa. 10% / 12%."
         ],
         [
           "Cartera de crédito y descuento",
-          "American Express también concede crédito y sus requisitos de capital pueden diferir de los de una red de pagos pura. El tipo es el mayor entre el WACC disponible y el mínimo del modelo. Dicho mínimo es el mayor entre el 6 % y el tipo a diez años en la moneda de los flujos."
+          "Buffett / Munger · Por defecto se aplican crecimiento estricto, descuento a fin de año y 0 % de recompra. Para el valor de empresa rige el mayor entre el 6 % y el rendimiento soberano a diez años en la divisa del flujo. Bancos, aseguradoras y sociedades financieras de cartera utilizan su coste de los fondos propios (Re)."
         ],
         [
           "Aseguradoras, sociedades de cartera y gestoras de activos",
           "Los máximos son del 6 % y del 8 %, con el mismo mínimo del −20 %. Se toma el 100 % de la base de beneficios anterior y se descuenta al coste de los fondos propios. El beneficio neto puede incluir ganancias o pérdidas de inversión no realizadas (GAAP ASU 2016-01). El DCF no suma por separado el efectivo excedentario ni las carteras de acciones. Si procede, introduzca el beneficio de explotación como importe inicial. Restablecer recupera los supuestos del sector."
         ],
         [
-          "Ejemplo de Visa, 2 de diciembre de 2026",
-          "La última salida fue de 19.859 millones USD, con un beneficio neto de 23.504 millones. La salida media de 16.821 millones dio un valor inicial provisional de 6.683 millones, inferior al 60 % del último FCF directo de 22.057 millones. La media del FCF fue de 20.776 millones USD. El valor por acción es de 345,11 USD al 10 % de crecimiento y de 367,39 USD al 12 %."
+          "REIT / Real Estate",
+          "Inmobiliario / REIT · AFFO = beneficio neto + amortización − mantenimiento. Se usa primero el CapEx y después la inversión inmobiliaria. Si la amortización es positiva, el mantenimiento se limita al 50 % de ella. Si faltan ambos datos, se estima el 35 % de la amortización positiva. Se toma el valor absoluto del primer importe disponible al mismo cierre anual. Un cero declarado es válido. Fuentes y supuestos indica la partida o la estimación. Puedes editar el AFFO inicial. El valor de empresa excluye el capital circulante. Límites de crecimiento del 4 % y del 6 %."
         ]
       ]
     }
@@ -274,7 +274,7 @@
       ]
     ],
     "sector": {
-      "title": "Tre basi settoriali",
+      "title": "Quale metodo si applica al settore?",
       "sections": [
         [
           "Banche",
@@ -282,19 +282,19 @@
         ],
         [
           "Reti di pagamento ed emittenti di carte",
-          "Credit Services (Visa, Mastercard, American Express e PayPal) parte dal 100% degli Owner Earnings ordinari. All’utile netto si sommano gli ammortamenti e l’effetto di cassa del circolante con il suo segno, poi si sottraggono gli investimenti di mantenimento stimati. I limiti di crescita sono 10% e 12%. Il WACC usa il beta Yahoo anche sotto 1,0, o il beta personale. Il debito netto si deduce una volta."
+          "Operative / servizi di credito · owner earnings ordinari, valore d’impresa. 10% / 12%."
         ],
         [
           "Portafoglio crediti e tasso di sconto",
-          "American Express concede anche credito e può avere requisiti patrimoniali diversi da una pura rete di pagamento. Il modello applica il maggiore fra il WACC disponibile e il minimo, che è a sua volta il maggiore tra il 6% e il tasso decennale nella valuta dei flussi."
+          "Buffett / Munger · Per impostazione iniziale si usano crescita rigorosa, sconto a fine anno e riacquisti allo 0%. Per il valore d’impresa vale il maggiore tra il 6% e il rendimento sovrano decennale nella valuta dei flussi. Banche, assicurazioni e holding finanziarie usano il costo del capitale proprio (Re)."
         ],
         [
           "Assicurazioni, holding finanziarie e gestori patrimoniali",
           "I limiti superiori sono il 6% e l’8%, con lo stesso minimo del −20%. Si usa il 100% della base di utili precedente, attualizzato al costo del capitale proprio. L’utile netto può includere guadagni o perdite non realizzati sugli investimenti (GAAP ASU 2016-01). Il DCF non somma separatamente la liquidità in eccesso e i portafogli azionari. Se opportuno, inserisci l’utile operativo come importo iniziale. Il ripristino riapplica le ipotesi del settore."
         ],
         [
-          "Esempio Visa, 2 dicembre 2026",
-          "L’ultima uscita è stata di 19,859 miliardi USD, con un utile netto di 23,504 miliardi. L’uscita media di 16,821 miliardi dà un importo provvisorio di 6,683 miliardi, inferiore al 60% dell’ultimo FCF diretto di 22,057 miliardi. La media triennale del FCF è di 20,776 miliardi USD. Il valore per azione è di 345,11 USD con crescita del 10% e di 367,39 USD con crescita del 12%."
+          "REIT / Real Estate",
+          "Immobiliare / REIT · AFFO = utile netto + ammortamenti − manutenzione. Si usano prima le spese in conto capitale, poi gli investimenti immobiliari. Se gli ammortamenti sono positivi, il limite è il 50% del loro valore. Se mancano entrambi i dati, la stima è pari al 35% degli ammortamenti positivi. Si usa il valore assoluto del primo importo disponibile alla medesima chiusura annuale. Uno zero dichiarato è valido. Fonti e ipotesi indica la voce o la stima. Puoi modificare l’AFFO iniziale. Il valore d’impresa esclude il capitale circolante. Limiti di crescita del 4% e del 6%."
         ]
       ]
     }
@@ -324,7 +324,7 @@
       ]
     ],
     "sector": {
-      "title": "Três bases setoriais",
+      "title": "Que método se aplica ao setor?",
       "sections": [
         [
           "Bancos",
@@ -332,19 +332,19 @@
         ],
         [
           "Redes de pagamentos e emitentes de cartões",
-          "Credit Services (Visa, Mastercard, American Express e PayPal) parte de 100% dos Owner Earnings normais. Ao lucro líquido somam-se as depreciações e o efeito de caixa do fundo de maneio com o respetivo sinal. Deduz-se o investimento de manutenção estimado. Os limites de crescimento são 10% e 12%. O WACC usa o beta da Yahoo mesmo abaixo de 1,0, ou o beta pessoal. A dívida líquida deduz-se uma vez."
+          "Operacional / serviços de crédito · owner earnings normais, valor da empresa. 10% / 12%."
         ],
         [
           "Carteira de crédito e desconto",
-          "A American Express também concede crédito e pode ter requisitos de capital diferentes dos de uma rede de pagamentos pura. Aplica-se a maior taxa entre o WACC disponível e o mínimo do modelo, por sua vez o maior entre 6% e a taxa a dez anos na moeda dos fluxos."
+          "Buffett / Munger · Por predefinição aplicam-se crescimento estrito, desconto no fim do ano e recompras de 0%. Para o valor da empresa usa-se o maior entre 6% e a taxa soberana a dez anos na moeda dos fluxos. Bancos, seguradoras e holdings financeiras usam o custo do capital próprio (Re)."
         ],
         [
           "Seguradoras, holdings financeiras e gestoras de ativos",
           "Os limites superiores são 6% e 8%, com o mesmo mínimo de −20%. O modelo usa 100% da base de lucros anterior e desconta ao custo dos capitais próprios. O lucro líquido pode incluir ganhos ou perdas de investimento não realizados (GAAP ASU 2016-01). O DCF não soma separadamente a liquidez excedentária nem as carteiras de ações. Se adequado, introduza o lucro operacional como valor inicial. A reposição recupera os pressupostos do setor."
         ],
         [
-          "Exemplo da Visa em 2 de dezembro de 2026",
-          "A última saída foi de 19,859 mil milhões USD e o lucro líquido de 23,504 mil milhões. A saída média de 16,821 mil milhões dá um montante provisório de 6,683 mil milhões, inferior a 60% do FCF direto mais recente de 22,057 mil milhões. O FCF direto médio foi de 20,776 mil milhões USD. O valor por ação é 345,11 USD com crescimento de 10% e 367,39 USD com 12%."
+          "REIT / Real Estate",
+          "Imobiliário / REIT · AFFO = resultado líquido + depreciações e amortizações − manutenção. Usam-se primeiro as despesas de capital e depois o investimento imobiliário. Se as depreciações e amortizações forem positivas, a manutenção fica limitada a 50% desse valor. Na ausência das duas rubricas, estima-se 35% desse valor positivo. Usa-se o valor absoluto do primeiro montante disponível na mesma data de fecho anual. Um zero declarado é válido. As fontes e pressupostos identificam a rubrica ou a estimativa. O AFFO inicial pode ser alterado. O valor da empresa exclui o fundo de maneio. Limites de crescimento de 4% e 6%."
         ]
       ]
     }

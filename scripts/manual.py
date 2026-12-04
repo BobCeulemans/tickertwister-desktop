@@ -9,7 +9,7 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.platypus import Paragraph
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.lib.utils import ImageReader
+from manuals.pdf_artwork import cover_artwork
 ROOT=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser(description='Build all seven illustrated guides, or one selected language.')
 parser.add_argument('output',nargs='?')
@@ -20,11 +20,11 @@ if not args.lang and not args.output:
         subprocess.run([sys.executable,__file__,'--lang',language],check=True)
     raise SystemExit(0)
 LANG=args.lang or 'nl'
-TOTAL_PAGES=22 if LANG in ('nl','en') else 18
+TOTAL_PAGES=25 if LANG in ('nl','en') else 21
 app_info=plistlib.loads((ROOT/'Info.plist').read_bytes())
 VERSION=app_info['CFBundleShortVersionString']
 BUILD=app_info['CFBundleVersion']
-OUT=Path(args.output) if args.output else ROOT/('Handleiding.pdf' if LANG=='nl' else 'User-Guide-'+LANG.upper()+'.pdf')
+OUT=Path(args.output) if args.output else ROOT/('User-Guide-'+LANG.upper()+'.pdf')
 OUT.parent.mkdir(parents=True,exist_ok=True)
 FONT=Path('/System/Library/Fonts/Supplemental')
 for name,file in [('Body','Arial.ttf'),('Bold','Arial Bold.ttf'),('Book','Georgia.ttf'),('BookBold','Georgia Bold.ttf')]:
@@ -88,6 +88,7 @@ def valuation_inputs_page():
             para(text)
 
 
+field=json.loads((ROOT/'scripts/manuals/field-guide.json').read_text())[LANG]
 if LANG in ('nl','en'):
     content=ROOT/'scripts'/'manuals'/f'{LANG}.py'
     exec(compile(content.read_text(),str(content),'exec'))
@@ -95,10 +96,10 @@ else:
     edition=json.loads((ROOT/'scripts/manuals/international.json').read_text())[LANG]
     c.setTitle(f'Tickertwister Desktop {VERSION} - '+edition['title'])
     start('Tickertwister<br/>Desktop',edition['title']+' · '+VERSION,edition['tagline'])
-    img=ImageReader(str(ROOT/'web/buffett-munger.png'));iw,ih=img.getSize();height=355;width=height*iw/ih
+    img=cover_artwork(ROOT/'web/buffett-munger.png');iw,ih=img.getSize();height=355;width=height*iw/ih
     c.saveState();path=c.beginPath();path.roundRect(M,132,CW,355,10);c.clipPath(path,stroke=0);c.drawImage(img,M+(CW-width)/2,132,width,height,mask='auto');c.restoreState()
     c.setFillColor(GREEN);c.setFont('Body',11);c.drawString(M,111,edition['cover'])
-    c.setFillColor(MUTED);c.setFont('Body',8.5);c.drawString(M,92,'Mac · 39 · ROE · ROA · DCF · CAGR · AI-AIC')
+    c.setFillColor(MUTED);c.setFont('Body',8.5);c.drawString(M,92,'Mac · 44 · ROE · ROA · DCF · CAGR · AI-AIC')
     for index,(title,kicker,sections) in enumerate(edition['pages'],1):
         start(title,f'{index:02d} / '+kicker)
         for label,text in sections:
@@ -110,14 +111,24 @@ workspace=json.loads((ROOT/'scripts/manuals/mac-workspace.json').read_text())[LA
 start(workspace['title'],workspace['kicker'])
 for label,text in workspace['sections']:
     heading(label);para(text)
-width=(CW-14)/2;height=width*900/1240
-if y-height-42<76:raise ValueError('Mac workspace screenshots overflow')
-for index,image in enumerate([f'{LANG}-analysis.png',f'{LANG}-dossier.png']):
-    x=M+index*(width+14)
-    c.drawImage(str(ROOT/'docs/images/workspace'/image),x,y-height,width,height,mask='auto')
-    c.setFillColor(MUTED);c.setFont('Body',8);c.drawString(x,y-height-13,workspace['captions'][index])
-y-=height+29
-para(workspace['note'],small)
+# Two routes through the workspace, drawn from the actual localized control labels.
+locale=json.loads((ROOT/'web/locales'/f'{LANG}.json').read_text())
+def ui(label):
+    return locale.get(label,label)
+column=(CW-14)/2
+top=y
+for index,(title,items) in enumerate([
+    ('Analysis',['Value and price','Sources and assumptions','Price history']),
+    ('Research dossier',['My companies','Financial research data','AI archive'])
+]):
+    x=M+index*(column+14)
+    c.setFillColor(HexColor('#e5e9dd'));c.roundRect(x,top-125,column,125,7,fill=1,stroke=0)
+    c.setFillColor(GREEN);c.setFont('Bold',12);c.drawString(x+13,top-22,ui(title))
+    for pos,label in enumerate(items):
+        yy=top-46-pos*26
+        c.setStrokeColor(LINE);c.line(x+13,yy+12,x+column-13,yy+12)
+        c.setFillColor(INK);c.setFont('Body',10);c.drawString(x+13,yy,ui(label))
+y=top-145
 transfer=workspace['transfer']
 start(transfer['title'],f'Tickertwister Desktop · v{VERSION}')
 for label,text in transfer['sections']:
@@ -130,8 +141,8 @@ for chapter in reference['chapters']:
         para(escape(text))
 rule_script = ROOT/'scripts/manuals/score-reference.mjs'
 scoring = json.loads(subprocess.check_output(['node', str(rule_script), LANG], text=True))
-if len(scoring) != 39:
-    raise ValueError(f'Expected 39 score rules, found {len(scoring)}')
+if len(scoring) != 44:
+    raise ValueError(f'Expected 44 score rules, found {len(scoring)}')
 rule_heading = ParagraphStyle('rule_heading', parent=bold, fontSize=10.6, leading=14)
 rule_body = ParagraphStyle('rule_body', parent=body, fontSize=9.4, leading=13)
 for first in range(0, len(scoring), 10):
@@ -143,17 +154,31 @@ for first in range(0, len(scoring), 10):
 flag = json.loads((ROOT/'scripts/manuals/valuation-flag.json').read_text())[LANG]
 start(flag['title'], reference['label'])
 para(flag['intro'])
-picture = ImageReader(str(ROOT/'docs/images/workspace'/f'{LANG}-valuation.png'))
-pix_w, pix_h = picture.getSize()
-scale = min(CW / pix_w, 242 / pix_h)
-width, height = pix_w * scale, pix_h * scale
-c.drawImage(picture, M + (CW-width)/2, y-height, width, height, mask='auto')
-y -= height + 12
+# A numeric example makes the inclusive boundaries reproducible in every language.
+top=y-12
+lo=M+CW*.34; hi=M+CW*.66
+for left,right,color in [(M,lo,'#4e8d69'),(lo,hi,'#bf7b2e'),(hi,M+CW,'#b85c52')]:
+    c.setFillColor(HexColor(color));c.rect(left,top-22,right-left,12,fill=1,stroke=0)
+c.setFillColor(INK);c.setFont('Bold',11)
+for x,text in ((lo,'85%'),(M+CW/2,'100%'),(hi,'115%')):
+    c.drawCentredString(x,top-44,text)
+c.setStrokeColor(INK);c.line(M+CW/2,top-25,M+CW/2,top-6)
+y=top-66
 heading(flag['subtitle'])
 for label, text in flag['legend']:
     para(f'<b>{escape(label)}</b> · {escape(text)}', gap=6)
 heading(flag['case_title'])
 para(escape(flag['case']))
+start(field['lenses'], 'DCF')
+for key in ('classic','academic'):
+    title,description=field[key].split(' · ',1)
+    heading(title);para(escape(description))
+heading('DCF · 1–5 / 6–10');para(escape(field['growth']));para(escape(field['terminal']))
+heading(ui('Annual net share buyback (+) / dilution (−) %'));para(escape(field['buyback']));para(escape(field['discount']),small)
+start(field['work'], field['label'])
+for key in ('reminders','quickNotes','arch','print','privacy'):
+    para(escape(field[key]))
+heading(field['newScoreTitle']);para(escape(field['newScore']));para(escape(field['legacy']),small)
 if page != TOTAL_PAGES:
     raise ValueError(f'Expected {TOTAL_PAGES} pages, wrote {page}')
 c.save();print(OUT)
