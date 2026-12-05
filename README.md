@@ -57,6 +57,13 @@ For developers and support, the v1.2.0 reference traces a ticker from the Yahoo 
 
 [English technical reference (PDF)](docs/technical-reference/Tickertwister-Desktop-v1.2.0-EN.pdf) · [Dutch technical reference (PDF)](docs/technical-reference/Tickertwister-Desktop-v1.2.0-NL.pdf)
 
+## Evaluation and diploma for builds 37/38
+
+| Language | Evaluation report (PDF) | Diploma (PDF) |
+|---|---|---|
+| English | [Read the evaluation report](docs/evaluation/Tickertwister-v1.2.0-build-37-38-Evaluation-Report-EN.pdf) | [View the diploma](docs/evaluation/Tickertwister-v1.2.0-build-37-38-Diploma-EN.pdf) |
+| Dutch | [Read the evaluation report](docs/evaluation/Tickertwister-v1.2.0-build-37-38-Evaluatieverslag-NL.pdf) | [View the diploma](docs/evaluation/Tickertwister-v1.2.0-build-37-38-Diploma-NL.pdf) |
+
 ## Build 37 evaluation and diploma
 
 The project owner supplied these original PDFs after a stress test of six companies under both valuation lenses in build 37. The report describes the test inputs and outcomes. The diploma is a commemorative companion.

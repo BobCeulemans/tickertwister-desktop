@@ -28,6 +28,13 @@ Deze fiche voor ontwikkelaars en support volgt een ticker van de Yahoo-aanvraag 
 
 [Nederlandse technische fiche (PDF)](docs/technical-reference/Tickertwister-Desktop-v1.2.0-NL.pdf) · [Engelse technische fiche (PDF)](docs/technical-reference/Tickertwister-Desktop-v1.2.0-EN.pdf)
 
+## Evaluatie en diploma voor build 37/38
+
+| Taal | Evaluatieverslag (PDF) | Diploma (PDF) |
+|---|---|---|
+| Nederlands | [Lees het evaluatieverslag](docs/evaluation/Tickertwister-v1.2.0-build-37-38-Evaluatieverslag-NL.pdf) | [Bekijk het diploma](docs/evaluation/Tickertwister-v1.2.0-build-37-38-Diploma-NL.pdf) |
+| Engels | [Lees het evaluatieverslag](docs/evaluation/Tickertwister-v1.2.0-build-37-38-Evaluation-Report-EN.pdf) | [Bekijk het diploma](docs/evaluation/Tickertwister-v1.2.0-build-37-38-Diploma-EN.pdf) |
+
 ## Evaluatie en diploma van build 37
 
 De projecteigenaar leverde deze originele PDF’s aan na een stresstest met zes bedrijven en beide waarderingslenzen in build 37. Het verslag beschrijft de testgevallen en uitkomsten. Het diploma is een ludiek aandenken.
