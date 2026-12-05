@@ -1,6 +1,6 @@
 # Tickertwister Desktop support
 
-Voor hulp met Tickertwister Desktop kun je Bob Ceulemans bereiken via [support@tickertwister.com](mailto:support@tickertwister.com). Vermeld je macOS-versie, de versie van Tickertwister en de stappen waarin het probleem optreedt. [Support](https://support.tickertwister.com/support/) · [Privacybeleid](https://support.tickertwister.com/privacy/)
+Voor hulp met Tickertwister Desktop kun je mailen naar [support@tickertwister.com](mailto:support@tickertwister.com). Vermeld je macOS-versie, de versie van Tickertwister en de stappen waarin het probleem optreedt. [Support](https://support.tickertwister.com/support/) · [Privacybeleid](https://support.tickertwister.com/privacy/)
 
 For help with Tickertwister Desktop, email [support@tickertwister.com](mailto:support@tickertwister.com). Include your macOS version, the Tickertwister version and the steps that led to the issue. [Support](https://support.tickertwister.com/en/support/) · [Privacy policy](https://support.tickertwister.com/en/privacy/)
 

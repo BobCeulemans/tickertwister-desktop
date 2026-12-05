@@ -8,6 +8,8 @@ Thank you for helping improve Tickertwister. Start with the [build guide](docs/B
 4. Keep formulas, units, currency and dates explicit. Never turn unavailable financial data into zero. A locale change must not alter calculations or currencies.
 5. Update all affected guides/catalogs and describe any saved-data migration. Preserve existing dossiers and archive originals.
 
+Use neutral, factual wording in documentation and commit messages. Describe what changed and how it was verified. For reports and datasets, identify the source, scope and results.
+
 Use small, reviewable pull requests. UI changes need before/after screenshots with names, notes and account details redacted. Finance changes need worked examples and meaningful regression tests, including missing/negative inputs. Do not introduce paid network calls in automated tests.
 
 Do not commit keys, tokens, real dossiers, AI archives, user exports, `.env` files or signing certificates. Use the security reporting process for vulnerabilities.

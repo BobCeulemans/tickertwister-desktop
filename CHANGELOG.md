@@ -36,7 +36,7 @@ Five historical tests join the original 39 weighted criteria. Saved reports pres
 ## 1.1.1 · Local test build 33
 
 - Use price-equivalent shares when market capitalization divided by price differs from the reported share count by more than 15%. Show the adjustment in the valuation.
-- Load the supplied January 2026 country equity risk premiums offline. Use the ten-year benchmark for the valuation currency and show the country and premium in CAPM and DCF.
+- Load the bundled January 2026 country equity risk premiums offline. Use the ten-year benchmark for the valuation currency and show the country and premium in CAPM and DCF.
 - Apply separate starting earnings, growth caps and beta assumptions to banks and to insurers/financial holdings. Manual inputs remain available.
 - Include the prepared build 33 performance improvements for Treasury/FRED, dividend requests, report rendering and dossier handling. Update all seven guides and both technical references.
 
@@ -45,7 +45,7 @@ Five historical tests join the original 39 weighted criteria. Saved reports pres
 - Redesigned workspace, regional and sector-aware valuation models, and portable encrypted research dossiers from the v1.1.0 previews.
 - Remove successive companies before saving, with individual undo and restoration of notes and list order.
 - Centered the Buffett and Munger quotation above ticker entry.
-- Prepared the Developer ID distribution for Apple Silicon under the corrected name Bob Ceulemans.
+- Corrected the Developer ID signing identity for the Apple Silicon distribution.
 
 ## 1.1.0 · Preview 7 (build 30)
 

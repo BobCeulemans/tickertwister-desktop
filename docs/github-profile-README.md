@@ -1,12 +1,12 @@
-# Bob Ceulemans
+# Financial research software
 
-I build software for financial research, including [Tickertwister Desktop](https://github.com/BobCeulemans/tickertwister-desktop).
+[Tickertwister Desktop](https://github.com/BobCeulemans/tickertwister-desktop) is a macOS application for company analysis and valuation.
 
 <a name="support-this-project"></a>
 
 ## Sponsor this project
 
-If Tickertwister is useful to you, [sponsor Bob Ceulemans on GitHub Sponsors](https://github.com/sponsors/BobCeulemans) to help maintain it and develop future open-source projects.
+Contributions support Tickertwister maintenance and future open-source projects. [Sponsor on GitHub](https://github.com/sponsors/BobCeulemans).
 
 Suggested sponsorship amounts are **$5, $10 or $25**, one-time or monthly. Choose your amount and frequency on GitHub Sponsors.
 

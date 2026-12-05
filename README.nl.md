@@ -37,7 +37,7 @@ Deze fiche voor ontwikkelaars en support volgt een ticker van de Yahoo-aanvraag 
 
 ## Evaluatie en diploma van build 37
 
-De projecteigenaar leverde deze originele PDF’s aan na een stresstest met zes bedrijven en beide waarderingslenzen in build 37. Het verslag beschrijft de testgevallen en uitkomsten. Het diploma is een ludiek aandenken.
+Het evaluatieverslag van build 37 beschrijft de invoergegevens en uitkomsten van een stresstest met zes bedrijven en beide waarderingsmethoden. Het bijbehorende diploma is een ludiek aandenken.
 
 | Taal | Evaluatie | Diploma |
 |---|---|---|
@@ -57,7 +57,7 @@ All Rights Reserved.
 
 ## Sponsor dit project
 
-Vind je Tickertwister nuttig? [Sponsor Bob Ceulemans via GitHub Sponsors](https://github.com/sponsors/BobCeulemans) en help mee aan het onderhoud en toekomstige open-sourceprojecten.
+Bijdragen ondersteunen het onderhoud van Tickertwister en toekomstige opensourceprojecten. [Sponsor via GitHub](https://github.com/sponsors/BobCeulemans).
 
 Voorgestelde bijdrage: **$5, $10 of $25**, eenmalig of maandelijks. Kies je bedrag en frequentie op GitHub Sponsors.
 

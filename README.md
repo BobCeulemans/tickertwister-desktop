@@ -6,7 +6,7 @@
 
 A macOS desktop app for a first, evidence-based look at a listed company. Explore financial statements, 44 weighted analysis criteria, valuation scenarios and your own investment thesis in a private research workspace.
 
-Built by **Bob Ceulemans**. Free software under **AGPL-3.0-only**.
+Free software under **AGPL-3.0-only**.
 
 [User guides](#user-guides) · [Build from source](docs/BUILDING.md) · [Contribute](CONTRIBUTING.md) · [Support](https://support.tickertwister.com/en/support/) · [Privacy](https://support.tickertwister.com/en/privacy/) · [Release notes](RELEASE-NOTES.md) · [Sponsor](https://github.com/sponsors/BobCeulemans) · [Nederlands](README.nl.md)
 
@@ -66,7 +66,7 @@ For developers and support, the v1.2.0 reference traces a ticker from the Yahoo 
 
 ## Build 37 evaluation and diploma
 
-The project owner supplied these original PDFs after a stress test of six companies under both valuation lenses in build 37. The report describes the test inputs and outcomes. The diploma is a commemorative companion.
+The build 37 evaluation report documents the inputs and results of a six-company stress test using both valuation lenses. The accompanying diploma commemorates the test.
 
 | Language | Evaluation | Diploma |
 |---|---|---|
@@ -113,7 +113,7 @@ All Rights Reserved. Rights granted by the licenses above remain fully available
 
 ## Sponsor this project
 
-If Tickertwister is useful to you, [sponsor Bob Ceulemans on GitHub Sponsors](https://github.com/sponsors/BobCeulemans) to help maintain it and develop future open-source projects.
+Contributions support Tickertwister maintenance and future open-source projects. [Sponsor on GitHub](https://github.com/sponsors/BobCeulemans).
 
 Suggested sponsorship amounts are **$5, $10 or $25**, one-time or monthly. Choose your amount and frequency on GitHub Sponsors.
 

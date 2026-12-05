@@ -1,5 +1,4 @@
 start('Tickertwister<br/>Desktop',f'Gebruikershandleiding · {VERSION}','Begrijp het bedrijf. Beoordeel dan de prijs.')
-# Illustration generated for this project, not a derivative of the old press photo.
 img=cover_artwork(ROOT/'web/buffett-munger.png');iw,ih=img.getSize();height=355;width=height*iw/ih
 c.saveState();path=c.beginPath();path.roundRect(M,132,CW,355,10);c.clipPath(path,stroke=0);c.drawImage(img,M+(CW-width)/2,132,width,height,mask='auto');c.restoreState()
 c.setFillColor(GREEN);c.setFont('Body',11);c.drawString(M,111,'Een persoonlijk notitieboek voor financiële screening.')
@@ -89,5 +88,5 @@ row('Geen actuele data','Controleer ticker en internet. Yahoo kan aanvragen bepe
 row('Lege marge of dividend','Controleer of vergelijkbare koersen, dividenden en aantallen aandelen beschikbaar zijn. Bij verschillende valuta zijn een bevestigde wisselkoers en vergelijkbare aandelengegevens nodig.')
 row('Onvolledig AI-antwoord','Er kunnen al API-kosten gemaakt zijn. Er volgt geen automatische herhaling. Controleer instellingen en verhoog de tokenlimiet alleen als je opnieuw wilt aanvragen.')
 heading('Bronnen, rechten en grenzen')
-para('Financiële data: Yahoo Finance via yfinance 1.8.0. Rekenregels: Tickertwister / FinAnalysis, geïnspireerd door het werk van Mary Buffett en David Clark. De appcode wordt onder AGPLv3 geleverd; zie LICENSE en NOTICE voor de precieze voorwaarden en externe componenten. De datalicenties staan los van de codelicentie. De illustratie is voor dit project gegenereerd.',small)
+para('Financiële data: Yahoo Finance via yfinance 1.8.0. Rekenregels: Tickertwister / FinAnalysis, geïnspireerd door het werk van Mary Buffett en David Clark. De appcode wordt onder AGPLv3 geleverd; zie LICENSE en NOTICE voor de precieze voorwaarden en externe componenten. De datalicenties staan los van de codelicentie. Op de omslag staan Warren Buffett en Charlie Munger afgebeeld.',small)
 para('Sony ADR-verhouding: officiële Sony-melding via SEC, 14 mei 2024. De app bewaart de bron bij de aandelenbasis. AI-kosten: developers.openai.com/api/docs/pricing. Documentatie van de softwaretoestand: 4 december 2026.',small)
