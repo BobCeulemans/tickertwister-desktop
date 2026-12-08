@@ -689,7 +689,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
             qualityChecks:document.querySelectorAll('.quality-item').length,
             heatmapCells:document.querySelectorAll('.heatmap td button').length
         };
-        const statementFold=document.querySelector('.statements').closest('.work-fold');statementFold.open=true;await pause(80);const statementTables=[...document.querySelectorAll('.statement-table')];const colEdges=statementTables.map(tb=>[...tb.querySelector('tbody tr').children].map(td=>td.getBoundingClientRect().right));const alignedColumns=!document.querySelector('.analysis-view').hidden&&colEdges[0][0]>0&&colEdges[0].every((x,i)=>Math.abs(x-colEdges[1][i])<1);statementFold.open=false;document.querySelector('[data-action="research-toggle"]').click();await pause(100);
+        const statementFold=document.querySelector('#statements');
+        const groups=[...statementFold.querySelectorAll('.statements > .book-group')];
+        const oldFoldState=statementFold.open,oldGroupStates=groups.map(group=>group.open);
+        statementFold.open=true;groups.forEach(group=>group.open=true);await pause(80);
+        const columnEdges=groups.map(group=>{
+            const table=group.querySelector(':scope > .table-scroll > .statement-table');
+            return [...(table?.tHead?.rows[0]?.cells||[])].map(cell=>cell.getBoundingClientRect().right);
+        });
+        const reference=columnEdges[0]||[];
+        const alignedColumns=!document.querySelector('.analysis-view').hidden&&groups.length===3&&reference.length>1&&reference[0]>0
+            &&columnEdges.every(edges=>edges.length===reference.length&&edges.every((x,i)=>Math.abs(x-reference[i])<1));
+        groups.forEach((group,i)=>group.open=oldGroupStates[i]);statementFold.open=oldFoldState;
+        document.querySelector('[data-action="research-toggle"]').click();await pause(100);
         const aiOnly=!!document.querySelector('.ai-only-column')&&!document.querySelector('.automatic-column');
         document.querySelector('.interpretation-studio').scrollIntoView();await pause(700);
         const collectionFirst=!!(document.querySelector('.company-collection').compareDocumentPosition(document.querySelector('.thesis-editor'))&Node.DOCUMENT_POSITION_FOLLOWING);const settingsVisible=!!document.querySelector('.ai-settings')&&!document.querySelector('.ai-advanced');const disclaimerClosed=!document.querySelector('.ai-disclaimer').open;const separateView=document.querySelector('.analysis-view').hidden&&!document.querySelector('header .section-nav');const independentLanguage=languageSelect.value==='nl';const iconLoaded=!!document.querySelector('.mac-brand svg');
@@ -784,7 +796,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         }
     }
     func checkSmoke(){
-        webView.evaluateJavaScript("JSON.stringify({title:document.title,charts:document.querySelectorAll('.work-fold .chart-grid .chart svg').length,criteria:document.querySelectorAll('.score-details .compact-disclosures:not(.additional-histories)>details').length,profile:!!document.querySelector('.company-profile p')?.textContent,sections:Array.from(document.querySelectorAll('main > section h2')).map(e=>e.textContent),printAvailable:!!document.querySelector('#report-appendices'),score:document.querySelector('.score-kpi strong')?.textContent,error:document.querySelector('.error')?.textContent,body:document.body.innerText.slice(0,500)})") {[weak self] result,error in
+        webView.evaluateJavaScript("JSON.stringify({title:document.title,charts:document.querySelectorAll('.work-fold .chart-grid .chart svg').length,criteria:document.querySelectorAll('.score-details .compact-disclosures:not(.additional-histories)>details').length,profile:!!document.querySelector('.company-profile p')?.textContent,sections:Array.from(document.querySelectorAll('main > section h2')).map(e=>e.textContent),printAvailable:\(uiCanPrint && !uiBusy),score:document.querySelector('.score-kpi strong')?.textContent,error:document.querySelector('.error')?.textContent,body:document.body.innerText.slice(0,500)})") {[weak self] result,error in
             guard let self=self else{return}
             let text=result as? String ?? "{}"
             let data=text.data(using:.utf8)!
