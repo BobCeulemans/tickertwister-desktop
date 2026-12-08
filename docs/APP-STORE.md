@@ -1,53 +1,56 @@
 # Mac App Store distribution
 
-The Store edition uses App Sandbox and a signed installer package for App Store Connect. The Developer ID disk image follows the separate [notarization process](NOTARIZATION.md).
+## Tickertwister Desktop 1.3.0 (39)
 
-## App record
+Use the existing macOS app record, Apple ID `6839975825`, with bundle ID `be.bobceulemans.tickertwister.desktop`. The marketing version is `1.3.0` and the build number is `39`. Open this record when updating the listing, choosing a TestFlight build or preparing App Review. [Tickertwister Desktop in App Store Connect](https://appstoreconnect.apple.com/apps/6839975825)
 
-In **App Store Connect → Apps → + → New App**, select macOS, the explicit bundle ID `be.bobceulemans.tickertwister.desktop`, a primary language and a unique internal SKU. The proposed listing name is **Tickertwister Desktop**, subtitle **Financial Research Studio**, version **1.1.0**. Apple limits the name and subtitle to 30 characters each. The Account Holder, Admin or App Manager can create this first record on the website. The Account Holder accepts agreements if prompted. [Apple’s app record instructions](https://developer.apple.com/help/app-store-connect/create-an-app-record/add-a-new-app/)
+The Store installer `Tickertwister-Desktop-1.3.0-build39-Mac-App-Store.pkg` was prepared on 8 December 2026 from tag `v1.3.0` (`1e02e114`). The expanded package passed the signature and provisioning checks. The host and embedded helper both identify themselves as `1.3.0 (39)`. The installer targets Apple Silicon and macOS 14 or later. Its SHA-256 is `5ddaad960a343fcf765237045f5cd7b3e73f4a3094a7b676b745e5954bebbeae`.
 
-## Prepare and test the sandbox build
+The earlier Transporter delivery on 27 November 2026 was version `1.1.0 (32)`. On 8 December the store draft was updated to 1.3.0, the old build was detached, and the English and Dutch metadata and review notes were saved. The build selection is ready for the processed Store package. The Developer ID disk image distributed through GitHub follows a separate signing and notarization process. [Direct distribution](NOTARIZATION.md)
 
-Build the ordinary desktop app and install the pinned engine dependencies as described in the [build instructions](../README.md). Supply the same checkout and Python environment to the Store packaging script. For local testing use a new output path:
+## Build the Store installer
 
-```sh
-python3 scripts/appstore.py --sandbox-test \
-  --app "dist/Tickertwister Desktop.app" \
-  --python "/path/to/build-venv/bin/python" \
-  --output "dist/Tickertwister Sandbox Test.app"
-```
+Start from a clean checkout of the release tag. Build the ordinary Desktop app there and prepare a Python 3.14 environment with the pinned engine dependencies. The Store packaging script checks the inputs against the source bundled in that app. [Desktop build instructions](BUILDING.md)
 
-The local test app has its own bundle ID and storage container. The Store package has the production bundle ID. Both include the Python engine as an embedded background helper. It inherits the host sandbox. The host requests outgoing network access, user-selected file access and printing. The sandboxed edition stores its dossier inside its container. Use the existing export and import functions to transfer a dossier from a direct installation.
-
-Check a live ticker, saving and reopening a test dossier, optional Keychain access, user-selected imports and exports, and printing. Repeat on a Store-signed build via TestFlight before public release.
-
-## Create the installer
-
-Install a Mac App Store application signing identity and a Mac Installer Distribution identity with their private keys. Create a Mac App Store distribution profile for the explicit bundle ID and application signing certificate. Use the names shown by `security find-identity -v -p basic`.
+Install the Mac App Store application and installer signing identities in the local keychain. Use a Mac App Store distribution profile for the explicit bundle ID and the selected application signing certificate. Set `STORE_APP_IDENTITY` and `STORE_INSTALLER_IDENTITY` to the corresponding identity names shown by `security find-identity -v -p basic`, and `STORE_PROFILE` to the path of the downloaded provisioning profile. Select a new output path for each packaging run. [Mac App Store provisioning](https://developer.apple.com/help/account/provisioning-profiles/create-an-app-store-provisioning-profile/)
 
 ```sh
 python3 scripts/appstore.py \
   --app "dist/Tickertwister Desktop.app" \
   --python "/path/to/build-venv/bin/python" \
-  --profile "/path/to/Tickertwister.provisionprofile" \
-  --build-number 32 \
-  --identity "Apple Distribution: YOUR NAME (TEAMID)" \
-  --installer "3rd Party Mac Developer Installer: YOUR NAME (TEAMID)" \
-  --output "dist/Tickertwister-Desktop-App-Store.pkg"
+  --profile "$STORE_PROFILE" \
+  --build-number 39 \
+  --identity "$STORE_APP_IDENTITY" \
+  --installer "$STORE_INSTALLER_IDENTITY" \
+  --output "dist/Tickertwister-Desktop-1.3.0-build39-Mac-App-Store.pkg"
 ```
 
-Choose the next Store build number for the same marketing version. The script applies it to the app and its helper and declares the seven interface languages. It signs the app in a private temporary directory, then expands the signed installer. It checks the installed app and helper signatures and rejects quarantine, Finder information and resource forks in the payload before writing the final package to your output directory. The downloaded provisioning profile is read as signed bytes and the original stays in place. Upload the resulting package and check its processing status in App Store Connect. [Apple’s distribution packaging guide](https://developer.apple.com/documentation/xcode/packaging-mac-software-for-distribution) · [App Store provisioning](https://developer.apple.com/help/account/provisioning-profiles/create-an-app-store-provisioning-profile/) · [Upload builds](https://developer.apple.com/help/app-store-connect/manage-builds/upload-builds/)
+The script rebuilds the Python engine as a background helper. The host requests App Sandbox, outgoing network access, user-selected read/write access and printing. The helper inherits the host sandbox. The script signs both components, expands the installer, checks the signatures again and rejects quarantine, Finder information and resource forks in the installed payload. For a subsequent release, use its corresponding app, source tag, version and build number. [Apple’s packaging guide](https://developer.apple.com/documentation/xcode/packaging-mac-software-for-distribution)
 
-## Desktop 1.1.1
+## Sandbox testing and TestFlight
 
-The planned first release covers 173 storefronts. France can follow after the encryption dossier has been updated for the final package. Mainland China is outside this initial selection. Keep the Yahoo market-data permission and the privacy declarations open until the publisher can substantiate the answers.
+A local sandbox build uses a separate bundle ID and storage container. To create one from the same Desktop app, run the following command and choose a new output path. Use dossier export and import to transfer a test dossier between installations.
 
-For TestFlight, check both financial analysis and translation with each optional AI provider. Confirm the recipient on the preview and the provider and model on the saved response. Check provider terms for the intended storefronts, age rating and API plan. Google specifies paid services for API clients offered in the EEA, Switzerland and the UK. [Gemini API terms](https://ai.google.dev/gemini-api/terms)
+```sh
+python3 scripts/appstore.py --sandbox-test \
+  --app "dist/Tickertwister Desktop.app" \
+  --python "/path/to/build-venv/bin/python" \
+  --build-number 39 \
+  --output "dist/Tickertwister Sandbox Test.app"
+```
 
-## GitHub build 36 and App Review preparation
+For TestFlight, upload the signed `.pkg` to the existing app record and wait for Apple to finish processing it. Install `1.3.0 (39)` through TestFlight and use the app to check these flows. [Upload builds](https://developer.apple.com/help/app-store-connect/manage-builds/upload-builds/)
 
-v1.1.1 build 36 targets direct distribution on GitHub. Company emblems use locally generated ticker letters. Rights to display market data and the associated Yahoo privacy questions are separate outstanding matters. Before submitting a future Store build, reconcile App Privacy with the optional OpenAI, Gemini and Claude data flows, verify the store-signed build via TestFlight, and check the intended storefronts. The planned initial launch covers 173 countries and regions, with mainland China and France excluded. France may follow after completion of the applicable encryption documentation.
+- Retrieve a single ticker and a ticker list. Inspect the returned annual statements, ratios and valuation inputs, including how the app handles missing fields.
+- Save and reopen a dossier, import and export it, and compare the selected company’s notes and AI appendices in the saved analysis and printed report.
+- Check analysis and translation for each optional AI provider. Confirm the provider, model and outgoing content in the preview, the per-provider Keychain choice, and the saved answer in the local archive. Include an older seven-section answer in the translation check.
 
-## Prepare the review submission
+## Privacy and review preparation
 
-Supply the description, screenshots, active support and privacy URLs, age rating, price and availability, review contact and review instructions. Complete App Privacy with reference to [the actual data flows](PRIVACY.md) and the current practices of all integrated providers. Confirm rights for third-party content and market data, and answer the encryption questionnaire for the shipped implementation. Select the processed build for this version and submit for App Review. Only Apple can approve the submission.
+The Mac retrieves financial data directly from Yahoo Finance through the bundled `yfinance` engine. These requests expose the ticker and network address to the provider. Bond-yield lookups use currency or series identifiers. Company emblems are generated locally from ticker letters.
+
+AI analysis is optional. On confirmation, the app sends the previewed financial inputs, screening criteria, weights and scores to the selected provider (OpenAI, Google Gemini or Anthropic Claude), authenticated with the user’s own API key. A translation sends the original seven sections and target language. For newer reports it also sends each ticker, its AI-assigned status and AI-written SWOT. An older response can contain only the seven sections. The user’s own research status, SWOT, important notes, conclusion and valuation assumptions stay on the Mac during these requests. A saved or printed report can contain personal entries and selected AI appendices. Review the actual data flows and provider practices when completing the App Privacy disclosures. [Privacy and storage](PRIVACY.md) · [Apple’s App Privacy guidance](https://developer.apple.com/app-store/app-privacy-details/)
+
+Before submitting for App Review, confirm the build selection, localized description and screenshots, age rating, pricing, availability, review instructions and private review contact in App Store Connect. Verify the public support and privacy URLs for each listing. [English support](https://support.tickertwister.com/en/support/) · [English privacy policy](https://support.tickertwister.com/en/privacy/) · [Dutch support](https://support.tickertwister.com/support/) · [Dutch privacy policy](https://support.tickertwister.com/privacy/)
+
+On 8 December the availability settings listed 173 markets and showed France and mainland China as unavailable. Reconfirm this selection before release. France can be considered after the encryption documentation for the shipped build has been reviewed and the applicable ANSSI requirements have been addressed. The publisher still needs to substantiate third-party rights for the intended use of Yahoo Finance and upstream market data and finalize the corresponding App Review declarations. Check the selected AI providers’ applicable terms for the intended markets and API accounts. [Apple’s export compliance guidance](https://developer.apple.com/help/app-store-connect/manage-app-information/overview-of-export-compliance/) · [App Review Guidelines, section 5.2](https://developer.apple.com/app-store/review/guidelines/#intellectual-property) · [Gemini API terms](https://ai.google.dev/gemini-api/terms)
