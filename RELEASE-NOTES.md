@@ -1,3 +1,18 @@
+# Tickertwister Desktop v1.3.0 · Build 39
+
+Apple Silicon · macOS 14 or later.
+
+- New AI analyses pair the seven report sections with one research status and a SWOT per company. The possible statuses are Investment candidate, Too hard, Reject and Watch. Your own status and SWOT can be edited separately.
+- AI requests show progress, completion or a failure message. **Open analysis** opens the completed answer locally. Reading an archived answer or retrying a local save makes no further paid request. Older seven-section responses can still be opened, translated and printed.
+- Important notes is shared between Analysis and the research dossier. A separate Conclusion field holds your own decision. Ticker lists display uppercase symbols as you enter them.
+- Analysis groups annual figures into the income statement, balance sheet and cash flow statement. The dossier compares those groups and the 18 financial ratios over a common period, with formulas and available chapter references.
+- The sidebar follows the order of the analysis. Value and price opens expanded, with separate controls for sources and assumptions, cash flow projection and sensitivity.
+- The compact company report includes both DCF lenses with their own price flags, key figures, charts, dossier status, personal SWOT, important notes, conclusion and selected AI appendices.
+
+The [v1.3.0 release](https://github.com/BobCeulemans/tickertwister-desktop/releases/tag/v1.3.0) includes the Mac disk image and SHA-256 checksums. The **Documentatie** folder in the disk image contains seven user guides, seven field guides, the English and Dutch technical references, licenses and the matching source archive. [Documentation in all seven languages](README.md#user-guides).
+
+---
+
 # Tickertwister Desktop v1.2.0 · Build 38
 
 4 December 2026 · Apple Silicon · macOS 14 or later.

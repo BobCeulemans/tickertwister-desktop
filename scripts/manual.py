@@ -20,7 +20,7 @@ if not args.lang and not args.output:
         subprocess.run([sys.executable,__file__,'--lang',language],check=True)
     raise SystemExit(0)
 LANG=args.lang or 'nl'
-TOTAL_PAGES=25 if LANG in ('nl','en') else 21
+TOTAL_PAGES=26 if LANG in ('nl','en') else 22
 app_info=plistlib.loads((ROOT/'Info.plist').read_bytes())
 VERSION=app_info['CFBundleShortVersionString']
 BUILD=app_info['CFBundleVersion']
@@ -119,7 +119,7 @@ column=(CW-14)/2
 top=y
 for index,(title,items) in enumerate([
     ('Analysis',['Value and price','Sources and assumptions','Price history']),
-    ('Research dossier',['My companies','Financial research data','AI archive'])
+    ('Research dossier',['My companies','Compare financial research data','AI archive'])
 ]):
     x=M+index*(column+14)
     c.setFillColor(HexColor('#e5e9dd'));c.roundRect(x,top-125,column,125,7,fill=1,stroke=0)
@@ -129,6 +129,10 @@ for index,(title,items) in enumerate([
         c.setStrokeColor(LINE);c.line(x+13,yy+12,x+column-13,yy+12)
         c.setFillColor(INK);c.setFont('Body',10);c.drawString(x+13,yy,ui(label))
 y=top-145
+workflow = field['researchWorkflow']
+start(workflow['title'], field['label'])
+for title, text in workflow['sections']:
+    heading(escape(title));para(escape(text))
 transfer=workspace['transfer']
 start(transfer['title'],f'Tickertwister Desktop · v{VERSION}')
 for label,text in transfer['sections']:

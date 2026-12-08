@@ -11,7 +11,7 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.lib.utils import ImageReader
 from PIL import Image
 REPO = Path(__file__).resolve().parents[3]
-OUT = REPO / 'docs/technical-reference/Tickertwister-Desktop-v1.2.0-EN.pdf'
+OUT = REPO / 'docs/technical-reference/Tickertwister-Desktop-v1.3.0-EN.pdf'
 FONT=Path('/System/Library/Fonts/Supplemental')
 for n,f in [('Sans','Arial.ttf'),('SansB','Arial Bold.ttf'),('Serif','Georgia.ttf'),('Mono','Andale Mono.ttf')]:
     pdfmetrics.registerFont(TTFont(n,str(FONT/f)))
@@ -21,10 +21,10 @@ L,R=47,W-47
 CW=R-L
 ink='#172F2A'; green='#155D4B'; muted='#465E59'; gold='#DFBA71'; paper='#FAF9F4'; line='#CBDAD4'
 c=canvas.Canvas(str(OUT),pagesize=A4,pageCompression=1)
-c.setTitle('Tickertwister Desktop 1.2.0 (38) | Technical reference for support')
+c.setTitle('Tickertwister Desktop 1.3.0 (39) | Technical reference for support')
 c.setCreator('Tickertwister documentation')
 c.setAuthor('Tickertwister · Technical documentation')
-c.setSubject('The Mac app, yfinance, data quality, valuation and support for v1.2.0')
+c.setSubject('The Mac app, yfinance, data quality, valuation and support for v1.3.0')
 c.setViewerPreference('DisplayDocTitle','true')
 def col(s): return HexColor(s)
 def rect(x,y,w,h,fill):
@@ -46,6 +46,7 @@ pages=[('Technical reference', ''), ('Contents', 'Where can I find an answer?'),
 pages.extend([('Sector and earnings basis', 'Which cash flows are projected?'), ('Working capital and direct FCF', 'When can cash flow replace the estimate?'), ('Visa from source to share', 'Which figures reproduce USD 345.11?'), ('Growth and cost of capital', 'Which rate belongs to each cash flow?'), ('Currencies, shares and debt', 'Which balance and units are used?'), ('Projection and dividend model', 'How do the two models produce a price?'), ('Scenarios and saved assumptions', 'Which edits survive a model change?')])
 pages.extend([('Two valuation lenses','Which rate and discount timing apply?'),('Four arithmetic anchors','What should fixed inputs produce?'),('Coverage, printing and research','What happens to earlier dossiers?')])
 pages.append(("Maintenance capex for REITs", "How is each year’s AFFO determined?"))
+pages.extend([('Research workflow', 'Where are comparison, notes and the AI response?'), ('The 18 financial ratios', 'Which definitions belong to each reporting period?')])
 N=len(pages);num=0;y=0
 def start(n,tag,sub=''):
     global num,y
@@ -54,7 +55,7 @@ def start(n,tag,sub=''):
     if n==1:return
     rect(0,H-7,W,7,green)
     txt(L,H-32,'TICKERTWISTER  /  DESKTOP', 'SansB',9,green)
-    right(R,H-32,'TECHNICAL REFERENCE     ·     V1.2.0 (38)',size=8.3,color=muted)
+    right(R,H-32,'TECHNICAL REFERENCE     ·     V1.3.0 (39)',size=8.3,color=muted)
     txt(L,H-73,tag.upper(),'SansB',9,green)
     title=pages[n-1][0]
     size=min(28, CW/pdfmetrics.stringWidth(title,'Serif',1))

@@ -5,7 +5,7 @@
     "sections": [
       [
         "Valuation and formulas",
-        "The four key figures lead straight to Value and price in a green frame. Expand Sources and assumptions below it across the full width. The formulas show the steps used. Price history and the company description expand farther down. The score explanation sits in 08 · Score criteria."
+        "The four key figures come first. Price history and About the company sit above Value and price, which opens expanded. Sources and assumptions, cash flow projection and the sensitivity matrix each expand separately."
       ],
       [
         "Refresh one company",
@@ -26,7 +26,7 @@
       "sections": [
         [
           "From ticker list to dossier",
-          "Paste tickers or open a text file. The app fetches each one in turn. Open a result in the sidebar, write in Quick notes and save it to the research dossier. On macOS 15 or later the company description can be translated locally. Choose a time range in Price history or open Apple Stocks."
+          "Paste tickers or open a text file. The app fetches each one in turn. Open a result in the sidebar, write in Important notes and save it to the research dossier. On macOS 15 or later the company description can be translated locally. Choose a time range in Price history or open Apple Stocks."
         ],
         [
           "Checking a valuation",
@@ -38,7 +38,7 @@
         ],
         [
           "Where your research lives",
-          "Dossiers are stored on each Mac. Signing in or using iCloud Keychain does not synchronise them. Transfers include selected financial data, assumptions, quick notes, theses and associated AI analyses. Enter a key for each AI provider you use on the other Mac. Keep the export password safe."
+          "Dossiers are stored on each Mac. Signing in or using iCloud Keychain does not synchronise them. Transfers include selected financial data, assumptions, important notes, theses and associated AI analyses. Enter a key for each AI provider you use on the other Mac. Keep the export password safe."
         ]
       ]
     }
@@ -49,7 +49,7 @@
     "sections": [
       [
         "Waardering en formules",
-        "Onder de vier kerncijfers staat Waarde en prijs in het groene kader. Daaronder kun je Bronnen en aannames over de volle breedte openen. Bij de gebruikte formules lees je de rekenstappen. Koersverloop en de bedrijfsbeschrijving kun je verderop uitklappen. De score-uitleg staat bij 08 · Scorecriteria."
+        "Na de vier kerncijfers volgen Koersverloop en Over het bedrijf. Waarde en prijs staat standaard open. Bronnen en aannames, de kasstroomprojectie en de gevoeligheidsmatrix kun je elk apart openen."
       ],
       [
         "Een bedrijf actualiseren",
@@ -70,7 +70,7 @@
       "sections": [
         [
           "Van tickerlijst naar dossier",
-          "Plak tickers of open een tekstbestand. De app haalt ze één voor één op. Open een resultaat in de zijbalk, schrijf in Snelle notities en kies Bewaar in onderzoeksdossier. De bedrijfsbeschrijving kan vanaf macOS 15 lokaal worden vertaald. In Koersverloop kies je de periode of open je de ticker in Aandelen."
+          "Plak tickers of open een tekstbestand. De app haalt ze één voor één op. Open een resultaat in de zijbalk, schrijf in Belangrijke notities en kies Bewaar in onderzoeksdossier. De bedrijfsbeschrijving kan vanaf macOS 15 lokaal worden vertaald. In Koersverloop kies je de periode of open je de ticker in Aandelen."
         ],
         [
           "De waardering nalezen",
@@ -82,7 +82,7 @@
         ],
         [
           "Wat je account bewaart",
-          "Dossiers staan lokaal op elke Mac. Een login of iCloud-sleutelhanger synchroniseert ze niet. De overdracht bevat geselecteerde financiële gegevens, aannames, snelle notities, these en bijbehorende AI-analyses. Voer op de andere Mac de sleutel voor elke gebruikte AI-aanbieder opnieuw in. Bewaar je exportwachtwoord veilig."
+          "Dossiers staan lokaal op elke Mac. Een login of iCloud-sleutelhanger synchroniseert ze niet. De overdracht bevat geselecteerde financiële gegevens, aannames, belangrijke notities, these en bijbehorende AI-analyses. Voer op de andere Mac de sleutel voor elke gebruikte AI-aanbieder opnieuw in. Bewaar je exportwachtwoord veilig."
         ]
       ]
     }
@@ -93,7 +93,7 @@
     "sections": [
       [
         "Valorisation et formules",
-        "Les quatre indicateurs précèdent le cadre vert de valorisation. Les sources et hypothèses se déplient sur toute la largeur en dessous. Les formules détaillent les calculs. L’historique des cours et la description se déplient plus bas. L’explication du score se trouve dans la rubrique 08 des critères."
+        "Les quatre indicateurs sont suivis de l’historique des cours et de la présentation de l’entreprise. La rubrique Valeur et prix est ouverte au départ. Les sources et hypothèses, la projection des flux et la matrice de sensibilité se déplient séparément."
       ],
       [
         "Actualiser une société",
@@ -114,7 +114,7 @@
       "sections": [
         [
           "De la liste au dossier",
-          "Collez des symboles ou ouvrez un fichier texte. Les analyses sont effectuées successivement. Choisissez une société, écrivez dans Notes rapides et enregistrez-la dans le dossier. Dès macOS 15, la description peut être traduite sur le Mac. Consultez les cours par période ou ouvrez Bourse."
+          "Collez des symboles ou ouvrez un fichier texte. Les analyses sont effectuées successivement. Choisissez une société, écrivez dans Notes importantes et enregistrez-la dans le dossier. Dès macOS 15, la description peut être traduite sur le Mac. Consultez les cours par période ou ouvrez Bourse."
         ],
         [
           "Vérifier une valorisation",
@@ -137,7 +137,7 @@
     "sections": [
       [
         "Bewertung und Formeln",
-        "Auf die vier Kennzahlen folgt die Bewertung im grünen Rahmen. Quellen und Annahmen lassen sich darunter über die ganze Breite öffnen. Die Formeln zeigen die Rechenschritte. Kursverlauf und Unternehmensbeschreibung können Sie weiter unten aufklappen. Die Erläuterung zur Bewertungspunktzahl steht in Abschnitt 08 bei den Kriterien."
+        "Nach den vier Kennzahlen folgen Kursverlauf und Unternehmensprofil. Wert und Preis ist zunächst geöffnet. Quellen und Annahmen, Cashflow-Projektion und Sensitivitätsmatrix lassen sich einzeln aufklappen."
       ],
       [
         "Ein Unternehmen aktualisieren",
@@ -158,7 +158,7 @@
       "sections": [
         [
           "Von der Liste zum Dossier",
-          "Ticker einfügen oder eine Textdatei öffnen. Die App ruft die Unternehmen nacheinander ab. In der Seitenleiste ein Ergebnis öffnen, Schnellnotizen erfassen und im Dossier speichern. Ab macOS 15 lässt sich die Beschreibung lokal übersetzen. Im Kursverlauf einen Zeitraum wählen oder Aktien öffnen."
+          "Ticker einfügen oder eine Textdatei öffnen. Die App ruft die Unternehmen nacheinander ab. In der Seitenleiste ein Ergebnis öffnen, Wichtige Notizen erfassen und im Dossier speichern. Ab macOS 15 lässt sich die Beschreibung lokal übersetzen. Im Kursverlauf einen Zeitraum wählen oder Aktien öffnen."
         ],
         [
           "Bewertung prüfen",
@@ -181,7 +181,7 @@
     "sections": [
       [
         "Valoración y fórmulas",
-        "Tras los cuatro indicadores aparece la valoración en un recuadro verde. Las fuentes y supuestos se despliegan debajo a todo el ancho. Las fórmulas muestran los pasos. Más abajo se abren el historial de cotizaciones y la descripción. La explicación de la puntuación se encuentra en los criterios de la sección 08."
+        "Tras los cuatro indicadores aparecen el historial de cotizaciones y el perfil de la empresa. Valor y precio se abre desplegado. Las fuentes y supuestos, la proyección de flujos y la matriz de sensibilidad se pueden abrir por separado."
       ],
       [
         "Actualizar una empresa",
@@ -202,7 +202,7 @@
       "sections": [
         [
           "De la lista al expediente",
-          "Pegue símbolos o abra un archivo de texto. La aplicación los consulta uno a uno. Abra el resultado, escriba en Notas rápidas y guárdelo en el expediente. Desde macOS 15 puede traducir la descripción en el Mac. Elija un período en el historial de cotizaciones o abra Bolsa."
+          "Pegue símbolos o abra un archivo de texto. La aplicación los consulta uno a uno. Abra el resultado, escriba en Notas importantes y guárdelo en el expediente. Desde macOS 15 puede traducir la descripción en el Mac. Elija un período en el historial de cotizaciones o abra Bolsa."
         ],
         [
           "Revisar la valoración",
@@ -225,7 +225,7 @@
     "sections": [
       [
         "Valutazione e formule",
-        "Dopo i quattro indicatori compare la valutazione nella cornice verde. Fonti e ipotesi si apre sotto a tutta larghezza. Le formule mostrano i passaggi. Più in basso puoi espandere lo storico dei prezzi e la descrizione. La spiegazione del punteggio si trova fra i criteri della sezione 08."
+        "Dopo i quattro indicatori compaiono l’andamento del prezzo e il profilo della società. Valore e prezzo è inizialmente aperto. Fonti e ipotesi, proiezione dei flussi e matrice di sensibilità si espandono separatamente."
       ],
       [
         "Aggiorna una società",
@@ -246,7 +246,7 @@
       "sections": [
         [
           "Dalla lista al dossier",
-          "Incolla i simboli o apri un file di testo. Le analisi procedono una alla volta. Apri un risultato, scrivi in Note rapide e salva nel dossier. Da macOS 15 puoi tradurre la descrizione sul Mac. Scegli il periodo nello storico delle quotazioni o apri Borsa."
+          "Incolla i simboli o apri un file di testo. Le analisi procedono una alla volta. Apri un risultato, scrivi in Note importanti e salva nel dossier. Da macOS 15 puoi tradurre la descrizione sul Mac. Scegli il periodo nello storico delle quotazioni o apri Borsa."
         ],
         [
           "Verificare la valutazione",
@@ -269,7 +269,7 @@
     "sections": [
       [
         "Avaliação e fórmulas",
-        "A seguir aos quatro indicadores surge a avaliação na moldura verde. As fontes e pressupostos abrem por baixo a toda a largura. As fórmulas mostram os passos. Mais abaixo pode expandir o histórico de cotações e a descrição. A explicação da pontuação encontra-se nos critérios da secção 08."
+        "Os quatro indicadores são seguidos pelo histórico de cotações e pelo perfil da empresa. A secção Valor e preço aparece expandida. As fontes e pressupostos, a projeção dos fluxos e a matriz de sensibilidade podem abrir-se separadamente."
       ],
       [
         "Atualizar uma empresa",
@@ -290,7 +290,7 @@
       "sections": [
         [
           "Da lista ao dossiê",
-          "Cole os símbolos ou abra um ficheiro de texto. A aplicação consulta um de cada vez. Abra o resultado, escreva em Notas rápidas e guarde-o no dossiê. A partir do macOS 15 pode traduzir a descrição no Mac. Escolha um período no histórico de cotações ou abra a Bolsa."
+          "Cole os símbolos ou abra um ficheiro de texto. A aplicação consulta um de cada vez. Abra o resultado, escreva em Notas importantes e guarde-o no dossiê. A partir do macOS 15 pode traduzir a descrição no Mac. Escolha um período no histórico de cotações ou abra a Bolsa."
         ],
         [
           "Rever a avaliação",

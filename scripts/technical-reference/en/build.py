@@ -12,13 +12,13 @@ for idx,s in enumerate(['How a ticker becomes a report, and how to answer','deve
     txt(L,H-337-idx*24,s,'Sans',15,'#E2EDE4')
 rule(L,H-393,R,'#547568')
 txt(L,H-429,'REFERENCE RELEASE','SansB',9,'#DEBE7F')
-txt(L,H-458,'v1.2.0  ·  build 38  ·  Apple Silicon','SansB',15,'#FFFFFF')
+txt(L,H-458,'v1.3.0  ·  build 39  ·  Apple Silicon','SansB',15,'#FFFFFF')
 txt(L,H-483,'Valuation rules, data sources and troubleshooting for this release.','Sans',10.6,'#DCE8DE')
 for i,(name,pgno) in enumerate([('From ticker to report',4),('KBC.BR beta and valuation',12),('An incomplete Yahoo response',13),('Answering support emails',17)]):
     yy=H-550-i*35
     txt(L,yy,name,'Sans',12.3,'#FFFFFF');right(R,yy,f'{pgno:02}  ›','SansB',11,'#E9CC91')
     rule(L,yy-9,R,'#426B5C');jump(L,yy-8,CW,21,pgno)
-txt(L,43,'English support reference  ·  4 December 2026','Sans',9,'#DCE8DE')
+txt(L,43,'English support reference  ·  8 December 2026','Sans',9,'#DCE8DE')
 end()
 
 start(2,'Contents','Start with the user’s question. Select a topic below or open the bookmarks in your PDF reader.')
@@ -27,13 +27,13 @@ for i in range(3,N+1):
     txt(L,yy-13,f'{i:02}','SansB',10,green)
     txt(L+32,yy-13,pages[i-1][0],'SansB',10.4)
     right(R,yy-13,pages[i-1][1],size=8.65,color=muted)
-    rule(L,yy-16.5,R);jump(L,yy-16.5,CW,16.5,i);doc.y-=17.1
+    rule(L,yy-16.5,R);jump(L,yy-16.5,CW,16.5,i);doc.y-=15.9
 head('How to read the evidence')
-para('Footers link to the public repository. Use the source ZIP supplied with this build to match its exact implementation. Pages 20–30 trace inputs, model choices and reproducible test cases.')
+para('Footers link to the public repository. Use the source ZIP supplied with this build to match its exact implementation. Pages 20–30 cover valuation. Pages 31–32 explain the research workflow and financial ratios.')
 end([gl('Release source','README.md'),gl('Financial methods','docs/ANALYSIS.md')])
 
 start(3,'01  /  Runtime','Three languages share the work on the same Mac, from the native window to the financial data and valuation.')
-table(['Layer','Components in v1.2.0','Responsibilities'],[
+table(['Layer','Components in v1.3.0','Responsibilities'],[
 ('macOS · Swift','AppKit, WebKit and PDFKit. Sources/main.swift and CompanyTools.swift.','Window, menus, file pickers, request validation, launching the analysis helper, Keychain access, chart and AI requests, and the print dialog.'),
 ('Interface · JavaScript','React and React DOM 19.2.6, JSX and .mjs files in web/. WKWebView loads the bundled interface.','Ticker input, lists, research files, personal score weights, discounted cash flow (DCF), Gordon Growth, comparisons, display and report layout.'),
 ('Financial engine · Python','CPython 3.14.10, yfinance 1.8.0, pandas 3.1.0, NumPy 2.5.4 and curl_cffi 0.17.0.','Retrieves financial data, aligns statements by date, evaluates 44 criteria, and returns ratios and source information as JSON.'),
@@ -64,10 +64,10 @@ head('Lists, cancellation and timeouts')
 para('A ticker list accepts whitespace, commas and semicolons as separators. The app removes duplicate symbols, retains their order and processes them one at a time. A stop request takes effect after the current ticker. Each failed ticker has its own result, so the user can retry just the failed symbols.')
 para('Swift terminates a helper still running after 150 seconds. The interface allows up to 165 seconds for an analysis. Swift expects a JSON result smaller than 5,000,000 bytes. The released app discards the helper’s standard error output. A generic error message alone cannot establish which HTTP status Yahoo returned.')
 head('Reading an analysis')
-para('Refresh the open company in Analysis. At the top of the green panel, the valuation badge sits immediately to the left of the ticker. The ticker is at the far right (p. 25). The green valuation panel follows the four indicators for quality, coverage, free cash flow and ROE. Expand the price history or company description for detail. Open Sources and assumptions below the panel to inspect the valuation inputs and calculation formulas. Expand section 08, Score criteria, for the quality score explanation above the criteria.')
+para('Refresh the open company in Analysis. At the top of the green panel, the valuation badge sits immediately to the left of the ticker. The ticker is at the far right (p. 25). Price history and the company description sit between the four indicators and the initially expanded valuation panel. Open Sources and assumptions below the panel to inspect the valuation inputs and calculation formulas. Expand section 05, Score criteria, for the quality score explanation above the criteria.')
 end([gl('Input','web/data.mjs'),gl('Batch processing','web/tickerBatch.mjs'),gl('Message bridge','web/native.mjs'),gl('Process management','Sources/main.swift')])
 
-start(5,'03  /  Yahoo Finance','These are the library calls made by Desktop build 38. One call can issue several HTTP requests or reuse data already available to the library.')
+start(5,'03  /  Yahoo Finance','These are the library calls made by Desktop build 39. One call can issue several HTTP requests or reuse data already available to the library.')
 table(['Trigger','Call or source','What comes back and how it is used'],[
 ('Start of each new analysis','yf.Ticker(symbol), followed by get_info()','Company profile and quote fields. yfinance combines company statistics, profile and quote information. Optional fields may require another request.'),
 ('Next, in sequence','get_income_stmt(), get_balance_sheet(), get_cashflow()','Each uses freq="yearly" and pretty=False. Rows contain line items, columns contain actual fiscal year ends. If one statement is missing, the others can still be used.'),
@@ -210,11 +210,11 @@ table(['Action', 'Data and destination'],[
 ('Choose an AI provider', 'OpenAI is the default for existing profiles. Select OpenAI, Google Gemini or Anthropic Claude and a supported model. The provider selector and its key controls are grouped in Preferences. Each provider uses its own key. Keyboard focus remains visible, and clicking a control no longer leaves a yellow outline. A protected profile can store keys separately in the macOS Keychain.'),
 ('Confirm an analysis', 'For one to four companies, preview the selected provider/model and the exact financial input. The Mac sends scores, criteria, ratios and history directly to the chosen provider over HTTPS. Personal notes and valuation targets stay outside the request.'),
 ('Request adapters', 'OpenAI uses Responses with store=false. Gemini uses generateContent and Claude uses Messages. Each adapter requests structured JSON. The app checks that all seven named sections contain text before accepting an answer.'),
-('Archive and translate', 'The archive records the provider, model, input, language and answer. To translate an existing answer, review the destination and confirm a separate paid request. It sends its seven sections and target language. The translation is linked to the original.'),
+('Archive and translate', 'The archive records the provider, model, input, language and answer. To translate an existing answer, review the destination and confirm a separate paid request. The preview includes its seven sections, target language and, for new reports, each ticker, status code and SWOT. The translation is linked to the original.'),
 ('Company details', 'Apple Translation handles company descriptions on supported macOS 15+ devices and may download a language pack. Company identifiers use local ticker letters. Opening Apple Stocks is a separate user action.'),
-('Print and export','Print the company report from Analysis, including tables and charts. Available AI analyses are preselected for saving and printing. Review the selection before sharing.'),
+('Print and export','The compact company report includes both valuations with separate flags, historical charts, personal SWOT, notes, conclusion and research status. New AI responses are selected by default.'),
 ],[0.25, 0.75],9.2)
-para('The seven sections cover comparability, profitability, the balance sheet, cash flow, conclusion, follow-up research and limitations. A failed AI request leaves the local calculations available.')
+para('New responses add a status and SWOT for each company to the seven narrative sections. Older archive entries keep their original content. Personal notes, SWOT, conclusions and dossier status stay on the Mac.')
 call('IF AN AI REQUEST FAILS', 'Record the provider, model and message. A rejected credential, unavailable model, exhausted account credit or temporary rate limit require different action. A timeout does not automatically retry a paid request. Keep keys out of support mail.')
 end([gl('AI inputs and consent','web/aic.mjs'),gl('Native AI client','Sources/main.swift'),gl('Apple Translation','Sources/CompanyTools.swift')])
 
@@ -278,5 +278,7 @@ import sys
 sys.path.insert(0,str(REPO/'scripts/technical-reference'))
 from edition37 import add_pages
 add_pages(doc,'en')
+from research_reference import render as research_reference
+research_reference(doc, 'en')
 c.save()
 print('Page clearance:',verified)

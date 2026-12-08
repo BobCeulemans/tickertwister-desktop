@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.3.0 · Build 39
+
+- New AI analyses pair the seven report sections with one research status and a SWOT per company. The possible statuses are Investment candidate, Too hard, Reject and Watch. Your own status and SWOT can be edited separately.
+- AI requests show progress, completion or a failure message. **Open analysis** opens the completed answer locally. Reading an archived answer or retrying a local save makes no further paid request. Older seven-section responses can still be opened, translated and printed.
+- Important notes is shared between Analysis and the research dossier. A separate Conclusion field holds your own decision. Ticker lists display uppercase symbols as you enter them.
+- Analysis groups annual figures into the income statement, balance sheet and cash flow statement. The dossier compares those groups and the 18 financial ratios over a common period, with formulas and available chapter references.
+- The sidebar follows the order of the analysis. Value and price opens expanded, with separate controls for sources and assumptions, cash flow projection and sensitivity.
+- The compact company report includes both DCF lenses with their own price flags, key figures, charts, dossier status, personal SWOT, important notes, conclusion and selected AI appendices.
+
 ## v1.2.0 · Build 38 · 4 December 2026
 
 - For REITs and real-estate companies, the AFFO estimate uses reported capital expenditure or, when necessary, the first available qualifying property-investment line from the same fiscal year. When both are missing and net income and positive depreciation are available, the model uses 35% of depreciation and amortisation as estimated maintenance spending. Sources and assumptions identifies the method used.

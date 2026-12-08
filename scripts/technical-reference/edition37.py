@@ -28,7 +28,7 @@ def add_pages(doc, language):
     doc.para('The O reference case supplies a personal starting AFFO. For the automatic route and its data sources see page 30.' if en else 'In het O-anker is de start-AFFO handmatig ingevoerd. Pagina 30 beschrijft de automatische route en de bijbehorende bronnen.')
     doc.call('P / M',escape(field['price']))
     doc.end()
-    doc.start(29, '1.2.0 / 38', 'Scoring and research workflow' if en else 'Score en onderzoeksdossier')
+    doc.start(29, 'Research' if en else 'Onderzoek', 'Scoring and research workflow' if en else 'Score en onderzoeksdossier')
     doc.para(escape(field['legacy']))
     doc.head(field['newScoreTitle']);doc.para(escape(field['newScore']))
     doc.para('With a positive payout and operating cash flow ≤ 0 the payout is uncovered. Score = 2 × qualifying periods / evaluable periods. The personal multiplier scales both earned and available points. Coverage counts evaluable criteria, independently of their weight. Compare like snapshots and assumptions before interpreting a change in score.' if en else 'Een positieve uitkering met operationele kasstroom ≤ 0 geldt als ongedekt. Score = 2 × geslaagde periodes / beoordeelbare periodes. De persoonlijke factor weegt behaalde en haalbare punten. Dekking telt de beoordeelbare criteria los van hun gewicht. Vergelijk gelijkwaardige datasets en aannames voordat je een scoreverschil duidt.')

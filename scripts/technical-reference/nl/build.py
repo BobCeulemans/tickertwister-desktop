@@ -13,13 +13,13 @@ for idx,s in enumerate(['Van ingevoerde ticker tot onderbouwd antwoord','op een 
     txt(L,H-337-idx*24,s,'Sans',15,'#E2EDE4')
 rule(L,H-393,R,'#547568')
 txt(L,H-429,'REFERENTIE-UITGAVE','SansB',9,'#DEBE7F')
-txt(L,H-458,'v1.2.0  ·  build 38  ·  Apple Silicon','SansB',15,'#FFFFFF')
+txt(L,H-458,'v1.3.0  ·  build 39  ·  Apple Silicon','SansB',15,'#FFFFFF')
 txt(L,H-483,'Waarderingsregels, brongegevens en diagnose voor deze uitgave.','Sans',10.6,'#DCE8DE')
 for i,(name,pgno) in enumerate([('Van ticker naar rapport',4),('Bèta en waardering van KBC.BR',12),('Een onvolledig Yahoo-antwoord',13),('Werken vanuit de supportmail',17)]):
     yy=H-550-i*35
     txt(L,yy,name,'Sans',12.3,'#FFFFFF');right(R,yy,f'{pgno:02}  ›','SansB',11,'#E9CC91')
     rule(L,yy-9,R,'#426B5C');jump(L,yy-8,CW,26,pgno)
-txt(L,43,'Nederlandstalige supportreferentie  ·  4 december 2026','Sans',9,'#DCE8DE')
+txt(L,43,'Nederlandstalige supportreferentie  ·  8 december 2026','Sans',9,'#DCE8DE')
 end()
 start(2,'Leeswijzer','Begin bij de vraag van de gebruiker. Klik op een onderwerp of gebruik de bladwijzers in je pdf-lezer.')
 for i in range(3,N+1):
@@ -27,12 +27,12 @@ for i in range(3,N+1):
     txt(L,yy-13,f'{i:02}','SansB',10,green)
     txt(L+32,yy-13,pages[i-1][0],'SansB',10.4)
     right(R,yy-13,pages[i-1][1],size=8.65,color=muted)
-    rule(L,yy-16.5,R);jump(L,yy-16.5,CW,16.5,i);doc.y-=17.1
+    rule(L,yy-16.5,R);jump(L,yy-16.5,CW,16.5,i);doc.y-=15.9
 head('Hoe lees je de bewijskracht?')
-para('De voetregels verwijzen naar de openbare repository. Neem het bronarchief uit deze build voor de exacte implementatie. Pagina’s 20–30 volgen de waardering van broncijfers tot rekenankers.')
+para('De voetregels verwijzen naar de openbare repository. Neem het bronarchief uit deze build voor de exacte implementatie. Pagina’s 20–30 behandelen de waardering. Pagina’s 31–32 behandelen het dossier en de financiële ratio’s.')
 end([gl('Bronarchief van de release','README.md'),gl('Rekenmethode','docs/ANALYSIS.md')])
 start(3,'01  /  Uitvoering','Drie talen hebben elk een eigen taak. Het venster, de gegevenstabel en het waarderingsscherm worden op dezelfde Mac uitgevoerd.')
-table(['Laag','Onderdelen in v1.2.0','Verantwoordelijkheid'],[
+table(['Laag','Onderdelen in v1.3.0','Verantwoordelijkheid'],[
 ('macOS · Swift','AppKit, WebKit, PDFKit. Sources/main.swift en CompanyTools.swift.','Venster, menu’s, bestandskiezers, toetsing van aanvragen, starten van de rekenhulp, sleutelhanger, netwerk voor grafiek en AI, printdialoog.'),
 ('Interface · JavaScript','React en React DOM 19.2.6, JSX en .mjs in web/. De lokale bundel wordt in WKWebView geladen.','Invoer, lijsten, dossierbediening, persoonlijke scoreweging, DCF, Gordon Growth, vergelijking, weergave en rapportopmaak.'),
 ('Financiële hulp · Python','CPython 3.14.10, yfinance 1.8.0, pandas 3.1.0, NumPy 2.5.4, curl_cffi 0.17.0.','Ophalen van financiële gegevens, tabellen op datum uitlijnen, 44 criteria uitvoeren, ratio’s en herkomst naar JSON omzetten.'),
@@ -62,9 +62,9 @@ head('Lijst, annuleren en tijdslimieten')
 para('Een tekstlijst wordt gesplitst op witruimte, komma of puntkomma. Dubbele symbolen verdwijnen, de volgorde blijft behouden. De lijst werkt één ticker tegelijk af. Stoppen geldt na de lopende ticker. Een mislukking krijgt een eigen resultaat. Zo kan een gebruiker alleen de mislukte tickers opnieuw proberen.')
 para('Swift beëindigt een nog lopende engine na 150 seconden. De interface wacht voor analyse maximaal 165 seconden. Swift verwacht minder dan 5.000.000 bytes JSON. De normale app bewaart de diagnostische standaardfoutuitvoer van de engine niet. Een generieke melding bewijst dus geen specifieke HTTP-status.')
 head('Een analyse lezen')
-para('Ververs het geopende bedrijf in Analyse. Bovenaan het groene kader staat de waarderingsvlag direct links van de ticker. De ticker staat uiterst rechts (p. 25). Het groene waarderingskader volgt op de vier indicatoren Kwaliteit, Dekking, Vrije kasstroom en ROE. Klap de koershistorie of de bedrijfsomschrijving open. Open Bronnen en aannames onder het kader voor waarderingsinvoer en berekeningsformules. Klap 08, Scorecriteria open. De uitleg over de kwaliteitsscore staat daar boven de criteria.')
+para('Ververs het geopende bedrijf in Analyse. Bovenaan het groene kader staat de waarderingsvlag direct links van de ticker. De ticker staat uiterst rechts (p. 25). Koersverloop en Over het bedrijf staan tussen de vier kerncijfers en het standaard geopende waarderingskader. Open Bronnen en aannames onder het kader voor waarderingsinvoer en berekeningsformules. Klap 05, Scorecriteria open. De uitleg over de kwaliteitsscore staat daar boven de criteria.')
 end([gl('Invoer','web/data.mjs'),gl('Lijstbewerking','web/tickerBatch.mjs'),gl('Berichtenbrug','web/native.mjs'),gl('Procesbeheer','Sources/main.swift')])
-start(5,'03  /  Yahoo Finance','Dit register beschrijft bibliotheekaanroepen in Desktop-build 38. Eén functie kan meerdere HTTP-verzoeken veroorzaken of reeds beschikbare gegevens hergebruiken.')
+start(5,'03  /  Yahoo Finance','Dit register beschrijft bibliotheekaanroepen in Desktop-build 39. Eén functie kan meerdere HTTP-verzoeken veroorzaken of reeds beschikbare gegevens hergebruiken.')
 table(['Aanleiding','Oproep of bron','Antwoord en gebruik'],[
 ('Start van elke nieuwe analyse','yf.Ticker(symbool), daarna get_info()','Bedrijfsprofiel en koersvelden. yfinance combineert onder meer statistieken, bedrijfsprofiel en koersinformatie. Optionele aanvullende informatie kan een extra opvraag vereisen.'),
 ('Vervolgens, na elkaar','get_income_stmt(), get_balance_sheet(), get_cashflow()','Voor elk: freq=yearly, pretty=False. Tabellen met rapportposten op rijen en werkelijke boekjaareinden op kolommen. De app kan de andere staten gebruiken als één tabel ontbreekt.'),
@@ -203,11 +203,11 @@ table(['Actie', 'Gegevens en bestemming'],[
 ('AI-aanbieder kiezen', 'OpenAI is standaard voor bestaande profielen. Kies OpenAI, Google Gemini of Anthropic Claude en een ondersteund model. De aanbiederkeuze en sleutelbediening staan samen in Voorkeuren. Elke aanbieder heeft een eigen sleutel. De toetsenbordfocus heeft een eigen markering, ook zonder de vroegere gele klikrand. Een beschermd profiel kan sleutels afzonderlijk bewaren in de macOS-sleutelhanger.'),
 ('Analyse bevestigen', 'Bekijk voor één tot vier bedrijven de gekozen aanbieder, het model en de exacte financiële invoer. De Mac stuurt scores, criteria, ratio’s en historie rechtstreeks via HTTPS naar deze dienst. Persoonlijke notities en waarderingsdoelen blijven buiten de aanvraag.'),
 ('Bericht per aanbieder', 'OpenAI gebruikt Responses met store=false, Gemini gebruikt generateContent en Claude gebruikt Messages. Elke adapter vraagt gestructureerde JSON op. De app controleert of alle zeven benoemde onderdelen tekst bevatten.'),
-('Archiveren en vertalen', 'Het archief bewaart aanbieder, model, invoer, taal en antwoord. Controleer voor een vertaling de bestemming en bevestig een afzonderlijke betaalde aanvraag. Die verzendt de zeven onderdelen en de doeltaal. De vertaling blijft gekoppeld aan het origineel.'),
+('Archiveren en vertalen', 'Het archief bewaart aanbieder, model, invoer, taal en antwoord. Controleer voor een vertaling de bestemming en bevestig een afzonderlijke betaalde aanvraag. De voorvertoning toont de zeven onderdelen, de doeltaal en bij nieuwe rapporten per bedrijf de ticker, statuscode en SWOT. De vertaling blijft gekoppeld aan het origineel.'),
 ('Bedrijfsinformatie', 'Apple Translation vertaalt bedrijfsomschrijvingen op ondersteunde Macs met macOS 15+ en kan een taalpakket downloaden. Bedrijven krijgen lokale tickerletters. Apple Aandelen openen is een aparte gebruikersactie.'),
-('Afdruk en export','Druk vanuit Analyse het bedrijfsrapport af, met tabellen en grafieken. Beschikbare AI-analyses zijn vooraf geselecteerd voor opslaan en afdrukken. Controleer je selectie vóór je het resultaat deelt.'),
+('Afdruk en export','Het compacte bedrijfsrapport bevat beide modelwaarden met eigen vlaggen, historische grafieken, je SWOT, notities, besluit en onderzoeksstatus. Een nieuw AI-antwoord staat vooraf aangevinkt.'),
 ],[0.25, 0.75],9.2)
-para('De zeven onderdelen behandelen vergelijkbaarheid, winstgevendheid, balans, kasstroom, conclusie, vervolgonderzoek en beperkingen. Bij een AI-fout blijven de lokale berekeningen beschikbaar.')
+para('Een nieuw antwoord bevat naast zeven tekstdelen voor elk bedrijf een status en SWOT. Oudere archiefstukken behouden hun inhoud. Persoonlijke notities, SWOT, besluiten en dossierstatus blijven op de Mac.')
 call('ALS EEN AI-AANVRAAG MISLUKT', 'Noteer aanbieder, model en melding. Een geweigerde sleutel, ontbrekende modeltoegang, opgebruikt tegoed of tijdelijke limiet vragen elk een andere actie. Na een time-out volgt geen automatische betaalde herhaling. Houd sleutels uit de supportmail.')
 end([gl('AI-berichten en toestemmingsstap','web/aic.mjs'),gl('Native AI-client','Sources/main.swift'),gl('Apple Translation','Sources/CompanyTools.swift')])
 start(16,'14  /  Versies en prestaties','Noteer het buildnummer en het installatiekanaal wanneer je waarderingen of responstijden vergelijkt.')
@@ -271,5 +271,7 @@ import sys
 sys.path.insert(0,str(REPO/'scripts/technical-reference'))
 from edition37 import add_pages
 add_pages(doc,'nl')
+from research_reference import render as research_reference
+research_reference(doc, 'nl')
 c.save()
 print('Pagina’s en verticale ondergrens:',verified)

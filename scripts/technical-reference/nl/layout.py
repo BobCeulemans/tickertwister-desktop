@@ -11,7 +11,7 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.lib.utils import ImageReader
 from PIL import Image
 REPO = Path(__file__).resolve().parents[3]
-OUT = REPO / 'docs/technical-reference/Tickertwister-Desktop-v1.2.0-NL.pdf'
+OUT = REPO / 'docs/technical-reference/Tickertwister-Desktop-v1.3.0-NL.pdf'
 FONT=Path('/System/Library/Fonts/Supplemental')
 for n,f in [('Sans','Arial.ttf'),('SansB','Arial Bold.ttf'),('Serif','Georgia.ttf'),('Mono','Andale Mono.ttf')]:
     pdfmetrics.registerFont(TTFont(n,str(FONT/f)))
@@ -21,9 +21,9 @@ L,R=47,W-47
 CW=R-L
 ink='#172F2A'; green='#155D4B'; muted='#465E59'; gold='#DFBA71'; paper='#FAF9F4'; line='#CBDAD4'
 c=canvas.Canvas(str(OUT),pagesize=A4,pageCompression=1)
-c.setTitle('Tickertwister Desktop 1.2.0 (38) | Technische fiche voor support')
+c.setTitle('Tickertwister Desktop 1.3.0 (39) | Technische fiche voor support')
 c.setAuthor('Tickertwister · Technische documentatie')
-c.setSubject('De Mac-app, yfinance, datakwaliteit, waardering en support — referentie voor v1.2.0')
+c.setSubject('De Mac-app, yfinance, datakwaliteit, waardering en support — referentie voor v1.3.0')
 c.setViewerPreference('DisplayDocTitle','true')
 def col(s): return HexColor(s)
 def rect(x,y,w,h,fill):
@@ -46,6 +46,7 @@ pages=[
 pages.extend([('Sector en winstbasis', 'Welke kasstroom wordt geprojecteerd?'), ('Werkkapitaal en directe FCF', 'Wanneer vervangt FCF de schatting?'), ('Visa van bron tot aandeel', 'Welke cijfers geven USD 345,11?'), ('Groei en kapitaalkosten', 'Welke rente hoort bij elke kasstroom?'), ('Valuta, aandelen en schuld', 'Welke balans en eenheden gelden?'), ('Projectie en dividendmodel', 'Hoe berekent elk model de aandelenwaarde?'), ('Scenario’s en dossiermigratie', 'Welke eigen keuzes blijven bewaard?')])
 pages.extend([('Twee waarderingslenzen','Welke rente en welk tijdstip gelden?'),('Vier rekenankers','Wat leveren vaste invoerwaarden op?'),('Dekking, afdruk en dossier','Wat gebeurt er met oude dossiers?')])
 pages.append(("Onderhoudsinvesteringen bij REIT’s", "Hoe ontstaat de AFFO per boekjaar?"))
+pages.extend([('Van analyse naar dossier', 'Waar staan de vergelijking, notities en het AI-antwoord?'), ('De 18 financiële ratio’s', 'Welke definities horen bij de gekozen periode?')])
 N=len(pages);num=0;y=0
 def start(n,tag,sub=''):
     global num,y
@@ -54,7 +55,7 @@ def start(n,tag,sub=''):
     if n==1:return
     rect(0,H-7,W,7,green)
     txt(L,H-32,'TICKERTWISTER  /  DESKTOP', 'SansB',9,green)
-    right(R,H-32,'TECHNISCHE FICHE     ·     V1.2.0 (38)',size=8.3,color=muted)
+    right(R,H-32,'TECHNISCHE FICHE     ·     V1.3.0 (39)',size=8.3,color=muted)
     txt(L,H-73,tag.upper(),'SansB',9,green)
     title=pages[n-1][0]
     size=min(28, CW/pdfmetrics.stringWidth(title,'Serif',1))

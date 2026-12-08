@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render the four-page field guide in the seven supported languages."""
+"""Render the five-page field guide in the seven supported languages."""
 import argparse
 import json
 import plistlib
@@ -52,7 +52,7 @@ def render(lang, target):
         fill(MUTED); c.setFont('text',9); c.drawRightString(W-M,H-38, t['label']+'   /   '+lang.upper())
         rule(M,H-48,WIDTH);rule(M,41,WIDTH)
         line(M,25,VERSION+'   ·   macOS','text',8,MUTED)
-        fill(MUTED);c.setFont('bold',8.5);c.drawRightString(W-M,25,f'{number} / 4')
+        fill(MUTED);c.setFont('bold',8.5);c.drawRightString(W-M,25,f'{number} / 5')
         return paragraph(title,M,H-70,WIDTH,28,33,'display',GREEN)-22 if title else H-65
     def sub(title,y): return paragraph(title,M,y,WIDTH,16,20,'bold',GREEN)-10
     def body(key,y): return paragraph(t[key],M,y,WIDTH)-10
@@ -130,6 +130,12 @@ def render(lang, target):
     for text,path in [('support.tickertwister.com','support/'),('Privacy','privacy/')]:
         x=M if path=='support/' else M+146;line(x,y-8,text,size=9,color=GREEN)
         c.linkURL(support+path,(x,y-12,x+pdfmetrics.stringWidth(text,'text',9),y+3),relative=0,thickness=0)
+    c.showPage()
+    workflow = t['researchWorkflow']
+    y = page(5, workflow['title'])
+    for title, text in workflow['sections']:
+        y = sub(title, y)
+        y = paragraph(text, M, y, WIDTH) - 15
     c.save()
 
 

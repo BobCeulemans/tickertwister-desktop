@@ -34,7 +34,7 @@
     "work": "Van analyse naar dossier",
     "reminders": "Noteer je SWOT, kies een datum en bewaar het dossier. Klik op de revisiemelding om meteen het dossier van dat bedrijf te openen.",
     "arch": "Je AI-archief toont de nieuwste analyse eerst. Zoek op een herkenbare titel of ticker om oudere antwoorden terug te vinden.",
-    "print": "Druk vanuit Analyse het bedrijfsrapport af, met tabellen en grafieken. Beschikbare AI-analyses zijn vooraf geselecteerd voor opslaan en afdrukken. Controleer je selectie vóór je het resultaat deelt.",
+    "print": "Druk af vanuit Analyse. Het compacte rapport bevat beide waarderingslenzen met elk een eigen vlag, kerncijfers en vier historische financiële grafieken, de dossierstatus, persoonlijke SWOT, belangrijke notities en besluit. Een nieuw AI-antwoord staat standaard aangevinkt. Controleer welke antwoorden je wilt delen.",
     "privacy": "De app bewaart het lokale profiel versleuteld. Een losse .tickertwister of PDF kan leesbare onderzoeksinformatie bevatten. Yahoo ontvangt opvragingen via yfinance. Optionele AI stuurt de vooraf getoonde gegevens naar de gekozen aanbieder na jouw bevestiging.",
     "contacts": "Ondersteuning en privacy",
     "label": "Veldgids",
@@ -45,7 +45,32 @@
     "sample": "Modelvoorbeeld met vaste invoer, geen actuele beursgegevens.",
     "newScoreTitle": "5 nieuwe criteria",
     "newScore": "Elk nieuw criterium heeft maximaal 2 punten. De score volgt het aandeel geslaagde waarnemingen. De vijf toetsen zijn voorraad/omzet gelijk of dalend, winstretentie tussen 0 en 100% bij positieve winst, aandeleninkoop en dividend elk afzonderlijk gedekt door operationele kasstroom, en dividend per aandeel gelijk of hoger dan het voorgaande kalenderjaar. Een periode zonder uitkeringen krijgt voor die dekkingstoets geen score. Voor niveaus zijn twee bruikbare boekjaren nodig, voor trends één aaneengesloten jaarpaar.",
-    "quickNotes": "Bij het heropenen van een bedrijf, dossier of opgeslagen analyse klappen ingevulde Snelle notities automatisch open. Lange tekst scrolt binnen het notitieveld. De Mac onthoudt de gekozen veldhoogte voor dit bedrijf en dit lokale profiel."
+    "quickNotes": "Bij het heropenen van een bedrijf, dossier of opgeslagen analyse klappen ingevulde Belangrijke notities automatisch open. Lange tekst scrolt binnen het notitieveld. De Mac onthoudt de gekozen veldhoogte voor dit bedrijf en dit lokale profiel.",
+    "researchWorkflow": {
+      "title": "Van analyse naar bedrijfsvergelijking",
+      "sections": [
+        [
+          "Lees de analyse",
+          "Na de vier kerncijfers volgen Koersverloop en Over het bedrijf. Waarde en prijs staat standaard open. Bronnen en aannames, de kasstroomprojectie en de gevoeligheidsmatrix kun je elk apart openen."
+        ],
+        [
+          "Vind een onderdeel",
+          "02 Waarderingslab · 03 Jaarrekeningen · 04 Financiële ratio’s · 05 Scorecriteria · 06 Grafieken · 07 Kwaliteitscontrole."
+        ],
+        [
+          "Vergelijk dezelfde periode",
+          "Selecteer twee tot vier bedrijven in het dossier, bij voorkeur uit dezelfde bedrijfstak, en kies een gemeenschappelijke periode. Onder Vergelijk financiële onderzoeksgegevens vind je 18 financiële ratio’s, de resultatenrekening, de balans en het kasstroomoverzicht. Kies een maatstaf voor de formule en, waar beschikbaar, het boekhoofdstuk. Analyse toont dezelfde jaarrekeningposten voor één bedrijf. Extra posten uit de opgeslagen brongegevens herken je aan hun oorspronkelijke Yahoo-veldnaam."
+        ],
+        [
+          "Bewaar notities bij het bedrijf",
+          "Tickers verschijnen meteen in hoofdletters tijdens het invoeren van een lijst. Belangrijke notities is één gedeeld veld in Analyse en onder je persoonlijke SWOT. Een bewaarde notitie staat open bij het heropenen. In Besluit noteer je afzonderlijk je eigen oordeel."
+        ],
+        [
+          "Lees het AI-antwoord",
+          "Na bevestiging verschijnt een voortgangsmelding. De groene melding bevestigt dat het antwoord klaar is. Kies Open analyse om het antwoord te lezen of OK om terug te keren. De AI kiest per bedrijf één onderzoeksstatus (Beleggingskandidaat, Too hard, Verwerpen of Opvolgen). Opvolgen omvat ook afwachten. Leg de sterktes, zwaktes, kansen en bedreigingen uit de AI-analyse naast je eigen SWOT. Bij vertaling toont de verzendvoorvertoning de zeven rapportonderdelen en, indien aanwezig, de ticker, status en AI-SWOT per bedrijf. Je eigen status, notities, SWOT en besluit vallen buiten die aanvraag."
+        ]
+      ]
+    }
   },
   "en": {
     "title": "From accounts to value",
@@ -82,7 +107,7 @@
     "work": "From analysis to dossier",
     "reminders": "Record your SWOT, set a review date and save the dossier. Click the reminder to open that company’s dossier directly.",
     "arch": "The AI archive shows the newest analysis first. Search for a familiar title or ticker to retrieve earlier responses.",
-    "print": "Print the company report from Analysis, including tables and charts. Available AI analyses are preselected for saving and printing. Review the selection before sharing.",
+    "print": "Print from Analysis. The compact report shows both valuation lenses with separate price flags, key figures and four historical financial charts, the dossier status, personal SWOT, important notes and conclusion. A newly retrieved AI analysis is selected by default. Check which AI responses to include before sharing.",
     "privacy": "The app encrypts the local profile. A standalone .tickertwister or PDF may contain readable research. Yahoo receives data requests via yfinance. Optional AI sends the previewed information to the chosen provider after confirmation.",
     "contacts": "Support and privacy",
     "label": "Field guide",
@@ -93,7 +118,32 @@
     "sample": "Model illustration with fixed inputs, independent of live prices.",
     "newScoreTitle": "Five additional criteria",
     "newScore": "Each new criterion carries up to 2 points, awarded in proportion to qualifying observations. The five tests cover flat or falling inventory/revenue, earnings retention of 0–100% on positive net income, buybacks and dividends each separately covered by operating cash flow, and unchanged or rising dividends per share in consecutive calendar years. A window with no payouts is unassessed for that coverage test. Level tests need two usable fiscal years; trends need one consecutive annual comparison.",
-    "quickNotes": "When you reopen a company, dossier or saved analysis, Quick notes opens automatically if it contains text. Scroll inside the field to read long notes. This Mac remembers your preferred field height for each company and local profile."
+    "quickNotes": "When you reopen a company, dossier or saved analysis, Important notes opens automatically if it contains text. Scroll inside the field to read long notes. This Mac remembers your preferred field height for each company and local profile.",
+    "researchWorkflow": {
+      "title": "From analysis to a company comparison",
+      "sections": [
+        [
+          "Read the analysis",
+          "The four key figures come first. Price history and About the company sit above Value and price, which opens expanded. Sources and assumptions, cash flow projection and the sensitivity matrix each expand separately."
+        ],
+        [
+          "Find a section",
+          "02 Valuation lab · 03 Financial statements · 04 Financial ratios · 05 Score criteria · 06 Charts · 07 Quality checks."
+        ],
+        [
+          "Compare like periods",
+          "Select two to four companies in the dossier, preferably from the same industry, and choose a common period. Open Compare financial research data to see 18 ratios, the income statement, balance sheet and cash flow statement. Select a metric for its formula and, where available, a book chapter. Analysis shows the same statement line items for one company. Source rows supplied only in the financial snapshot retain their original Yahoo field names."
+        ],
+        [
+          "Keep notes with the company",
+          "List entries appear in uppercase as you type. Important notes is the same field in Analysis and below the personal SWOT. A saved note opens when the company is reopened. Conclusion is a separate field for your own judgement."
+        ],
+        [
+          "Read the AI result",
+          "After you confirm the request, a progress message stays visible. A green message confirms success. Choose Open analysis to read the response or OK to return. For each company the AI selects one research status (Investment candidate, Too hard, Reject or Watch). Watch covers waiting and follow-up. Read the AI’s strengths, weaknesses, opportunities and threats alongside your own SWOT. The transfer preview for a translation shows the seven report sections and any saved ticker, status and AI SWOT for each company. Your own status, notes, SWOT and conclusion are excluded."
+        ]
+      ]
+    }
   },
   "fr": {
     "title": "Des comptes à la valeur",
@@ -130,7 +180,7 @@
     "work": "De l’analyse au dossier",
     "reminders": "Consignez votre SWOT, fixez une date de révision et enregistrez le dossier. Cliquez sur le rappel pour ouvrir directement le dossier de cette société.",
     "arch": "Les archives IA présentent d’abord l’analyse la plus récente. Retrouvez une réponse à partir d’un titre ou d’un symbole.",
-    "print": "Imprimez depuis Analyse le rapport complet avec tableaux et graphiques. Les analyses IA disponibles sont présélectionnées pour l’enregistrement et l’impression. Vérifiez la sélection avant le partage.",
+    "print": "Imprimez depuis Analyse. Le rapport synthétique présente les deux valorisations et leurs indicateurs de prix, les chiffres clés, quatre graphiques financiers historiques, le statut du dossier, votre SWOT, vos notes importantes et votre conclusion. Une nouvelle réponse de l’IA est cochée par défaut. Vérifiez la sélection avant le partage.",
     "privacy": "Le profil local est chiffré. Un fichier .tickertwister ou PDF peut contenir des recherches lisibles. Yahoo reçoit les requêtes via yfinance. L’IA facultative transmet les données prévisualisées au prestataire choisi après confirmation.",
     "contacts": "Assistance et confidentialité",
     "label": "Guide de terrain",
@@ -141,7 +191,32 @@
     "sample": "Exemple de calcul à données fixes, indépendant des cours en direct.",
     "newScoreTitle": "Cinq critères supplémentaires",
     "newScore": "Chaque nouveau critère vaut au plus 2 points, au prorata des observations satisfaisantes. Les tests portent sur un ratio stocks/chiffre d’affaires stable ou en baisse, une rétention de 0 à 100 % du bénéfice positif, la couverture séparée des rachats et dividendes par le flux d’exploitation et un dividende par action stable ou croissant entre années civiles consécutives. Sans versement sur la période, la couverture correspondante reste non évaluée. Les niveaux exigent deux exercices exploitables, les tendances une comparaison annuelle consécutive.",
-    "quickNotes": "À la réouverture d’une société, d’un dossier ou d’une analyse enregistrée, les notes rapides déjà remplies se déplient automatiquement. Le texte long défile dans le champ. Ce Mac conserve sa hauteur pour chaque société et chaque profil local."
+    "quickNotes": "À la réouverture d’une société, d’un dossier ou d’une analyse enregistrée, les notes importantes déjà remplies se déplient automatiquement. Le texte long défile dans le champ. Ce Mac conserve sa hauteur pour chaque société et chaque profil local.",
+    "researchWorkflow": {
+      "title": "De l’analyse à la comparaison des sociétés",
+      "sections": [
+        [
+          "Lire l’analyse",
+          "Les quatre indicateurs sont suivis de l’historique des cours et de la présentation de l’entreprise. La rubrique Valeur et prix est ouverte au départ. Les sources et hypothèses, la projection des flux et la matrice de sensibilité se déplient séparément."
+        ],
+        [
+          "Repérer une rubrique",
+          "02 Laboratoire de valorisation · 03 États financiers · 04 Ratios financiers · 05 Critères de notation · 06 Graphiques · 07 Contrôle qualité."
+        ],
+        [
+          "Comparer la même période",
+          "Sélectionnez deux à quatre sociétés dans le dossier, de préférence du même secteur, puis une période commune. Comparez 18 ratios, le compte de résultat, le bilan et le tableau des flux de trésorerie. Cliquez sur un indicateur pour consulter sa formule et, le cas échéant, le chapitre de référence. L’analyse individuelle présente les mêmes postes comptables. Les postes supplémentaires conservent le nom du champ Yahoo dans les données enregistrées."
+        ],
+        [
+          "Retrouver ses notes",
+          "Les symboles d’une liste s’affichent en majuscules dès la saisie. Les notes importantes sont communes à l’analyse et au champ sous votre SWOT. À la réouverture de la société, une note enregistrée est visible. La conclusion accueille votre jugement personnel."
+        ],
+        [
+          "Consulter la réponse de l’IA",
+          "Après confirmation, un message signale le traitement. Un message vert confirme que la réponse est prête. Ensuite, ouvrez l’analyse ou validez avec OK. L’IA choisit un statut par société (Candidat à l’investissement, Trop complexe, Écarter ou À suivre). Le suivi inclut l’attente. Comparez les forces, faiblesses, opportunités et menaces proposées avec votre propre SWOT. Pour une traduction, l’aperçu indique les sept rubriques et, le cas échéant, le symbole, le statut et la SWOT de l’IA par société. Votre statut, vos notes, votre SWOT et votre conclusion sont exclus de la demande."
+        ]
+      ]
+    }
   },
   "de": {
     "title": "Vom Abschluss zum Wert",
@@ -178,7 +253,7 @@
     "work": "Von der Analyse zum Dossier",
     "reminders": "SWOT eintragen, Prüfungstermin festlegen und das Dossier speichern. Ein Klick auf die Erinnerung öffnet direkt das Dossier dieses Unternehmens.",
     "arch": "Im KI-Archiv steht die neueste Analyse oben. Suchen Sie nach Titel oder Börsenkürzel, um ältere Antworten wiederzufinden.",
-    "print": "Drucken Sie den Unternehmensbericht aus der Analyse mit Tabellen und Grafiken. Verfügbare KI-Analysen sind beim Speichern und Drucken vorausgewählt. Prüfen Sie die Auswahl vor der Weitergabe.",
+    "print": "Drucken Sie in der Analyse. Der Kurzbericht enthält beide Modellwerte mit eigenen Kursbewertungen, Kennzahlen, vier Diagramme mit historischen Finanzdaten, Dossierstatus, persönliche SWOT, wichtige Notizen und Fazit. Eine neue KI-Antwort ist vorausgewählt. Prüfen Sie vor der Weitergabe die Auswahl.",
     "privacy": "Die App verschlüsselt das lokale Profil. Einzelne .tickertwister- und PDF-Dateien können lesbare Forschungsdaten enthalten. Yahoo erhält Anfragen über yfinance. Optionale KI übermittelt die Vorschau erst nach Bestätigung an den gewählten Anbieter.",
     "contacts": "Hilfe und Datenschutz",
     "label": "Praxisleitfaden",
@@ -189,7 +264,32 @@
     "sample": "Rechenbeispiel mit festen Eingaben, unabhängig von Livekursen.",
     "newScoreTitle": "Fünf weitere Kriterien",
     "newScore": "Jedes neue Kriterium zählt bis zu 2 Punkte, anteilig nach erfüllten Beobachtungen. Geprüft werden stabile oder sinkende Vorräte/Umsatz, Gewinnthesaurierung von 0–100 % bei positivem Gewinn, getrennte Deckung von Rückkäufen und Dividenden durch operativen Cashflow sowie stabile oder steigende Dividende je Aktie in aufeinanderfolgenden Kalenderjahren. Ohne Zahlungen im gesamten Zeitraum bleibt die Deckung unbewertet. Für Niveauwerte sind zwei nutzbare Geschäftsjahre nötig, für Trends ein aufeinanderfolgendes Jahrespaar.",
-    "quickNotes": "Beim erneuten Öffnen eines Unternehmens, Dossiers oder einer gespeicherten Analyse werden vorhandene Kurznotizen automatisch aufgeklappt. Lange Texte lassen sich im Feld scrollen. Dieser Mac merkt sich die Feldhöhe für jedes Unternehmen und jedes lokale Profil."
+    "quickNotes": "Beim erneuten Öffnen eines Unternehmens, Dossiers oder einer gespeicherten Analyse werden vorhandene wichtige Notizen automatisch aufgeklappt. Lange Texte lassen sich im Feld scrollen. Dieser Mac merkt sich die Feldhöhe für jedes Unternehmen und jedes lokale Profil.",
+    "researchWorkflow": {
+      "title": "Von der Analyse zum Unternehmensvergleich",
+      "sections": [
+        [
+          "Die Analyse lesen",
+          "Nach den vier Kennzahlen folgen Kursverlauf und Unternehmensprofil. Wert und Preis ist zunächst geöffnet. Quellen und Annahmen, Cashflow-Projektion und Sensitivitätsmatrix lassen sich einzeln aufklappen."
+        ],
+        [
+          "Abschnitte finden",
+          "02 Bewertungslabor · 03 Jahresabschlüsse · 04 Finanzkennzahlen · 05 Bewertungskriterien · 06 Diagramme · 07 Qualitätsprüfung."
+        ],
+        [
+          "Gleiche Perioden vergleichen",
+          "Wählen Sie im Dossier zwei bis vier Unternehmen, möglichst aus derselben Branche, und eine gemeinsame Periode. Vergleichen Sie 18 Finanzkennzahlen, Gewinn- und Verlustrechnung, Bilanz und Kapitalflussrechnung. Ein Klick zeigt die Formel und gegebenenfalls das zugehörige Buchkapitel. Die Einzelanalyse zeigt dieselben Abschlussposten. Zusätzliche Posten tragen die ursprünglichen Yahoo-Feldnamen aus den gespeicherten Daten."
+        ],
+        [
+          "Notizen beim Unternehmen behalten",
+          "Börsenkürzel erscheinen bei der Listeneingabe sofort in Großbuchstaben. Wichtige Notizen sind in der Analyse und unter Ihrer SWOT dasselbe Feld. Eine gespeicherte Notiz öffnet sich beim nächsten Aufruf. Das Fazit hält Ihre eigene Einschätzung fest."
+        ],
+        [
+          "Die KI-Antwort lesen",
+          "Nach der Bestätigung zeigt eine Meldung die Bearbeitung an. Nach der grünen Erfolgsmeldung öffnen Sie die Analyse oder schließen Sie die Meldung mit OK. Die KI wählt je Unternehmen einen Status (Anlagekandidat, Zu komplex, Verwerfen oder Beobachten). Beobachten umfasst auch Abwarten. Vergleichen Sie die Stärken, Schwächen, Chancen und Risiken mit Ihrer eigenen SWOT. Die Übersetzungsvorschau zeigt die sieben Abschnitte und, sofern gespeichert, Kürzel, Status und KI-SWOT je Unternehmen. Ihr eigener Status, Ihre Notizen, Ihre SWOT und Ihr Fazit werden nicht mitgesendet."
+        ]
+      ]
+    }
   },
   "es": {
     "title": "De las cuentas al valor",
@@ -226,7 +326,7 @@
     "work": "Del análisis al expediente",
     "reminders": "Anota tu análisis DAFO, programa la revisión y guarda el expediente. Haz clic en el recordatorio para abrir directamente el expediente de esa empresa.",
     "arch": "El archivo de IA presenta primero el análisis más reciente. Busca un título o símbolo para recuperar respuestas anteriores.",
-    "print": "Imprime el informe desde Análisis, con tablas y gráficos. Los análisis de IA disponibles se preseleccionan al guardar e imprimir. Revisa la selección antes de compartir.",
+    "print": "Imprime desde Análisis. El informe resumido incluye ambas valoraciones con sus respectivos indicadores de precio, cifras clave, cuatro gráficos financieros históricos, estado del expediente, DAFO personal, notas importantes y conclusión. Las respuestas nuevas de la IA quedan marcadas por defecto. Revisa cuáles quieres compartir.",
     "privacy": "El perfil local está cifrado. Un archivo .tickertwister o PDF puede contener información legible. Yahoo recibe las solicitudes mediante yfinance. La IA opcional envía los datos de la vista previa al proveedor elegido tras tu confirmación.",
     "contacts": "Soporte y privacidad",
     "label": "Guía de campo",
@@ -237,7 +337,32 @@
     "sample": "Ejemplo con datos fijos, independiente de las cotizaciones en directo.",
     "newScoreTitle": "Cinco criterios adicionales",
     "newScore": "Cada criterio nuevo vale hasta 2 puntos, en proporción a las observaciones satisfactorias. Se comprueban inventario/ventas estable o decreciente, retención del 0–100 % con beneficio positivo, cobertura por separado de recompras y dividendos por el flujo operativo, y dividendo por acción estable o creciente entre años naturales consecutivos. Un período sin pagos no puntúa en esa prueba de cobertura. Para niveles se necesitan dos ejercicios válidos, para tendencias una comparación consecutiva.",
-    "quickNotes": "Al volver a abrir una empresa, un expediente o un análisis guardado, las notas rápidas se despliegan si contienen texto. Puedes desplazarte dentro del campo para leer notas largas. El Mac recuerda la altura elegida para cada empresa y perfil local."
+    "quickNotes": "Al volver a abrir una empresa, un expediente o un análisis guardado, las notas importantes se despliegan si contienen texto. Puedes desplazarte dentro del campo para leer notas largas. El Mac recuerda la altura elegida para cada empresa y perfil local.",
+    "researchWorkflow": {
+      "title": "Del análisis a la comparación de empresas",
+      "sections": [
+        [
+          "Leer el análisis",
+          "Tras los cuatro indicadores aparecen el historial de cotizaciones y el perfil de la empresa. Valor y precio se abre desplegado. Las fuentes y supuestos, la proyección de flujos y la matriz de sensibilidad se pueden abrir por separado."
+        ],
+        [
+          "Localizar una sección",
+          "02 Laboratorio de valoración · 03 Estados financieros · 04 Ratios financieros · 05 Criterios de puntuación · 06 Gráficos · 07 Control de calidad."
+        ],
+        [
+          "Comparar el mismo período",
+          "Selecciona de dos a cuatro empresas en el expediente, preferiblemente del mismo sector, y elige un período común. Puedes comparar 18 ratios, la cuenta de resultados, el balance y el estado de flujos de efectivo. Pulsa una métrica para ver la fórmula y, si está disponible, el capítulo de referencia. El análisis individual muestra las mismas partidas contables. Las partidas adicionales conservan el nombre del campo original de Yahoo en los datos guardados."
+        ],
+        [
+          "Conservar las notas",
+          "Los símbolos de una lista aparecen en mayúsculas al escribir. Notas importantes es el mismo campo en Análisis y debajo de tu DAFO. Al volver a abrir la empresa, la nota guardada queda visible. La conclusión recoge tu propio juicio."
+        ],
+        [
+          "Leer la respuesta de la IA",
+          "Tras confirmar, un mensaje indica que la solicitud está en curso. Cuando el mensaje verde confirme el resultado, abre el análisis o pulsa OK. La IA elige un estado por empresa (Candidato de inversión, Demasiado complejo, Descartar o Seguimiento). El seguimiento incluye la espera. Contrasta las fortalezas, debilidades, oportunidades y amenazas con tu propio DAFO. Al traducir, la vista previa muestra las siete secciones y, si constan, el símbolo, el estado y el DAFO de la IA por empresa. Tu estado, notas, DAFO y conclusión quedan fuera de la solicitud."
+        ]
+      ]
+    }
   },
   "it": {
     "title": "Dal bilancio al valore",
@@ -274,7 +399,7 @@
     "work": "Dall’analisi al dossier",
     "reminders": "Annota la SWOT, fissa la data di revisione e salva il dossier. Fai clic sul promemoria per aprire direttamente il dossier di quella società.",
     "arch": "L’archivio IA mostra prima l’analisi più recente. Cerca per titolo o simbolo per ritrovare le risposte precedenti.",
-    "print": "Stampa il rapporto da Analisi con tabelle e grafici. Le analisi IA disponibili sono preselezionate per il salvataggio e la stampa. Controlla la selezione prima della condivisione.",
+    "print": "Stampa da Analisi. Il rapporto sintetico presenta le due valutazioni con gli indicatori di prezzo distinti, i dati principali, quattro grafici finanziari storici, lo stato del dossier, la SWOT personale, le note importanti e la conclusione. Ogni nuova risposta IA è preselezionata. Verifica quali risposte condividere.",
     "privacy": "Il profilo locale è cifrato. Un singolo file .tickertwister o PDF può contenere dati leggibili. Yahoo riceve le richieste tramite yfinance. L’IA facoltativa trasmette l’anteprima al fornitore scelto dopo la tua conferma.",
     "contacts": "Assistenza e privacy",
     "label": "Guida sul campo",
@@ -285,7 +410,32 @@
     "sample": "Esempio con dati fissi, indipendente dalle quotazioni in tempo reale.",
     "newScoreTitle": "Cinque criteri aggiuntivi",
     "newScore": "Ogni nuovo criterio vale fino a 2 punti, in proporzione alle osservazioni che superano il test. Si verificano scorte/ricavi stabili o in calo, ritenzione dello 0–100% con utile positivo, copertura separata di riacquisti e dividendi tramite flusso operativo e dividendi per azione stabili o crescenti in anni solari consecutivi. Un periodo privo di erogazioni non viene valutato nel relativo test di copertura. I livelli richiedono due esercizi validi, le tendenze un confronto consecutivo.",
-    "quickNotes": "Quando riapri una società, un dossier o un’analisi salvata, le note rapide si aprono automaticamente se contengono testo. Le note lunghe scorrono nel campo. Questo Mac ricorda l’altezza scelta per ogni società e profilo locale."
+    "quickNotes": "Quando riapri una società, un dossier o un’analisi salvata, le note importanti si aprono automaticamente se contengono testo. Le note lunghe scorrono nel campo. Questo Mac ricorda l’altezza scelta per ogni società e profilo locale.",
+    "researchWorkflow": {
+      "title": "Dall’analisi al confronto tra società",
+      "sections": [
+        [
+          "Leggere l’analisi",
+          "Dopo i quattro indicatori compaiono l’andamento del prezzo e il profilo della società. Valore e prezzo è inizialmente aperto. Fonti e ipotesi, proiezione dei flussi e matrice di sensibilità si espandono separatamente."
+        ],
+        [
+          "Trovare una sezione",
+          "02 Laboratorio di valutazione · 03 Bilanci · 04 Indici finanziari · 05 Criteri di punteggio · 06 Grafici · 07 Controllo qualità."
+        ],
+        [
+          "Confrontare lo stesso periodo",
+          "Seleziona nel dossier da due a quattro società, preferibilmente dello stesso settore, e scegli un periodo comune. Confronta 18 indici, il conto economico, lo stato patrimoniale e il rendiconto finanziario. Seleziona un indicatore per leggerne la formula e, se presente, il capitolo di riferimento. L’analisi individuale mostra le stesse voci di bilancio. Le voci aggiuntive conservano il nome del campo Yahoo presente nei dati salvati."
+        ],
+        [
+          "Conservare le note",
+          "Durante l’inserimento di un elenco i simboli appaiono in maiuscolo. Note importanti è un unico campo condiviso tra Analisi e la sezione sotto la SWOT personale. Alla riapertura della società la nota salvata è visibile. La conclusione raccoglie il tuo giudizio."
+        ],
+        [
+          "Leggere la risposta IA",
+          "Dopo la conferma, un messaggio segnala la richiesta in corso. Quando appare la conferma in verde, apri l’analisi oppure premi OK. L’IA sceglie uno stato per società (Candidato d’investimento, Troppo complesso, Scartare o Da seguire). Il monitoraggio comprende l’attesa. Confronta punti di forza, debolezze, opportunità e minacce con la tua SWOT. Nell’anteprima di traduzione appaiono le sette sezioni e, se presenti, il simbolo, lo stato e la SWOT dell’IA per ogni società. Il tuo stato, le tue note, la tua SWOT e la tua conclusione restano esclusi dalla richiesta."
+        ]
+      ]
+    }
   },
   "pt": {
     "title": "Das contas ao valor",
@@ -322,7 +472,7 @@
     "work": "Da análise ao dossiê",
     "reminders": "Registe a análise SWOT, marque uma data de revisão e guarde o dossiê. Clique no lembrete para abrir diretamente o dossiê dessa empresa.",
     "arch": "O arquivo de IA apresenta primeiro a análise mais recente. Procure um título ou símbolo para encontrar respostas anteriores.",
-    "print": "Imprima o relatório na área Análise, com tabelas e gráficos. As análises de IA disponíveis vêm pré-selecionadas para guardar e imprimir. Confira a seleção antes de partilhar.",
+    "print": "Imprima a partir de Análise. O relatório resumido inclui as duas avaliações com indicadores de preço distintos, os valores principais, quatro gráficos financeiros históricos, o estado do dossiê, a SWOT pessoal, as notas importantes e a conclusão. Uma nova resposta da IA fica selecionada por predefinição. Confirme a seleção antes de partilhar.",
     "privacy": "O perfil local é cifrado. Um ficheiro .tickertwister ou PDF pode conter dados legíveis. O Yahoo recebe os pedidos através de yfinance. A IA opcional envia a pré-visualização ao fornecedor escolhido após confirmação.",
     "contacts": "Suporte e privacidade",
     "label": "Guia de campo",
@@ -333,6 +483,31 @@
     "sample": "Exemplo com dados fixos, independente das cotações em direto.",
     "newScoreTitle": "Cinco critérios adicionais",
     "newScore": "Cada novo critério vale até 2 pontos na proporção das observações aprovadas. Verificam-se inventários/vendas estáveis ou em queda, retenção de 0–100% com lucro positivo, cobertura separada das recompras e dos dividendos pelo fluxo operacional e dividendo por ação estável ou crescente entre anos civis consecutivos. Um período sem pagamentos não é avaliado no respetivo teste de cobertura. Os níveis exigem dois exercícios válidos e as tendências uma comparação consecutiva.",
-    "quickNotes": "Ao reabrir uma empresa, um dossiê ou uma análise guardada, as notas rápidas abrem automaticamente quando contêm texto. As notas longas podem ser percorridas dentro do campo. Este Mac memoriza a altura escolhida para cada empresa e perfil local."
+    "quickNotes": "Ao reabrir uma empresa, um dossiê ou uma análise guardada, as notas importantes abrem automaticamente quando contêm texto. As notas longas podem ser percorridas dentro do campo. Este Mac memoriza a altura escolhida para cada empresa e perfil local.",
+    "researchWorkflow": {
+      "title": "Da análise à comparação de empresas",
+      "sections": [
+        [
+          "Ler a análise",
+          "Os quatro indicadores são seguidos pelo histórico de cotações e pelo perfil da empresa. A secção Valor e preço aparece expandida. As fontes e pressupostos, a projeção dos fluxos e a matriz de sensibilidade podem abrir-se separadamente."
+        ],
+        [
+          "Encontrar uma secção",
+          "02 Laboratório de avaliação · 03 Demonstrações financeiras · 04 Rácios financeiros · 05 Critérios de pontuação · 06 Gráficos · 07 Controlo de qualidade."
+        ],
+        [
+          "Comparar o mesmo período",
+          "Selecione duas a quatro empresas no dossiê, de preferência do mesmo setor, e escolha um período comum. Compare 18 rácios, a demonstração de resultados, o balanço e a demonstração dos fluxos de caixa. Selecione um indicador para consultar a fórmula e, se disponível, o capítulo de referência. A análise individual mostra as mesmas rubricas contabilísticas. As rubricas adicionais mantêm o nome original do campo Yahoo nos dados guardados."
+        ],
+        [
+          "Guardar as notas",
+          "Ao introduzir uma lista, os símbolos aparecem logo em maiúsculas. Notas importantes é o mesmo campo na análise e sob a sua SWOT. Ao reabrir a empresa, a nota guardada fica visível. A conclusão regista a sua própria apreciação."
+        ],
+        [
+          "Ler a resposta da IA",
+          "Após a confirmação, uma mensagem indica que o pedido está em curso. Quando surgir a confirmação a verde, abra a análise ou escolha OK. A IA atribui um estado a cada empresa (Candidato a investimento, Demasiado complexo, Rejeitar ou Acompanhar). O acompanhamento inclui a espera. Compare os pontos fortes, os pontos fracos, as oportunidades e as ameaças com a sua SWOT. Na tradução, a pré-visualização mostra as sete secções e, se existirem, o símbolo, o estado e a SWOT da IA por empresa. O seu estado, as suas notas, a sua SWOT e a sua conclusão ficam fora do pedido."
+        ]
+      ]
+    }
   }
 }

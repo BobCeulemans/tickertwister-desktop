@@ -2,7 +2,7 @@
 
 # Tickertwister Desktop - Financial Research Studio
 
-**The Value Investor’s Notebook · v1.2.0 · build 38**
+**The Value Investor’s Notebook · v1.3.0 · build 39**
 
 A macOS desktop app for a first, evidence-based look at a listed company. Explore financial statements, 44 weighted analysis criteria, valuation scenarios and your own investment thesis in a private research workspace.
 
@@ -12,6 +12,13 @@ Free software under **AGPL-3.0-only**.
 
 <p align="center"><img src="web/buffett-munger.png" width="440" alt="Original illustrated caricature of Warren Buffett and Charlie Munger at a research desk"></p>
 
+## New in v1.3.0
+
+- **From ticker to ratios.** Ticker lists display symbols in uppercase as you type. In Analysis, the four key figures lead into Price history, About the company and the expanded Value and price panel. Open the sources, cash flow projection or sensitivity matrix separately.
+- **Financial statements and comparisons.** Inspect the income statement, balance sheet and cash flow statement for one company by fiscal year. Compare two to four dossier companies over a common period using the same definitions for the 18 financial ratios. Select a metric to read its formula and, where available, the related book chapter.
+- **Your research and the AI assessment.** Important notes is shared between Analysis and the personal SWOT in the dossier. Use Conclusion to record your decision. Each new AI analysis includes one research status and a SWOT for each company. Choose **Open analysis** when the progress message shows the answer is ready. Opening a saved answer makes no further API request.
+- **Company report.** Print a compact report from Analysis with the Buffett / Munger and CFA / Academic valuations, a separate price flag for each, key figures and charts. The dossier status, personal SWOT, important notes, conclusion and selected AI appendices can be included.
+
 ## What you can do
 
 - When valuing a REIT, check which cash-flow field supplied maintenance capex. If both standard capex and the property investment fields are missing, the model can estimate maintenance capex at 35% of positive depreciation and amortization. Click a scheduled review reminder to open the corresponding company dossier.
@@ -19,19 +26,19 @@ Free software under **AGPL-3.0-only**.
 - Explore profitability, cash conversion, debt, historical trends and additional Buffett & Clark-inspired financial relationships, with visible formulas.
 - Compare the Buffett / Munger and CFA / Academic DCF lenses. Inspect the two growth stages, discount timing, share buybacks or dilution, cash and minority interests. Select Gordon Growth for a dividend-based alternative. The [financial reference](docs/ANALYSIS.md) explains the sector rules.
 - Keep investment theses, research status and saved analyses; compare one to four companies using the available common periods or a clearly labelled longer-history window.
-- Ask OpenAI, Google Gemini or Anthropic Claude for an optional seven-part interpretation or a translation of a saved response. The preview identifies the provider and model, and shows the figures or text you are about to send.
+- Choose OpenAI, Google Gemini or Anthropic Claude for a seven-part interpretation with a research status and SWOT for each company, or for a translation of a saved response. The preview identifies the provider and model, and shows the figures or text you are about to send.
 - Use encrypted local profiles, transfer selected research between Macs in a separately password-protected .ttdossier file, and optionally keep a separate API key per provider and local profile in macOS Keychain.
 - Examine the DCF in the green Value and price panel. The flag immediately left of the right-aligned ticker compares market price with model value. A price above 115% of model value is Overvalued (red), below 85% it is Undervalued (green), and the interval including both boundaries is Fairly valued (orange). The full-width assumptions show how Yahoo’s industry classification affects the result. Credit Services uses 100% of ordinary Owner Earnings, growth caps of 10% and 12%, and its reported beta for the academic cost-of-capital calculation. Banks, insurers and financial holdings have separate rules.
 - Inspect the asterisk on the working-capital assumption. A large cash outflow can trigger a multi-year estimate and a cross-check against three years of direct free cash flow. Historical source values stay visible and the starting amount remains editable.
-- Refresh an open ticker in Analysis or a selection in the dossier. Company emblems are generated locally from ticker letters. Quick notes with saved text open when you return to a company. Scroll longer notes within the field. Its height is remembered for that company and local profile on this Mac. Collapse My companies in the sidebar to make room for the open report’s sections. The growth note for banks, insurers and financial holdings shows the historical rate, the strict and moderate growth estimates and the rate used in your DCF.
-- Print the complete company report from Analysis, including tables, charts and the selected AI appendices. Search the archive by company, ticker, period or provider and review saved SWOT notes with a dated reminder while the app is open. Each saved response identifies its provider and model.
+- Refresh an open ticker in Analysis or a selection in the dossier. Company emblems are generated locally from ticker letters. Important notes with saved text open when you return to a company. Scroll longer notes within the field. Its height is remembered for that company and local profile on this Mac. Collapse My companies in the sidebar to make room for the open report’s sections. The growth note for banks, insurers and financial holdings shows the historical rate, the strict and moderate growth estimates and the rate used in your DCF.
+- Print the company report from Analysis, including the selected AI appendices. Search the archive by company, ticker, period or provider and review saved SWOT notes with a dated reminder while the app is open. Each saved response identifies its provider and model.
 - Choose Dutch, English, French, German, Spanish, Italian or Portuguese. App language and AI output language are independent. Optionally retain English financial terminology.
 
 A score is a screening model, not a probability of investment success. Missing data, industry differences and accounting choices matter. The app does not place trades or provide personalized investment advice.
 
 ## Install
 
-Download the [latest published Tickertwister Desktop release](https://github.com/BobCeulemans/tickertwister-desktop/releases/latest) for **Apple Silicon, macOS 14 or later**. Choose the notarized disk image and drag **Tickertwister Desktop.app** into Applications. The **Documentatie** folder for build 38 includes seven user guides, seven short field guides, the English and Dutch technical references, licenses and the corresponding source archive. The app bundles its own financial engine.
+Download the [Tickertwister Desktop v1.3.0 for Mac](https://github.com/BobCeulemans/tickertwister-desktop/releases/tag/v1.3.0) for **Apple Silicon, macOS 14 or later**. Choose the notarized disk image and drag **Tickertwister Desktop.app** into Applications. The **Documentatie** folder for build 39 includes seven user guides, seven short field guides, the English and Dutch technical references, licenses and the corresponding source archive. The app bundles its own financial engine.
 
 The GitHub release lists the SHA-256 checksum for the distributed disk image. The signing identity for the direct distribution is **Developer ID Application: Bob Ceulemans**. The [signing and notarization guide](docs/NOTARIZATION.md) describes the maintainer checks.
 
@@ -39,7 +46,7 @@ Yahoo access needs an internet connection. Saved dossiers and local calculations
 
 ## User guides
 
-| Language | User guide | Four-page field guide |
+| Language | User guide | Field guide |
 |---|---|---|
 | Nederlands | [Handleiding](User-Guide-NL.pdf) | [Veldgids](docs/quick-guide/Quick-Guide-NL.pdf) |
 | English | [User guide](User-Guide-EN.pdf) | [Field guide](docs/quick-guide/Quick-Guide-EN.pdf) |
@@ -49,13 +56,13 @@ Yahoo access needs an internet connection. Saved dossiers and local calculations
 | Italiano | [Manuale](User-Guide-IT.pdf) | [Guida pratica](docs/quick-guide/Quick-Guide-IT.pdf) |
 | Português | [Manual](User-Guide-PT.pdf) | [Guia prático](docs/quick-guide/Quick-Guide-PT.pdf) |
 
-The Dutch and English editions include the extended workspace walkthrough. All seven languages cover the valuation method from inputs to results, the direct FCF cross-check, discount and data exceptions, the scenario controls, and a reference to all 44 weighted criteria. All are included in the app’s Help menu and every release. Independent native-speaker financial review is pending; see [translation status](TRANSLATING.md).
+The Dutch and English user guides are 26 pages and include the extended workspace walkthrough. The other five user guides are 22 pages. Each field guide is five pages. All seven languages cover the valuation method from inputs to results, the direct FCF cross-check, discount and data exceptions, the scenario controls, and a reference to all 44 weighted criteria. All are included in the app’s Help menu and every release. Independent native-speaker financial review is pending; see [translation status](TRANSLATING.md).
 
 ## Technical reference
 
-For developers and support, the v1.2.0 reference traces a ticker from the Yahoo request to its score and valuation. The KBC.BR case study shows how to diagnose a missing beta when the app still displays a price.
+For developers and support, the 32-page v1.3.0 reference traces a ticker from the Yahoo request to its score and valuation. The KBC.BR case study shows how to diagnose a missing beta when the app still displays a price.
 
-[English technical reference (PDF)](docs/technical-reference/Tickertwister-Desktop-v1.2.0-EN.pdf) · [Dutch technical reference (PDF)](docs/technical-reference/Tickertwister-Desktop-v1.2.0-NL.pdf)
+[English technical reference (PDF)](docs/technical-reference/Tickertwister-Desktop-v1.3.0-EN.pdf) · [Dutch technical reference (PDF)](docs/technical-reference/Tickertwister-Desktop-v1.3.0-NL.pdf)
 
 ## Evaluation and diploma for builds 37/38
 
