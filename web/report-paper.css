@@ -5,3 +5,10 @@
 .print-page .report-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}.report-kpis>div{border:1px solid #ccdcd2;border-radius:6px;padding:8px}.report-kpis strong,.report-kpis b,.report-kpis small{display:block}.report-kpis strong{font-size:11px;color:#405849}.report-kpis b{font-size:19px;color:#1b5039}.report-kpis small{font-size:11px;color:#405849}
 .report-legend{display:flex;gap:14px}.report-legend span{border-inline-start:5px solid;padding-inline-start:5px}
 .print-page .parameter-table{table-layout:fixed}.print-page .parameter-table th:first-child{width:24%}.print-page .parameter-table th:nth-child(2){width:18%}.print-page .parameter-table td:last-child,.print-page .parameter-table th:last-child{text-align:left}
+
+.print-body .report-charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:12px 0}
+.report-charts figure{margin:0;padding:10px;border:1px solid #ccdcd2;border-radius:6px;min-width:0}
+.report-charts figcaption{font-size:15px;font-weight:650}.report-charts small,.report-charts .report-legend{font-size:11px}
+.report-charts .report-legend{gap:8px;flex-wrap:wrap}.report-charts .report-legend span{padding-left:4px}
+.print-page .valuation-flag{display:inline-block;font-weight:650;padding:2px 6px;border-radius:5px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.print-page [data-valuation="undervalued"]{color:#145337;background:#d8f1e0}.print-page [data-valuation="overvalued"]{color:#85252d;background:#fbe2e2}.print-page [data-valuation="fair"]{color:#754006;background:#ffe8c9}

@@ -68,7 +68,7 @@ test('both passing and failing attempts spend consent before the asynchronous re
  }
 });
 
-test('the three providers use the same seven translated sections, with separate destinations',()=>{
+test('all providers request assessments for new analyses and preserve the original format for translations',()=>{
  const options=[['openai','OpenAI','gpt-6-luna'],['gemini','Google Gemini','gemini-3.5-flash-lite'],['claude','Anthropic Claude','claude-sonnet-5-5']];
  for(const [provider,name,model] of options){
   for(const translate of [false,true]){
@@ -76,7 +76,7 @@ test('the three providers use the same seven translated sections, with separate 
    assert.equal(tx.recipient,name);
    assert.equal(tx.request.model,model);
    assert.deepEqual(JSON.parse(tx.preview),translate?{language:'en',sections}:data);
-   assert.deepEqual(Object.keys(tx.request.text.format.schema.properties),Object.keys(sections));
+   assert.deepEqual(Object.keys(tx.request.text.format.schema.properties),translate?Object.keys(sections):[...Object.keys(sections),'assessments']);
   }
  }
 });

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-import {useEffect,useState,useRef,useImperativeHandle} from 'react';
+import {useEffect,useState,useRef} from 'react';
 import {nativeCall} from './native.mjs';
 import './company-tools.css';
 
@@ -21,7 +21,7 @@ function Description({report,t}){
   return()=>{active=false;};
  },[open,text,language,attempt,identity,original]);
  const translated=current?.status==='translated'&&!original;
- return <details className="company-profile" onToggle={e=>setOpen(e.currentTarget.open)}><summary>{t('About the company')}</summary>
+ return <details id="company-profile" className="company-profile" onToggle={e=>setOpen(e.currentTarget.open)}><summary>{t('About the company')}</summary>
   <p lang={translated?language:text?'en':language}>{translated?current.text:text||t('No business description is available for this analysis.')}</p>
   {text&&<div className="description-source"><small>{t(translated?'Yahoo Finance · translated on this Mac':'Business description as provided by Yahoo Finance.')}</small>
    {current?.status==='translated'&&<button onClick={()=>setOriginal(!original)}>{t(original?'Show translation':'Show original')}</button>}
@@ -50,7 +50,7 @@ function PricePlot({series,language,period,t}){
   <small>{t('Period low / high')} · {amount(low)} / {amount(high)}</small></div>;
 }
 
-export function PriceHistory({report,t,printRef}){
+export function PriceHistory({report,t}){
  const [open,setOpen]=useState(false),[period,setPeriod]=useState('1mo'),[retry,setRetry]=useState(0);
  const [result,setResult]=useState(null),[stockError,setStockError]=useState(false);
  const identity=JSON.stringify([report.symbol,period,retry]),current=result?.identity===identity?result:null;
@@ -64,7 +64,6 @@ export function PriceHistory({report,t,printRef}){
   inFlight.current={identity,promise};return promise;
  }
  useEffect(()=>{if(open)void fetchCurrent();},[open,identity]);
- useImperativeHandle(printRef,()=>async()=>{if(current)return;if(report.savedAt&&!open)return;await fetchCurrent();},[current,identity,open,report.savedAt]);
  return <details id="price-history" className="company-profile price-history" onToggle={e=>setOpen(e.currentTarget.open)}><summary>{t('Price history')}</summary>
   <div className="price-actions"><div role="group" aria-label={t('Price history')}>{periods.map(([value,label])=><button key={value} aria-pressed={period===value} onClick={()=>setPeriod(value)}>{t(label)}</button>)}</div>
    <button onClick={()=>{setStockError(false);nativeCall('open-stocks',{symbol:report.symbol}).catch(()=>setStockError(true));}}>{t('Open in Apple Stocks')} ↗</button></div>

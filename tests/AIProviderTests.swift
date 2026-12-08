@@ -7,12 +7,15 @@ import Foundation
         precondition(AIProvider.selected(nil) == .openai && AIProvider.selected("claude") == .claude)
         precondition(AIProvider.selected("unknown") == nil && AIProvider.selected(NSNull()) == nil)
         let sections = Dictionary(uniqueKeysWithValues:AIProvider.sectionNames.map { ($0, "Test section") })
-        let text = String(decoding:try JSONSerialization.data(withJSONObject:sections),as:UTF8.self)
+        var result: Object = sections
+        result["assessments"] = [["symbol":"TEST", "status":"watch", "strengths":"Test S", "weaknesses":"Test W",
+                                  "opportunities":"Test O", "threats":"Test T"]]
+        let text = String(decoding:try JSONSerialization.data(withJSONObject:result),as:UTF8.self)
         for provider in AIProvider.allCases {
             let model = provider.models[0]
             var params: Object = ["model":model, "instructions":"Instruction", "input":"SYNTHETIC",
                                   "reasoning":["effort":"medium"], "max_output_tokens":8192]
-            let request = try provider.request(params,key:"SYNTHETIC-KEY")
+            let request = try provider.request(params,key:"SYNTHETIC-KEY",assessments:true)
             precondition(!request.url!.absoluteString.contains("SYNTHETIC") && request.httpMethod == "POST")
             let body = try JSONSerialization.jsonObject(with:request.httpBody!) as! Object
             let raw = String(decoding:request.httpBody!,as:UTF8.self)
@@ -48,7 +51,7 @@ import Foundation
                 refusal = ["stop_reason":"refusal"]
                 malformed = ["stop_reason":"end_turn","content":[["type":"text","text":"{}"]]]
             }
-            let normalized = try provider.normalize(response,requestedModel:model)
+            let normalized = try provider.normalize(response,requestedModel:model,assessmentSymbols:["TEST"])
             precondition(normalized["model"] as? String==model && normalized["status"] as? String=="completed")
             for (bad, expected) in [(refusal,AIReplyError.refusal),(truncated,.incomplete),(malformed,.invalid)] {
                 do { _ = try provider.normalize(bad,requestedModel:model); fatalError("Invalid response was archived") }

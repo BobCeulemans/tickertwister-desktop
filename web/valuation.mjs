@@ -497,15 +497,19 @@ export function valuationScenarios(inputs, report, equityOnly = directEquityMode
   }));
 }
 
-export function valuationSensitivity(report, inputs) {
-  const base = calculateValuation(report, inputs);
+export function valuationSensitivity(report, inputs, method = 'dcf') {
+  const base = calculateValuation(report, inputs, method);
   if (base.error) return null;
+  const gordon = method === 'gordon';
   const minimum = inputs.lens==='academic'||inputs.personalDiscountRate ? 0 : minimumDiscountRate(report);
-  const rates = directEquityModel(report) ? [inputs.personalEquityRate ? numeric(inputs.rate) : Number(equityDiscountInput(report,inputs.waccBeta))] : [-2, -1, 0, 1, 2].map(offset => numeric(inputs.rate) + offset)
-    .filter(rate => rate >= minimum && rate > 0 && rate > numeric(inputs.terminal));
-  const growths = [-4, -2, 0, 2, 4].map(offset => numeric(inputs.growth) + offset);
+  const rates = directEquityModel(report)
+    ? [inputs.personalEquityRate ? numeric(inputs.rate) : Number(equityDiscountInput(report,inputs.waccBeta))]
+    : [-2, -1, 0, 1, 2].map(offset => numeric(inputs.rate) + offset)
+      .filter(rate => rate >= minimum && rate > 0 && (gordon || rate > numeric(inputs.terminal)));
+  const growthKey = gordon ? 'terminal' : 'growth';
+  const growths = [-4, -2, 0, 2, 4].map(offset => numeric(inputs[growthKey]) + offset);
   return {rates, growths, rows: growths.map(growth => ({growth,
-    cells: rates.map(rate => calculateValuation(report, {...inputs, growth, rate}))}))};
+    cells: rates.map(rate => calculateValuation(report, {...inputs, [growthKey]:growth, rate}, method))}))};
 }
 
 export function reverseGrowth(report, inputs, target) {

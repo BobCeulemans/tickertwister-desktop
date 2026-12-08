@@ -2,6 +2,7 @@
 // Copyright ©2026 Bob Ceulemans
 // Period-aligned figures, separate from the original multi-year 39-criterion score.
 import {finite} from './finance.mjs';
+import {financialRatios} from './financialRatios.mjs';
 export const ratio=(a,b)=>finite(a)&&finite(b)&&b>0?a/b:null;
 const sum=(...v)=>v.every(finite)?v.reduce((a,b)=>a+b,0):null;
 const flows='revenue income gross cost operating interest sga rd opex pretax tax assetSalesGain otherIncome da taxPaid cfo capex netBorrowings dividends buybacks cfi cff stockIssued eps'.split(' ');
@@ -36,18 +37,10 @@ export function commonPeriods(reports){
  const long=maximumHistory(reports);return long?[...matched,long]:matched;
 }
 export const groups=[['core','Belangrijkste verhoudingen','Key ratios'],['income','Resultatenrekening','Income statement'],['balance','Balans','Balance sheet'],['cash','Kasstroomoverzicht en uitkeringen','Cash flow statement and distributions']];
-export const metrics=[];
+export const metrics=[...financialRatios];
 const add=(group,key,label,unit,formula,chapter,value)=>metrics.push({group,key,label,unit,formula,chapter,value});
 const raw=(g,k,l,c)=>add(g,k,l,'money',l+' (reported; no estimate)',c,y=>y[k]);
 const div=(g,k,l,a,b,c,unit='%')=>add(g,k,l,unit,`${a} / ${b}${unit==='%'?' × 100%':''}`,c,y=>ratio(y[a],y[b]));
-div('core','roe','Return on equity (ROE)','income','equity','47–48');
-div('core','roa','Return on assets (ROA)','income','assets','34');
-div('core','grossMargin','Gross profit margin','gross','revenue','10');
-div('core','netMargin','Net profit margin','income','revenue','19');
-div('core','currentRatio','Current ratio','currentAssets','currentLiabilities','28, 39','×');
-div('core','debtEquity','Debt / equity · interest-bearing debt','debt','equity','42 (alternative definition)');
-div('core','liabilitiesEquity','Liabilities / equity · book definition','liabilities','equity','42');
-div('core','cashConversion','CFO / net income','cfo','income','50','×');
 for(const [k,l,c] of [['revenue','Revenue',8],['cost','Cost of revenue',9],['gross','Gross profit',10],['opex','Operating expenses',11],['sga','Selling, general & administrative expenses',12],['rd','Research & development',13],['da','Depreciation & amortisation',14],['operating','Operating income',11],['interest','Interest expense',15],['assetSalesGain','Gains / losses on asset sales',16],['otherIncome','Other non-operating income / expenses',16],['pretax','Pretax income',17],['tax','Income tax expense',18],['income','Net income',19]])raw('income',k,l,c);
 div('income','sgaGross','SG&A / gross profit','sga','gross',12);div('income','rdGross','R&D / gross profit','rd','gross',13);div('income','daGross','D&A / gross profit','da','gross',14);div('income','interestOperating','Interest / operating income','interest','operating',15);div('income','effectiveTax','Effective tax rate','tax','pretax',18);
 add('income','eps','Diluted earnings per share','perShare','Reported diluted EPS; TTM = sum of four quarterly EPS (rounding possible)',20,y=>y.eps);
@@ -59,7 +52,7 @@ div('balance','bookPerShare','Book value per share','equity','shares',43,'perSha
 add('balance','adjustedDebt','Liabilities / treasury-adjusted equity','%','liabilities / (equity + absolute treasuryStock carrying amount) × 100%; missing treasury stock ≠ zero',42,y=>ratio(y.liabilities,sum(y.equity,finite(y.treasuryStock)?Math.abs(y.treasuryStock):null)));
 add('balance','adjustedRoe','Treasury-adjusted ROE','%','income / (equity + absolute treasuryStock carrying amount) × 100%',47,y=>ratio(y.income,sum(y.equity,finite(y.treasuryStock)?Math.abs(y.treasuryStock):null)));
 for(const [k,l,c] of [['cfo','Operating cash flow',50],['cfi','Investing cash flow',50],['cff','Financing cash flow',50],['taxPaid','Cash income taxes paid',18],['capex','Capital expenditure',51],['fcf','Free cash flow',51],['buybacks','Share buybacks · cash outflow',52],['stockIssued','Stock issuance · cash inflow',52],['dividends','Dividends paid',52]])raw('cash',k,l,c);
-div('cash','capexIncome','Capex / net income · selected period','capex','income',51);
+div('cash','capexIncomePeriod','Capex / net income · selected period','capex','income',51);
 div('cash','pretaxPerShare','Pretax earnings per share · period-end shares','pretax','shares','53–54','perShare');
 for(const [key,label,chapter] of [['eps','Diluted EPS · year-on-year growth',20],['retained','Retained earnings · year-on-year growth',45],['income','Net income · year-on-year growth',19],['revenue','Revenue · year-on-year growth',8]])add('cash',key+'YoY',label,'%',`(${key} / same period one year earlier − 1) × 100%; positive prior value required`,chapter,y=>y[key+'YoY']);
 export function interpret(reports,period,t,number,percent){
@@ -80,7 +73,7 @@ export function interpret(reports,period,t,number,percent){
  return out;
 }
 
-export function formulaText(metric){const labels=Object.fromEntries(metrics.filter(m=>m.unit==='money').map(m=>[m.key,m.label]));Object.assign(labels,{eps:'Diluted EPS',shares:'Period-end ordinary shares',treasuryStock:'Treasury stock',fcf:'Free cash flow'});return metric.formula.replace(/\b[A-Za-z]+\b/g,word=>labels[word]||word);}
+export function formulaText(metric,period){if(metric.describe)return metric.describe(text=>text,period);const labels=Object.fromEntries(metrics.filter(m=>m.unit==='money').map(m=>[m.key,m.label]));Object.assign(labels,{eps:'Diluted EPS',shares:'Period-end ordinary shares',treasuryStock:'Treasury stock',fcf:'Free cash flow'});return metric.formula.replace(/\b[A-Za-z]+\b/g,word=>labels[word]||word);}
 
 // Compare the longest common annual window (max 5 observations), with explicit
 // fiscal-calendar tolerance. Annual means, never multi-year profit / one balance.

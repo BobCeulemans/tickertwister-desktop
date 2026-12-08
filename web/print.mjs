@@ -2,64 +2,29 @@
 import reportStyles from 'report-styles';
 
 const newElement=(tag,text)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;return n;};
-function cleanText(node) {
- const text=n=>n.nodeType===3?n.nodeValue:n.nodeName==='BR'?' · ':Array.from(n.childNodes,text).join(' ');
- return text(node).trim().replace(/\s+/gu,' ').replace(/ +([,.;)])/g,'$1');
+// Copy only the report sections chosen for paper. Labels and values are already localised by React.
+function reportBlocks(section) {
+ return [...section.querySelectorAll('h1,h2,h3,p,pre,table')].filter(el=>!el.closest('table')||el.tagName==='TABLE').map(el=>el.cloneNode(true));
 }
 
-// Snapshot the current screen values (including unsaved assumptions), without changing
-// the view, opening its disclosures, or invoking any associated click or toggle handlers.
-function printableClone(source){
- const clone=source.cloneNode(true);
- const live=[...source.querySelectorAll('input,select,textarea')];
- [...clone.querySelectorAll('input,select,textarea')].forEach((el,i)=>{
-  const field=live[i];const value=field.tagName==='SELECT'?field.selectedOptions[0]?.textContent:field.type==='checkbox'?(field.checked?'✓':'—'):field.value||'—';
-  el.replaceWith(document.createTextNode(' '+value+' '));
- });
- clone.querySelectorAll('[data-print-status]').forEach(n=>{n.textContent=n.dataset.printStatus;});
- clone.querySelectorAll('button').forEach(el=>{
-  if(el.closest('td,th')||el.getAttribute('aria-pressed')==='true')el.replaceWith(document.createTextNode(' '+cleanText(el)+' '));else el.remove();
- });
- clone.querySelectorAll('script,style,iframe,img,textarea,.no-print,.sr-only,.analysis-notes-actions,.ticker-badge,.criterion-override,.weight-link,[aria-hidden="true"],#report-appendices,.native-note-icon').forEach(el=>el.remove());
- return clone;
-}
-function blocks(root){
- const output=[];
- const add=(tag,text,cls)=>{if(text?.trim()){const p=newElement(tag,text.trim());if(cls)p.className=cls;output.push(p);}};
- const walk=el=>{
-  if(el.nodeType===3){add('p',el.nodeValue);return;}
-  if(el.nodeType!==1||el.hidden||el.matches('button,script,style,option,footer'))return;
-  if(el.matches('svg')){if(el.getAttribute('role')==='img'){const f=newElement('figure');f.append(el.cloneNode(true));output.push(f);}return;}
-  if(el.matches('table')){const table=el.cloneNode(true);if(el.closest('.valuation-wacc'))table.classList.add('parameter-table');table.querySelectorAll('[style]').forEach(n=>n.removeAttribute('style'));output.push(table);return;}
-  if(el.matches('.kpis')) {
-   const group=newElement('div');group.className='report-kpis';
-   for(const item of el.children){
-    const card=newElement('div');card.append(newElement('strong',cleanText(item.querySelector('.eyebrow'))),newElement('b',cleanText(item.querySelector('strong'))));
-    for(const note of item.querySelectorAll('p'))card.append(newElement('small',cleanText(note)));
-    group.append(card);
-   }
-   output.push(group);return;
+function chartPairs(source){
+ const pairs=[];
+ for(const chart of source.querySelectorAll('#charts .chart')){
+  const figure=newElement('figure');
+  const title=chart.querySelector('h3')?.textContent;
+  figure.append(newElement('figcaption',title),newElement('small',chart.querySelector('.eyebrow')?.textContent));
+  const svg=chart.querySelector('svg');
+  if(svg)figure.append(svg.cloneNode(true));
+  else figure.append(newElement('p',chart.querySelector('.empty')?.textContent));
+  const legend=newElement('div'); legend.className='report-legend';
+  for(const entry of chart.querySelectorAll('.legend span')){
+   const key=newElement('span',entry.textContent);key.style.borderColor=entry.querySelector('i')?.style.background||'#286959';legend.append(key);
   }
-  if(el.matches('.legend')) {
-   const legend=newElement('p');legend.className='report-legend';
-   for(const item of el.children){const key=newElement('span',cleanText(item));key.style.borderColor=item.querySelector('i')?.style.background||'#286959';legend.append(key);}
-   output.push(legend);return;
-  }
-  if(el.matches('dl')){
-   for(const dt of el.querySelectorAll('dt')){
-    const pair=newElement('div');pair.className='report-pair';pair.append(newElement('span',cleanText(dt)),newElement('b',cleanText(dt.nextElementSibling||dt)));output.push(pair);
-   }
-   return;
-  }
-  if(el.matches('.big-value')){add('p',cleanText(el),'large-value');return;}
-  if(el.matches('.eyebrow,.mac-kicker')){add('p',cleanText(el),'eyebrow');return;}
-  if(el.matches('summary')){add(el.parentElement?.classList.contains('work-fold')?'h2':'h3',cleanText(el));return;}
-  if(el.matches('h1,h2,h3,h4,p,pre,li,label,figcaption,small')){add(el.matches('h1,h2,h3,h4,pre')?el.localName:'p',el.matches('pre')?el.textContent:cleanText(el));return;}
-  if(!el.querySelector('div,article,section,details,summary,h1,h2,h3,h4,table,svg,ul,dl,pre,p,label')){add('p',cleanText(el));return;}
-  el.childNodes.forEach(walk);
- };
- root.childNodes.forEach(walk);
- return output;
+  figure.append(legend);
+  if(!pairs.length||pairs.at(-1).children.length===2){const pair=newElement('div');pair.className='report-charts';pairs.push(pair);}
+  pairs.at(-1).append(figure);
+ }
+ return pairs;
 }
 
 // The native renderer exports one A4 frame per .print-page. Measure with the same
@@ -111,9 +76,14 @@ function paginate(root,content,reportTitle,footerText){
 export function printHTML(symbol,t){
  const source=document.querySelector('.analysis-view');
  if(!source||source.hidden||!source.querySelector('.report-head'))return null;
- const clone=printableClone(source);
- const content=blocks(clone);
- const appendices=source.querySelector('#report-appendices');if(appendices)content.push(...blocks(appendices));
+ const prepared=source.querySelector('#report-appendices');
+ if(!prepared)return null;
+ const section=name=>reportBlocks(prepared.querySelector(`[data-paper="${name}"]`));
+ const kpis=newElement('div');kpis.className='report-kpis';
+ for(const item of source.querySelectorAll('.kpis > article')){
+  const card=newElement('div');card.append(newElement('strong',item.querySelector('.eyebrow')?.textContent),newElement('b',item.querySelector('strong')?.textContent));kpis.append(card);
+ }
+ const content=[...section('heading'),kpis,...section('financials'),...chartPairs(source),...section('thesis'),...section('ai')];
  const host=newElement('div');host.style.cssText='position:fixed;left:-12000px;top:0;width:794px;pointer-events:none;visibility:hidden';host.setAttribute('aria-hidden','true');document.body.append(host);
  try{
   const shadow=host.attachShadow({mode:'closed'});shadow.append(newElement('style',reportStyles));

@@ -44,17 +44,29 @@ export function useTickerBatch(onLoaded) {
 
 export function TickerBatchForm({t,onStart,running}){
  const [text,setText]=useState(''),[fileError,setFileError]=useState(''),[reading,setReading]=useState(false);
+ function editList(event) {
+  const field=event.currentTarget;
+  const value=field.value,upper=value.toUpperCase();
+  if (value!==upper) {
+   const start=value.slice(0,field.selectionStart).toUpperCase().length;
+   const end=value.slice(0,field.selectionEnd).toUpperCase().length;
+   const direction=field.selectionDirection;
+   field.value=upper;
+   field.setSelectionRange(start,end,direction);
+  }
+  setText(upper);
+ }
  async function importText(){
   setReading(true);setFileError('');
   try{
    const file=await nativeCall('open-ticker-list',{});
-   if(!file.cancelled && typeof file.text==='string')setText(file.text);
+   if(!file.cancelled && typeof file.text==='string')setText(file.text.toUpperCase());
   }catch{setFileError('Choose a UTF-8 text file of up to 128 KB.');}
   finally{setReading(false);}
  }
  return <details className="ticker-batch-form"><summary>{t('Analyse a ticker list')}</summary>
   <form onSubmit={event=>{event.preventDefault();onStart(parseTickerList(text));}}>
-   <label>{t('Tickers separated by spaces, commas or new lines')}<textarea value={text} onChange={event=>setText(event.target.value)} placeholder="AAPL, LOTB.BR, VEEV" spellCheck="false" rows={3} maxLength={131072}/></label>
+   <label>{t('Tickers separated by spaces, commas or new lines')}<textarea value={text} autoCapitalize="characters" onChange={editList} placeholder="AAPL, LOTB.BR, VEEV" spellCheck="false" rows={3} maxLength={131072}/></label>
    <div className="batch-buttons"><button type="button" disabled={reading} onClick={importText}>{t('Import .txt…')}</button>
    <button className="primary" disabled={reading||running||!text.trim()}>{t('Analyse list')}</button></div>
    {fileError&&<p className="error" role="alert">{t(fileError)}</p>}

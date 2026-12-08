@@ -5,7 +5,7 @@ import {parseDesk,emptyNotes} from '../web/research.mjs';
 import {normalizeFacts} from '../web/finance.mjs';import {makeSaved} from '../web/saved.mjs';
 test('percent inputs remove floating-point artefacts while retaining blanks',()=>{assert.equal(decimalInput(5.700000000000001),'5.70');assert.equal(decimalInput(''),'');assert.equal(decimalInput(-.125),'-0.13');});
 test('long research notes paginate without losing words or overflowing line budget',()=>{const text=Array.from({length:2200},(_,i)=>'word'+i).join(' ');const pages=notePages(text);assert.ok(pages.length>1);assert.ok(pages.every(p=>p.split('\n').length<=32));assert.deepEqual(pages.join('\n').split(/\s+/),text.split(/\s+/));});
-test('legacy pass status migrates and all four new statuses roundtrip',()=>{
+test('legacy pass status migrates and all current statuses roundtrip',()=>{
  const annual={val:100,start:'2025-01-01',end:'2025-12-31',filed:'2026-02-01',form:'10-K',accn:'0000000000-26-000001'};
  const report={...normalizeFacts({entityName:'Test',cik:1,facts:{'us-gaap':{Revenues:{units:{USD:[annual]}}}}},'TEST'),quote:null};
  const saved=makeSaved(report,{method:'dcf',rate:'12',growth:'5',terminal:'2',price:'',cashFlow:''});

@@ -4,7 +4,7 @@ import {finite,cagr} from './finance.mjs';
 import {makeSaved,parseSaved,refreshedValuationOptions} from './saved.mjs';
 export const emptyDesk=()=>({format:'tickertwister-research',version:1,entries:[]});
 export const dossierConflictMessage='Another copy of Tickertwister saved this dossier. Your edits are still in this window. Copy any edits you want to keep, then reopen the app to load the latest dossier.';
-export const emptyNotes=()=>({status:'research',reviewDate:'',thesis:'',risks:'',disconfirm:'',nextStep:''});
+export const emptyNotes=()=>({status:'research',reviewDate:'',thesis:'',risks:'',disconfirm:'',nextStep:'',conclusion:''});
 export async function refreshDossier(desk,targets,loadAnalysis){
  const refreshed=new Map(),failed=[];
  for(const entry of targets){
@@ -29,7 +29,8 @@ export function parseDesk(input){
   const saved=parseSaved(e.saved),symbol=saved.report.symbol;
   if(seen.has(symbol))throw Error('INVALID_DESK');seen.add(symbol);
   const notes=e.notes;
-  if(!notes||!['research','watch','pass','hard','candidate'].includes(notes.status)||!['reviewDate','thesis','risks','disconfirm','nextStep'].every(k=>typeof notes[k]==='string'&&notes[k].length<12001)||notes.reviewDate&&!/^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2})?$/.test(notes.reviewDate))throw Error('INVALID_DESK');
+  if(!notes||!['research','watch','pass','hard','candidate','reject'].includes(notes.status)||!['reviewDate','thesis','risks','disconfirm','nextStep'].every(k=>typeof notes[k]==='string'&&notes[k].length<12001)||notes.reviewDate&&!/^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2})?$/.test(notes.reviewDate))throw Error('INVALID_DESK');
+  if(notes.conclusion!==undefined&&(typeof notes.conclusion!=='string'||notes.conclusion.length>12000))throw Error('INVALID_DESK');
   if(notes.reviewAcknowledged!==undefined&&typeof notes.reviewAcknowledged!=='string')throw Error('INVALID_DESK');
   return {saved,notes:{...notes,...(notes.reviewAcknowledged&&notes.reviewAcknowledged!==notes.reviewDate?{reviewAcknowledged:''}:{}),status:notes.status==='pass'?'hard':notes.status}};
  });

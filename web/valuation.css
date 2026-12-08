@@ -42,3 +42,16 @@
 .projection-controls { display:grid; gap:8px; align-items:start; margin:10px 0; }
 .projection-controls button { justify-self:start; }
 .projection-controls label:has(input[type=checkbox]) { display:flex; align-items:center; gap:6px; }
+
+@media screen {
+  .analysis-view .primary-valuation > details.valuation-disclosure {
+    box-sizing:border-box;width:100%;margin:8px 0 0;padding:0 12px;
+    background:var(--mac-soft);border:1px solid var(--line);border-radius:8px;
+  }
+  .analysis-view .primary-valuation > details.valuation-disclosure > summary {
+    margin:0;padding:10px 0;color:var(--ink);font:600 14px/1.5 -apple-system,BlinkMacSystemFont,sans-serif;
+    cursor:pointer;
+  }
+  .analysis-view .primary-valuation > details.valuation-disclosure[open] {padding-bottom:10px;}
+  .statement-original th:first-child {overflow-wrap:anywhere;white-space:normal;}
+}

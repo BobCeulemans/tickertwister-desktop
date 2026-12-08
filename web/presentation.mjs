@@ -2,7 +2,7 @@ import {formatDate,languageInfo} from './i18n.mjs';
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright ©2026 Bob Ceulemans
 export function decimalInput(value){if(value===''||value==null)return '';const n=Number(value);return Number.isFinite(n)?n.toFixed(2):String(value);}
-export const statuses=[['research','In onderzoek','Researching'],['watch','Opvolgen','Watch'],['hard','Too hard','Too hard'],['candidate','Beleggingskandidaat','Investment candidate']];
+export const statuses=[['research','In onderzoek','Researching'],['watch','Opvolgen','Watch'],['hard','Too hard','Too hard'],['reject','Verwerpen','Reject'],['candidate','Beleggingskandidaat','Investment candidate']];
 export const statusLabel=(status,t)=>{const s=statuses.find(s=>s[0]===status)||statuses[0];return t(s[1],s[2]);};
 // Conservative line wrapping for printable, user-written notes; preserve all text.
 export function notePages(text,columns=85,lines=32){

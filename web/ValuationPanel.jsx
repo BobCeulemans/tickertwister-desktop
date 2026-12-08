@@ -59,8 +59,8 @@ export default function ValuationPanel({legacy,report,inputs,value,onInputs,meth
    ['Model starting owner earnings',data.starting]
   ]:[])
  ];
- return <section className="valuation card primary-valuation" id="valuation">
-  <div className="section-heading"><div className="eyebrow">{t('Value and price')}</div><h2>{t('What is the business worth to you?')}</h2></div>
+ return <section className="valuation card primary-valuation">
+  <div className="section-heading"><h2>{t('What is the business worth to you?')}</h2></div>
   <div className="scenario-tabs"><button aria-pressed={dcf} onClick={()=>onMethod('dcf')}>{term('Owner earnings · DCF')}</button><button aria-pressed={!dcf} onClick={()=>onMethod('gordon')}>Gordon Growth</button></div>
   {legacy&&<p className="method-note">{t('The current model uses this earlier snapshot. Review the assumptions behind the recalculated value.')}</p>}
   <div className="valuation-grid"><div>
@@ -111,7 +111,7 @@ export default function ValuationPanel({legacy,report,inputs,value,onInputs,meth
      {t('A model result, not a price target or a buy recommendation.')}</p>
    </div>
   </div>
-   <details className="valuation-assumptions"><summary>{t('Sources and assumptions')}</summary>
+   <details className="valuation-assumptions valuation-disclosure"><summary>{t('Sources and assumptions')}</summary>
     {dcf&&<ProjectionAssumptions inputs={inputs} t={t} percent={percent}/>}
     {academic&&!wacc.equityOnly&&<p>{t('WACC uses observed market capitalisation and gross debt as capital weights. The model never targets the market price.')}</p>}
     <WaccDetails wacc={wacc} field={field} t={t} currency={report.currency}/>
@@ -152,9 +152,15 @@ export default function ValuationPanel({legacy,report,inputs,value,onInputs,meth
     <p>{!directEquity&&t(academic?'Academic discounting uses WACC, or cost of equity if WACC is unavailable.':'The standard DCF floor is the higher of 6% and the recent ten-year yield in the cash-flow currency.')} {!benchmark&&t('No recent ten-year benchmark is available in this currency.')}</p>
     <p>{t('Source')} · {report.source||'Yahoo Finance'} · {dateLabel(report.fetchedAt,t.language)}. {!dcf&&t('Dividend source: reported trailing annual dividend per share, or the latest fiscal-year dividend if unavailable. A verified currency conversion is required when quote and statement currencies differ.')}</p>
    </details>
-  {dcf&&!value.error&&<details className="cashflow-projection"><summary>{term('Cash flow projection')}</summary><div className="table-scroll">
-   <ProjectionTable value={value} currency={report.currency} t={t} number={number} percent={percent}/>
-   </div></details>}
-   {dcf&&<Sensitivity report={report} inputs={inputs} onInputs={onInputs} t={t} number={number}/>}
+  <details className="cashflow-projection valuation-disclosure"><summary>{term('Cash flow projection')}</summary>
+   {value.error?<p>{t(value.error)}</p>:dcf?<div className="table-scroll">
+    <ProjectionTable value={value} currency={report.currency} t={t} number={number} percent={percent}/>
+   </div>:<dl className="valuation-steps">
+    {row('Annual dividend per share · D0',money(value.base))}
+    {row('Perpetual growth (%)',percent(value.terminal))}
+    {row('Next annual dividend · D1',money(value.dividendNext))}
+   </dl>}
+  </details>
+  <Sensitivity method={method} report={report} inputs={inputs} onInputs={onInputs} t={t} number={number}/>
  </section>;
 }

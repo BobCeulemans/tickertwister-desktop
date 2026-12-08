@@ -94,11 +94,36 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
               let context=body["context"] as? [String:Any], let companies=context["companies"] as? [[String:Any]], (1...4).contains(companies.count),
               let encoded=try? JSONSerialization.data(withJSONObject:context), encoded.count<=64000
         else {fail("Invalid AI request.");return}
+        let symbols = companies.compactMap { $0["symbol"] as? String }
+        guard symbols.count == companies.count, Set(symbols).count == companies.count,
+              symbols.allSatisfy({ !$0.isEmpty && $0.utf16.count <= 32 })
+        else {fail("Invalid AI request.");return}
+        let translating = body["translationOf"] is String
+        var translatedStatuses: [String:String]?
+        if translating {
+            guard let input = parameters["input"] as? String,
+                  let original = (try? JSONSerialization.jsonObject(with:Data(input.utf8))) as? [String:Any]
+            else {fail("Invalid AI request.");return}
+            if original["assessments"] != nil {
+                guard let rows = original["assessments"] as? [[String:String]], rows.count == symbols.count
+                else {fail("Invalid AI request.");return}
+                var expected: [String:String] = [:]
+                for row in rows {
+                    guard let symbol = row["symbol"], symbols.contains(symbol), expected[symbol] == nil,
+                          let status = row["status"], AIProvider.researchStatuses.contains(status)
+                    else {fail("Invalid AI request.");return}
+                    expected[symbol] = status
+                }
+                translatedStatuses = expected
+            }
+        }
+        let statuses = translatedStatuses
+        let requireAssessments = !translating || statuses != nil
         let request:URLRequest
         aiBusy=true
         do {
             let key=try providerKey(provider,language:uiLanguage)
-            request=try provider.request(parameters,key:key)
+            request=try provider.request(parameters,key:key,assessments:requireAssessments)
         } catch {aiBusy=false;reply(id,false,["error":(error as? AIReplyError)?.rawValue ?? error.localizedDescription]);return}
         aiSession.dataTask(with:request){[weak self] data,response,error in
             DispatchQueue.main.async {
@@ -118,7 +143,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
                 }
                 guard let data, data.count<200000, let json=(try? JSONSerialization.jsonObject(with:data)) as? [String:Any] else{failed("Invalid API response.");return}
                 do {
-                    let result=try provider.normalize(json,requestedModel:model)
+                    let result=try provider.normalize(json,requestedModel:model,assessmentSymbols:requireAssessments ? symbols : nil,translatedStatuses:statuses)
                     let record:[String:Any]=["id":UUID().uuidString,"input":context,"language":language,"response":result,
                                              "createdAt":ISO8601DateFormatter().string(from:Date()),"translationOf":body["translationOf"] as? String ?? NSNull(),
                                              "settings":["provider":provider.name,"model":model,"effort":provider == .openai ? effort : "","limit":limit] as [String:Any]]
@@ -525,7 +550,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
             guard ((attrs[.size] as? NSNumber)?.intValue ?? Int.max) < 5_000_000 else{throw NSError(domain:"file",code:1)}
             let data=try Data(contentsOf:url)
             let object=try JSONSerialization.jsonObject(with:data)
-            dispatch("desktop-open-report",object)
+            dispatch("desktop-open-file",object)
         }catch {let alert=NSAlert();alert.messageText=Localization.text("This file cannot be opened.");alert.informativeText=Localization.text("Choose a saved .tickertwister analysis (maximum 5 MB).");alert.beginSheetModal(for:window)}
     }
     func webView(_ webView:WKWebView,decidePolicyFor action:WKNavigationAction,decisionHandler:@escaping(WKNavigationActionPolicy)->Void){
